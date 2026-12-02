@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+  FLUID DESIGN UNIT
+  Figma frame = 1920px. --u = 1 Figma px, scaling with viewport width (capped at 1px).
+  Tailwind's spacing scale is mapped to it, so `p-24`, `gap-8`, `w-199`, `size-24`
+  mean "24 / 8 / 199 / 24 Figma px" and scale fluidly below 1920.
+*/
+:root {
+  --u: min(1px, 0.0520833333vw);
+  --gutter: 6.25vw; /* 120px @ 1920 */
+  --section-pad: calc(120 * var(--u));
+  --heading-size: calc(54 * var(--u));
+  --body-size: max(13px, calc(16 * var(--u)));
+}
+@media (max-width: 1000px) {
+  :root {
+    --u: 0.62px;
+    --gutter: 5vw;
+    --section-pad: 64px;
+    --heading-size: clamp(34px, 5vw, 48px);
+    --body-size: 15px;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --u: 0.68px;
+    --gutter: 20px;
+    --section-pad: 52px;
+    --heading-size: clamp(32px, 8vw, 43px);
+  }
+}
+
+@theme {
+  --spacing: var(--u);
+
+  --breakpoint-tab: 1000px;
+  --breakpoint-mob: 680px;
+
+  /* Brand colours (Figma) */
+  --color-primary-green: #06392A;
+  --color-primary-white: #F5EBE2;
+  --color-lime: #BCDB57;
+  --color-lime-soft: #CEF17B;
+
+  /* Radii (Figma px, fluid) */
+  --radius-8: calc(8 * var(--u));
+  --radius-10: 10px;
+  --radius-12: calc(12 * var(--u));
+  --radius-24: calc(24 * var(--u));
+  --radius-42: calc(42 * var(--u));
+
+  /* Fonts */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-clash), ui-sans-serif, system-ui, sans-serif;
+
+  /* Figma content container = 1680px */
+  --container-site: 1680px;
+
+  /* Type scale (fluid, Figma px) */
+  --text-body: var(--body-size);
+  --text-nav: max(14px, calc(18 * var(--u)));
+  --text-badge: max(11px, calc(14 * var(--u)));
+  --text-h1: calc(78 * var(--u));
+  --text-h2: var(--heading-size);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-primary-green);
+    color: var(--color-primary-white);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+  /* Clash Display: h1-h6 + buttons. Geist: p / body */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: var(--heading-size);
+    line-height: 1.1;
+  }
+  button {
+    font-family: var(--font-display);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+}
+
+/* Content container: 1680px max, side gutters scale with viewport */
+@utility container-site {
+  width: min(var(--container-site), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+/* Anchor links (/#initiatives etc.) should land below the fixed header */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(110 * var(--u));
+}

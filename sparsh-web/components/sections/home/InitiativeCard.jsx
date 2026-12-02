@@ -1,0 +1,77 @@
+import Link from "next/link";
+import Crop from "@/components/ui/Crop";
+import Icon from "@/components/ui/Icon";
+
+const tagCls = "grid min-h-48 place-items-center rounded-full border border-current px-16 py-12";
+
+/**
+ * One initiative card. Every card has the same hover state (the Annapurna design):
+ * bottom shade grows, caption lifts, extra "Human Welfare" tag + dove badge fade in, "Explore more" appears.
+ */
+export default function InitiativeCard({ item, primary, offscreen = false, onSelect }) {
+  const accent = item.tag || item.dove;
+  const hoverTag = item.tag ? null : item.hoverTag ?? "Human Welfare";
+  return (
+    <Link
+      href={`/initiatives/${item.slug}`}
+      tabIndex={primary ? 0 : -1}
+      aria-hidden={offscreen || undefined}
+      onClick={(e) => {
+        if (!primary) {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+      className={`group relative isolate block aspect-[544/560] w-full rounded-24 border border-white bg-lime shadow-[0_4px_calc(80*var(--u))_calc(10*var(--u))_#0003] hover:z-10 hover:text-lime-soft focus-visible:z-10 focus-visible:text-lime-soft max-mob:rounded-16 ${accent ? "text-lime-soft" : "text-primary-white"}`}
+    >
+      <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
+        <Crop src={item.image} frame={[542, 558]} box={item.crop} sizes="(max-width: 680px) 76vw, 544px" loading="eager" />
+        <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
+
+        <span className="absolute top-28 left-23 flex gap-8 font-display text-badge font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
+          {item.ongoing && <span className={tagCls}>Ongoing</span>}
+          {item.tag && <span className={tagCls}>{item.tag}</span>}
+          {hoverTag && (
+            <span className={`${tagCls} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}>{hoverTag}</span>
+          )}
+        </span>
+
+        <span
+          className={`absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft ${item.dove ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
+        >
+          <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-38 object-cover" />
+        </span>
+      </span>
+
+      <span className="pointer-events-none absolute bottom-[7.32%] left-1/2 grid w-[95%] -translate-x-1/2 justify-items-center gap-8 text-center transition-[bottom] duration-300 group-hover:bottom-[10.89%] group-focus-visible:bottom-[10.89%]">
+        <span className="font-display text-[calc(42*var(--u))] font-semibold leading-none max-mob:text-[clamp(25px,7.4vw,36px)]">
+          {item.lines ? (
+            <>
+              {item.lines[0]}
+              <br />
+              {item.lines[1]}
+            </>
+          ) : (
+            item.title
+          )}
+        </span>
+        <span className="inline-flex items-center gap-4 text-lime group-hover:text-lime-soft">
+          <Icon src={item.pin || "/icons/pin.svg"} className="h-auto w-12 group-hover:hidden" />
+          <Icon src="/icons/pin-hover.svg" className="hidden h-auto w-12 group-hover:block" />
+          {item.region}
+        </span>
+      </span>
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[94.64%] left-1/2 inline-flex -translate-x-1/2 scale-[0.43] items-center gap-8 whitespace-nowrap rounded-8 bg-lime-soft px-24 py-16 font-display text-nav font-medium capitalize leading-none text-primary-green opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+      >
+        Explore more
+        <span className="grid size-24 place-items-center rounded-full bg-white">
+          <Icon src="/icons/explore-arrow-hover.svg" className="h-auto w-[calc(5.76*var(--u))]" />
+        </span>
+      </span>
+    </Link>
+  );
+}
