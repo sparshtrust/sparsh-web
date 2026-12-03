@@ -14,7 +14,7 @@ export default function HowItWorks() {
     >
       <ShaderBackground variant="timeline" />
 
-      <div className="relative overflow-hidden max-mob:aspect-[1/0.87]">
+      <div className="relative overflow-hidden max-mob:hidden">
         <Crop src="/images/home/timeline.webp" alt="Sparsh volunteer with a rescued animal" frame={[960, 900]} box={[0, 0, 959, 982]} sizes="(max-width: 680px) 100vw, 50vw" />
       </div>
 

@@ -8,7 +8,7 @@ export default function Team() {
     <section
       id="team"
       aria-labelledby="team-title"
-      className="relative isolate bg-primary-white bg-[url('/backgrounds/team.svg')] bg-center text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto]"
+      className="relative isolate overflow-x-clip bg-primary-white bg-[url('/backgrounds/team.svg')] bg-center text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto]"
     >
       <div className="container-site relative max-tab:grid max-tab:grid-cols-2 max-tab:items-center max-tab:gap-x-26 max-tab:gap-y-36 max-tab:py-[var(--section-pad)] max-mob:grid-cols-1 max-mob:gap-y-30 tab:min-h-1480">
         <div className="flex w-full flex-col items-start gap-16 tab:absolute tab:top-243 tab:left-0 tab:w-[32.38%]">

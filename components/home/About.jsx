@@ -3,7 +3,7 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Crop from "@/components/ui/Crop";
-import Icon from "@/components/ui/Icon";
+import PlayBadge from "@/components/ui/PlayBadge";
 import { about } from "@/lib/content/home";
 
 export default function About() {
@@ -27,7 +27,7 @@ export default function About() {
           className="group relative isolate mt-160 aspect-[533/333] w-[64.37%] overflow-hidden rounded-[calc(21.12*var(--u))] bg-white [grid-area:1/1/3] max-tab:mt-34 max-tab:w-[86%] max-tab:self-center max-mob:mt-0 max-mob:w-full max-mob:[grid-area:auto]"
         >
           <Crop src="/images/home/about-story.webp" alt="Sparsh Trust volunteers with children" frame={[533, 333]} box={[-3, -25, 540, 383]} sizes="(max-width: 1000px) 90vw, 700px" />
-          <Icon src="/icons/play-about.svg" className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[calc(431.25*var(--u))] max-w-none -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 group-hover:scale-[1.06]" />
+          <PlayBadge name="about" className="top-1/2 left-1/2 w-[calc(431.25*var(--u))] -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 group-hover:scale-[1.06]" />
         </Link>
 
         <div className="flex flex-col items-start gap-22 text-justify [grid-area:2/2] max-tab:text-left max-mob:gap-14 max-mob:[grid-area:auto]">

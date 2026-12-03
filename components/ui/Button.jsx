@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 
 const base =
-  "group relative inline-flex w-fit items-center justify-center gap-8 whitespace-nowrap rounded-8 px-24 py-16 font-display text-nav font-medium capitalize leading-none max-mob:min-h-[44px]";
+  "group relative inline-flex w-fit items-center justify-center gap-8 whitespace-nowrap rounded-8 px-24 py-16 font-display text-nav font-medium capitalize leading-none max-mob:min-h-[44px] max-mob:w-full max-mob:justify-between";
 
 const variants = {
   lime: "bg-lime text-primary-green focus-visible:outline-lime",

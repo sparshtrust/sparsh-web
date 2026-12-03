@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import CarouselArrow from "@/components/ui/CarouselArrow";
 import Crop from "@/components/ui/Crop";
-import Icon from "@/components/ui/Icon";
+import PlayBadge from "@/components/ui/PlayBadge";
 
 const wrap = (v, n) => ((v % n) + n) % n;
 const OFFSETS = [-3, -2, -1, 0, 1, 2, 3];
@@ -65,9 +65,9 @@ export default function StoriesCarousel({ items }) {
               >
                 {story.title}
               </span>
-              <Icon
-                src="/icons/play-story.svg"
-                className={`pointer-events-none absolute top-1/2 left-1/2 h-auto w-[calc(575*var(--u))] max-w-none -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-300 group-hover:scale-[1.06] max-mob:w-[65%] ${center ? "opacity-100" : "opacity-0"}`}
+              <PlayBadge
+                name="story"
+                className={`top-1/2 left-1/2 w-[calc(575*var(--u))] -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-300 group-hover:scale-[1.06] max-mob:w-[65%] ${center ? "opacity-100" : "opacity-0"}`}
               />
             </Link>
           );

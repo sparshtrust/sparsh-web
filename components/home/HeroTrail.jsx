@@ -6,10 +6,10 @@ import { useEffect, useRef } from "react";
 // --- tuning -----------------------------------------------------------------------------------------------
 const POOL = 12; // DOM slots (live + fading)
 const MAX_LIVE = 6; // when exceeded, the oldest stamp starts fading out early
-const LIFETIME = 3000; // ms a stamp stays fully visible before it fades away (last one waits this long at rest)
+const LIFETIME = 1000; // ms from appearing to gone, fade-out included; counted per stamp, moving or not
 const IN_MS = 380;
-const OUT_MS = 520;
-const SPAWN_DIST = 75; // px of cursor travel (at 1920 wide) between new stamps
+const OUT_MS = 320;
+const SPAWN_DIST = 130; // px of cursor travel (at 1920 wide) between new stamps
 const BLUR = "10px";
 const HIDDEN = { opacity: 0, filter: `blur(${BLUR})` };
 const EASE_IN = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -64,7 +64,7 @@ export default function HeroTrail({ images }) {
       if (i >= 0) live.splice(i, 1);
       slot.anim?.commitStyles();
       slot.anim?.cancel();
-      const out = slot.el.animate([{ ...HIDDEN, transform: `translate(0,0) rotate(${slot.rot}deg) scale(0.6)` }], {
+      const out = slot.el.animate([{ ...HIDDEN, transform: `translate(0,0) rotate(${slot.rot}deg) scale(0.8)` }], {
         duration: OUT_MS,
         easing: EASE_OUT,
         fill: "forwards",
@@ -103,13 +103,13 @@ export default function HeroTrail({ images }) {
         { duration: IN_MS, easing: EASE_IN, fill: "forwards" },
       );
       live.push(slot);
-      slot.timer = setTimeout(() => fadeOut(slot), LIFETIME);
+      slot.timer = setTimeout(() => fadeOut(slot), LIFETIME - OUT_MS);
     }
 
     function onMove(e) {
       if (e.pointerType === "touch") return;
       const r = host.getBoundingClientRect();
-      const dist = Math.max(45, SPAWN_DIST * Math.min(1, window.innerWidth / 1920));
+      const dist = Math.max(70, SPAWN_DIST * Math.min(1, window.innerWidth / 1920));
       // Read every sub-movement the browser coalesced into this event so fast strokes are captured precisely.
       const points = e.getCoalescedEvents?.() ?? [];
       for (const p of points.length ? points : [e]) {

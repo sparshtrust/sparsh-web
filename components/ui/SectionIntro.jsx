@@ -1,6 +1,6 @@
 import Badge from "./Badge";
 
-/** Centered badge + h2 + paragraph (+ optional CTA as children). Reused across pages.
+/** Centered (left-aligned on mobile) badge + h2 + paragraph (+ optional CTA as children). Reused across pages.
  *  Override `gap`, `titleWidth`, `textWidth` for sections whose Figma widths differ. */
 export default function SectionIntro({
   badge,
@@ -15,7 +15,7 @@ export default function SectionIntro({
   children,
 }) {
   return (
-    <div className={`container-site flex flex-col items-center text-center ${gap} ${className}`}>
+    <div className={`container-site flex flex-col items-center text-center max-mob:items-start max-mob:text-left ${gap} ${className}`}>
       {badge && <Badge tone={tone}>{badge}</Badge>}
       <h2 id={titleId} className={titleWidth}>
         {title}

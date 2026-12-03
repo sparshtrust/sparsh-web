@@ -11,7 +11,7 @@ const SLOTS = [-3, -2, -1, 0, 1, 2, 3];
 export default function InitiativesCarousel({ items, initialIndex = 2 }) {
   // `pos` is an ever-growing virtual position (never wrapped), so each slide keeps its identity
   // and simply glides; the item shown is items[wrap(virtualIndex)].
-  const [pos, setPos] = useState(initialIndex);
+  const [pos, setPos] = useState(() => wrap(initialIndex, items.length));
   const current = wrap(pos, items.length);
   const change = (step) => setPos((p) => p + step);
 
@@ -29,8 +29,9 @@ export default function InitiativesCarousel({ items, initialIndex = 2 }) {
           return (
             <div
               key={virtual}
-              className="absolute w-[var(--card-width)] -translate-x-1/2 transition-[left] duration-[600ms] ease-[cubic-bezier(0.25,0.65,0.25,1)]"
-              style={{ left: `calc(50% + ${offset} * var(--pitch))` }}
+              // Slides move with `translate` (compositor only, no layout work per frame), which keeps them smooth.
+              className="absolute left-1/2 w-[var(--card-width)] transition-[translate] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate] motion-reduce:transition-none"
+              style={{ translate: `calc(-50% + ${offset} * var(--pitch)) 0` }}
             >
               <InitiativeCard
                 item={items[wrap(virtual, items.length)]}

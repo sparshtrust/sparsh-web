@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="575" height="575" viewBox="0 0 575 575" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 2" opacity="0.8" filter="url(#filter0_f_0_173)">
+<circle cx="287.5" cy="287.5" r="100" fill="#0D0D0D"/>
+</g>
+<g id="famicons:play">
+<path id="Vector" d="M272.13 314.903C271.181 314.901 270.248 314.652 269.424 314.181C267.569 313.129 266.415 311.088 266.415 308.872V264.032C266.415 261.81 267.569 259.775 269.424 258.724C270.268 258.239 271.226 257.989 272.199 258.002C273.172 258.014 274.124 258.287 274.955 258.793L313.278 281.733C314.077 282.234 314.735 282.929 315.192 283.754C315.648 284.579 315.888 285.506 315.888 286.449C315.888 287.392 315.648 288.319 315.192 289.144C314.735 289.969 314.077 290.664 313.278 291.165L274.949 314.111C274.098 314.625 273.124 314.899 272.13 314.903Z" fill="#BCDB57"/>
+</g>
+<defs>
+<filter id="filter0_f_0_173" x="0" y="0" width="575" height="575" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="93.75" result="effect1_foregroundBlur_0_173"/>
+</filter>
+</defs>
+</svg>

@@ -8,12 +8,12 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat pt-96 pb-100 [background-size:min(100%,1920px)_auto] max-mob:min-h-[max(100svh,640px)] max-mob:pt-[72px] max-mob:pb-[38px]"
+      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat pt-[calc(96*var(--u)+clamp(0px,(100svh_-_640px)*0.25,112px))] pb-100 [background-size:min(100%,1920px)_auto] max-mob:min-h-[max(100svh,640px)] max-mob:pt-[72px] max-mob:pb-[38px]"
     >
       {/* Cursor-trail photos (mouse devices) */}
       <HeroTrail images={heroCollage.map((c) => c.src)} />
 
-      <div className="relative mx-auto flex w-[min(calc(1082*var(--u)),calc(100%-2*var(--gutter)))] flex-col items-center gap-16 text-center max-tab:w-[min(82%,760px)] max-mob:w-[calc(100%-2*var(--gutter))] max-mob:gap-[18px]">
+      <div className="relative mx-auto flex w-[min(calc(1082*var(--u)),calc(100%-2*var(--gutter)))] flex-col items-center gap-16 text-center max-mob:items-start max-mob:text-left max-tab:w-[min(82%,760px)] max-mob:w-[calc(100%-2*var(--gutter))] max-mob:gap-[18px]">
         <h1 id="hero-title" className="relative z-10 text-h1 leading-none max-tab:text-[clamp(48px,6.5vw,66px)] max-mob:text-[clamp(38px,9.4vw,60px)]">
           {hero.title}
         </h1>

@@ -1,20 +1,26 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
 import CarouselArrow from "@/components/ui/CarouselArrow";
 import Container from "@/components/ui/Container";
-import Crop from "@/components/ui/Crop";
 import { testimonials } from "@/lib/content/home";
+import TestimonialPhotos from "./TestimonialPhotos";
 
 const wrap = (v, n) => (v + n) % n;
 
 export default function Testimonials() {
   const { badge, quote, author, photos } = testimonials;
-  const [index, setIndex] = useState(0);
-  const change = (step) => setIndex((i) => wrap(i + step, photos.length));
-  const photo = photos[index];
+  // Stack of photos on screen: the last one is current, any below it are still being covered.
+  const [layers, setLayers] = useState([{ id: 0, index: 0, dir: 0 }]);
+  const index = layers.at(-1).index;
+  const show = (pick, dir) =>
+    setLayers((stack) => {
+      const top = stack.at(-1);
+      const next = pick(top.index);
+      return next === top.index ? stack : [...stack.slice(-3), { id: top.id + 1, index: next, dir: dir ?? Math.sign(next - top.index) }];
+    });
+  const change = (step) => show((i) => wrap(i + step, photos.length), step);
 
   const onKeyDown = (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -31,17 +37,7 @@ export default function Testimonials() {
         onKeyDown={onKeyDown}
         className="grid grid-cols-[49.29%_36.61%] gap-x-[5.65%] max-tab:grid-cols-[47%_47%] max-tab:gap-x-[6%] max-mob:grid-cols-1 max-mob:gap-y-28"
       >
-        <figure
-          aria-label={photo.label}
-          aria-live="polite"
-          className="relative aspect-[828/620] overflow-hidden rounded-24 bg-[#6f4747] max-tab:self-start"
-        >
-          {photo.crop ? (
-            <Crop key={photo.src} src={photo.src} alt={photo.label} frame={[828, 620]} box={photo.crop} sizes="(max-width: 680px) 90vw, 830px" />
-          ) : (
-            <Image key={photo.src} src={photo.src} alt={photo.label} fill sizes="(max-width: 680px) 90vw, 830px" className="object-cover" />
-          )}
-        </figure>
+        <TestimonialPhotos photos={photos} layers={layers} onSettled={() => setLayers((stack) => stack.slice(-1))} />
 
         <div className="flex flex-col items-start justify-between gap-24">
           <div>
@@ -61,7 +57,7 @@ export default function Testimonials() {
                   type="button"
                   aria-label={`Show photo: ${p.label}`}
                   aria-current={i === index ? "true" : undefined}
-                  onClick={() => setIndex(i)}
+                  onClick={() => show(() => i)}
                   className={`group grid h-32 min-w-12 place-items-center text-lime transition-[width] duration-300 ${i === index ? "w-24" : "w-9"}`}
                 >
                   <span className={`h-[max(4px,calc(5*var(--u)))] rounded-[2px] transition-colors ${i === index ? "w-full bg-lime" : "w-[max(4px,calc(5*var(--u)))] bg-lime/50"}`} />

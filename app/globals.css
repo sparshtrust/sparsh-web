@@ -8,11 +8,13 @@
 */
 :root {
   --u: min(1px, 0.0520833333vw);
-  --gutter: 6.25vw; /* 120px @ 1920 */
+  --gutter: 6.25vw;
+  /* 120px @ 1920 */
   --section-pad: calc(120 * var(--u));
   --heading-size: calc(54 * var(--u));
   --body-size: max(13px, calc(16 * var(--u)));
 }
+
 @media (max-width: 1000px) {
   :root {
     --u: 0.62px;
@@ -22,6 +24,7 @@
     --body-size: 15px;
   }
 }
+
 @media (max-width: 680px) {
   :root {
     --u: 0.68px;
@@ -67,10 +70,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
   body {
     background: var(--color-primary-green);
     color: var(--color-primary-white);
@@ -78,20 +81,29 @@
     font-size: var(--text-body);
     line-height: 1.4;
   }
+
   /* Clash Display: h1-h6 + buttons. Geist: p / body */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
     font-weight: 600;
   }
+
   h2 {
     font-size: var(--heading-size);
     line-height: 1.1;
   }
+
   button {
     font-family: var(--font-display);
     font-weight: 500;
     cursor: pointer;
   }
+
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
@@ -103,8 +115,123 @@
   width: min(var(--container-site), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
+
 /* Anchor links (/#initiatives etc.) should land below the fixed header */
 section[id],
 footer[id] {
   scroll-margin-top: calc(110 * var(--u));
+}
+
+/* Testimonial photos: the new one slides over the old, its content moving a little slower (parallax) */
+.photo-slide {
+  animation: photo-slide 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.photo-parallax {
+  animation: photo-parallax 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes photo-slide {
+  from {
+    transform: translateX(calc(var(--dir) * 100%));
+  }
+}
+
+@keyframes photo-parallax {
+  from {
+    transform: translateX(calc(var(--dir) * -55%)) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-slide {
+    animation-name: photo-fade;
+  }
+
+  .photo-parallax {
+    animation: none;
+  }
+}
+
+@keyframes photo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Floating glows: each layer is section/panel-sized, so --drift-from/to percentages are shares of it */
+.drift-x {
+  animation: drift-x var(--drift-time, 8s) ease-in-out var(--drift-delay, -3.5s) infinite alternate;
+}
+
+.drift-y {
+  animation: drift-y var(--drift-time, 6s) ease-in-out var(--drift-delay, -2s) infinite alternate;
+}
+
+@keyframes drift-x {
+  from {
+    transform: translateX(var(--drift-from, 0%));
+  }
+
+  to {
+    transform: translateX(var(--drift-to, 100%));
+  }
+}
+
+@keyframes drift-y {
+  from {
+    transform: translateY(var(--drift-from, 0%));
+  }
+
+  to {
+    transform: translateY(var(--drift-to, 100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-x {
+    animation: none;
+    transform: translateX(var(--drift-rest, 80%));
+  }
+
+  .drift-y {
+    animation: none;
+    transform: translateY(var(--drift-rest, 20%));
+  }
+}
+
+/* Donation ripple: the Figma "Layered Arcs" ring shape (soft inner fade, crisp outer edge), one ring every --ring.
+   Rings move out at a constant speed, exactly one ring per cycle, so the loop has no jump or pause. */
+@property --ripple {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.ripple {
+  --ring: max(90px, calc(var(--u) * 150));
+  background-image: repeating-radial-gradient(circle at 52% 50%,
+      #06392A calc(var(--ripple) * var(--ring)),
+      #06392A calc((var(--ripple) + 0.315) * var(--ring)),
+      #084634 calc((var(--ripple) + 0.5) * var(--ring)),
+      #09503B calc((var(--ripple) + 0.685) * var(--ring)),
+      #09503B calc((var(--ripple) + 0.99) * var(--ring)),
+      #06392A calc((var(--ripple) + 1) * var(--ring)));
+  animation: ripple 6s linear infinite;
+}
+
+@keyframes ripple {
+  from {
+    --ripple: 0;
+  }
+
+  to {
+    --ripple: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    animation: none;
+  }
 }

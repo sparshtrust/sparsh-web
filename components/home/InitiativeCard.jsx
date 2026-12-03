@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Crop from "@/components/ui/Crop";
 import Icon from "@/components/ui/Icon";
@@ -10,7 +11,7 @@ const tagCls = "grid min-h-48 place-items-center rounded-full border border-curr
  */
 export default function InitiativeCard({ item, primary, offscreen = false, onSelect }) {
   const accent = item.tag || item.dove;
-  const hoverTag = item.tag ? null : item.hoverTag ?? "Human Welfare";
+  const hoverTag = item.tag ? null : "Human Welfare";
   return (
     <Link
       href={`/initiatives/${item.slug}`}
@@ -25,7 +26,11 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
       className={`group relative isolate block aspect-[544/560] w-full rounded-24 border border-white bg-lime shadow-[0_4px_calc(80*var(--u))_calc(10*var(--u))_#0003] hover:z-10 hover:text-lime-soft focus-visible:z-10 focus-visible:text-lime-soft max-mob:rounded-16 ${accent ? "text-lime-soft" : "text-primary-white"}`}
     >
       <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
-        <Crop src={item.image} frame={[542, 558]} box={item.crop} sizes="(max-width: 680px) 76vw, 544px" loading="eager" />
+        {item.crop ? (
+          <Crop src={item.imageUrl} frame={[542, 558]} box={item.crop} sizes="(max-width: 680px) 76vw, 544px" loading="eager" />
+        ) : (
+          <Image src={item.imageUrl} alt={item.imageAlt} fill sizes="(max-width: 680px) 76vw, 544px" loading="eager" draggable={false} className="pointer-events-none object-cover" />
+        )}
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
@@ -45,19 +50,11 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
       </span>
 
       <span className="pointer-events-none absolute bottom-[7.32%] left-1/2 grid w-[95%] -translate-x-1/2 justify-items-center gap-8 text-center transition-[bottom] duration-300 group-hover:bottom-[10.89%] group-focus-visible:bottom-[10.89%]">
-        <span className="font-display text-[calc(42*var(--u))] font-semibold leading-none max-mob:text-[clamp(25px,7.4vw,36px)]">
-          {item.lines ? (
-            <>
-              {item.lines[0]}
-              <br />
-              {item.lines[1]}
-            </>
-          ) : (
-            item.title
-          )}
+        <span className="font-display text-[calc(42*var(--u))] font-semibold leading-none whitespace-pre-line max-mob:text-[clamp(25px,7.4vw,36px)]">
+          {item.cardTitle || item.title}
         </span>
         <span className="inline-flex items-center gap-4 text-lime group-hover:text-lime-soft">
-          <Icon src={item.pin || "/icons/pin.svg"} className="h-auto w-12 group-hover:hidden" />
+          <Icon src={item.pin || (accent ? "/icons/pin-lime.svg" : "/icons/pin.svg")} className="h-auto w-12 group-hover:hidden" />
           <Icon src="/icons/pin-hover.svg" className="hidden h-auto w-12 group-hover:block" />
           {item.region}
         </span>

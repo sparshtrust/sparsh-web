@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-const LOOP_SECONDS = 45; // time for one full logo set to pass
+const LOOP_SECONDS = 70; // time for one full logo set to pass
 const HOVER_SPEED = 0.12; // fraction of normal speed while hovered
 const EASE = 3; // higher = quicker ease between speeds (time constant ≈ 1/EASE seconds)
 

@@ -1,10 +1,11 @@
 import Button from "@/components/ui/Button";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { initiativesIntro } from "@/lib/content/home";
-import { initiatives } from "@/lib/content/initiatives";
+import { getInitiatives } from "@/sanity/lib/initiatives";
 import InitiativesCarousel from "./InitiativesCarousel";
 
-export default function Initiatives() {
+export default async function Initiatives() {
+  const initiatives = await getInitiatives();
   const { badge, title, text, cta } = initiativesIntro;
   return (
     <section
