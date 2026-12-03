@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { preconnect } from "react-dom";
 import CarouselArrow from "@/components/ui/CarouselArrow";
 import Crop from "@/components/ui/Crop";
 import PlayBadge from "@/components/ui/PlayBadge";
+import VideoPlayer from "@/components/ui/VideoPlayer";
 
 const wrap = (v, n) => ((v % n) + n) % n;
 const OFFSETS = [-3, -2, -1, 0, 1, 2, 3];
@@ -25,6 +26,9 @@ export default function StoriesCarousel({ items }) {
   // Ever-growing virtual position (see InitiativesCarousel): each slide keeps its identity so it glides, never jumps.
   const [pos, setPos] = useState(0);
   const current = wrap(pos, items.length);
+  const [playing, setPlaying] = useState(null);
+  // open the connection to the video CDN early, so playback starts sooner (no video data is downloaded)
+  if (items.some((s) => s.video)) preconnect("https://cdn.sanity.io");
   const change = (step) => setPos((p) => p + step);
   const onKeyDown = (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -41,17 +45,15 @@ export default function StoriesCarousel({ items }) {
           const center = offset === 0;
           const showLabel = Math.abs(offset) < 2;
           return (
-            <Link
+            <button
+              type="button"
               key={virtual}
-              href={`/media/${story.slug}`}
               tabIndex={center ? 0 : -1}
               aria-hidden={Math.abs(offset) === 3 || undefined}
-              aria-label={center ? `View ${story.title}` : `Show ${story.title}`}
-              onClick={(e) => {
-                if (!center) {
-                  e.preventDefault();
-                  setPos(virtual);
-                }
+              aria-label={center ? `Play ${story.title}` : `Show ${story.title}`}
+              onClick={() => {
+                if (!center) setPos(virtual);
+                else setPlaying(story);
               }}
               className={`group absolute top-1/2 isolate aspect-video w-[var(--sw)] -translate-x-1/2 -translate-y-1/2 left-[calc(50%+var(--so)*var(--u))] transition-[left,width] duration-[600ms] ease-[cubic-bezier(0.25,0.65,0.25,1)] max-mob:left-[calc(50%+var(--sm)*var(--story-pitch))] ${SLOT[offset]}`}
             >
@@ -69,7 +71,7 @@ export default function StoriesCarousel({ items }) {
                 name="story"
                 className={`top-1/2 left-1/2 w-[calc(575*var(--u))] -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-300 group-hover:scale-[1.06] max-mob:w-[65%] ${center ? "opacity-100" : "opacity-0"}`}
               />
-            </Link>
+            </button>
           );
         })}
       </div>
@@ -81,6 +83,8 @@ export default function StoriesCarousel({ items }) {
         </p>
         <CarouselArrow direction="next" subject="story" icon="/icons/carousel-arrow-story.svg" onClick={() => change(1)} />
       </div>
+
+      {playing && <VideoPlayer title={playing.title} video={playing.video} poster={playing.image} onClose={() => setPlaying(null)} />}
     </div>
   );
 }

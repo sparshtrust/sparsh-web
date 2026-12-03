@@ -210,7 +210,7 @@ footer[id] {
 
 .ripple {
   --ring: max(90px, calc(var(--u) * 150));
-  background-image: repeating-radial-gradient(circle at 52% 50%,
+  background-image: repeating-radial-gradient(circle at var(--ripple-x, 52%) 50%,
       #06392A calc(var(--ripple) * var(--ring)),
       #06392A calc((var(--ripple) + 0.315) * var(--ring)),
       #084634 calc((var(--ripple) + 0.5) * var(--ring)),

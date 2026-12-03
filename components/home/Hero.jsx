@@ -8,7 +8,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat pt-[calc(96*var(--u)+clamp(0px,(100svh_-_640px)*0.25,112px))] pb-100 [background-size:min(100%,1920px)_auto] max-mob:min-h-[max(100svh,640px)] max-mob:pt-[72px] max-mob:pb-[38px]"
+      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat pt-[calc(96*var(--u)+clamp(0px,(100svh_-_640px)*0.25,112px))] pb-100 [background-size:min(100%,1920px)_auto] max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-[60px] max-mob:[background-size:1920px_auto]"
     >
       {/* Cursor-trail photos (mouse devices) */}
       <HeroTrail images={heroCollage.map((c) => c.src)} />
@@ -23,10 +23,10 @@ export default function Hero() {
         </Button>
       </div>
 
-      {/* Static collage: touch devices only (no hover to drive the trail) */}
+      {/* Static collage: touch tablets only (no hover to drive the trail); phones show just the text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative left-1/2 z-10 mt-40 hidden motion-reduce:block h-[calc(233*var(--cu))] w-[calc(765.8*var(--cu))] -translate-x-[59.72%] [--cu:var(--u)] max-mob:[--cu:min(0.63px,0.102vw)] pointer-coarse:block"
+        className="pointer-events-none relative left-1/2 z-10 mt-40 hidden motion-reduce:block h-[calc(233*var(--cu))] w-[calc(765.8*var(--cu))] -translate-x-[59.72%] [--cu:var(--u)] max-mob:[--cu:min(0.63px,0.102vw)] pointer-coarse:block max-mob:hidden!"
       >
         {heroCollage.map(({ src, frame, box, x, y }) => (
           <div

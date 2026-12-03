@@ -22,7 +22,7 @@ export default function InitiativesCarousel({ items, initialIndex = 2 }) {
   };
 
   return (
-    <div role="region" aria-label="Featured initiatives" onKeyDown={onKeyDown} className="mt-94 max-tab:mt-62 max-mob:mt-32">
+    <div role="region" aria-label="Featured initiatives" onKeyDown={onKeyDown} className="mt-94 max-tab:mt-62 max-mob:mt-[44px]">
       <div className="relative h-560 [--card-width:calc(544*var(--u))] [--pitch:calc(568*var(--u))] max-mob:h-[calc(var(--card-width)*560/544)] max-mob:[--card-width:min(76vw,372px)] max-mob:[--pitch:calc(var(--card-width)+14px)]">
         {SLOTS.map((offset) => {
           const virtual = pos + offset;

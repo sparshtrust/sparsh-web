@@ -48,7 +48,7 @@ export default function Testimonials() {
             <cite className="font-display text-[max(16px,calc(20*var(--u)))] font-semibold not-italic leading-[1.1]">{author}</cite>
           </div>
 
-          <div role="group" aria-label="Testimonial photo gallery" className="flex items-center justify-center gap-24 max-mob:gap-12">
+          <div role="group" aria-label="Testimonial photo gallery" className="flex items-center justify-center gap-24 max-mob:gap-12 max-mob:self-center">
             <CarouselArrow direction="previous" subject="testimonial photo" className="bg-lime" onClick={() => change(-1)} />
             <div className="flex gap-4">
               {photos.map((p, i) => (

@@ -10,10 +10,12 @@ const MAX_FLING = 3000; // px/s cap on the momentum carried over from the drag
 const TILT = 0.02; // degrees of swing per px of sideways pull
 // -----------------------------------------------------------------------------------------------------------
 
+const PHONE = "(max-width: 679.98px)"; // no dragging here: the content just sits in place
+
 /**
  * Drag the content around (its stacking order never changes); on release it springs back to where it started, keeping the momentum of the throw.
  * The position is written straight to the DOM (no React re-renders) so it stays at display frame rate.
- * Touch: sideways drags move the card, vertical swipes still scroll the page.
+ * Touch: sideways drags move the card, vertical swipes still scroll the page. Off on phones.
  */
 export default function SpringDrag({ children, className = "" }) {
   const ref = useRef(null);
@@ -63,7 +65,7 @@ export default function SpringDrag({ children, className = "" }) {
     }
 
     function down(e) {
-      if (e.button !== 0 || drag) return;
+      if (e.button !== 0 || drag || window.matchMedia(PHONE).matches) return;
       cancelAnimationFrame(raf); // catch the card mid-flight
       el.setPointerCapture(e.pointerId);
       // invert the elastic curve so a caught card doesn't jump
@@ -116,7 +118,7 @@ export default function SpringDrag({ children, className = "" }) {
   }, []);
 
   return (
-    <div ref={ref} className={`relative cursor-grab touch-pan-y select-none will-change-transform ${className}`}>
+    <div ref={ref} className={`relative cursor-grab touch-pan-y select-none will-change-transform max-mob:cursor-auto max-mob:touch-auto max-mob:select-auto max-mob:transform-none! ${className}`}>
       {children}
     </div>
   );

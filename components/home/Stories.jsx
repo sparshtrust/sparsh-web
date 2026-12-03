@@ -1,14 +1,15 @@
 import Crop from "@/components/ui/Crop";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { storiesIntro } from "@/lib/content/home";
-import { stories } from "@/lib/content/stories";
+import { getStories } from "@/sanity/lib/stories";
 import StoriesCarousel from "./StoriesCarousel";
 import StoriesVideo from "./StoriesVideo";
 
 // Background video: put the file in /public/videos and set its path here (e.g. "/videos/stories.mp4").
 const VIDEO = null;
 
-export default function Stories() {
+export default async function Stories() {
+  const stories = await getStories();
   return (
     <section
       id="media"

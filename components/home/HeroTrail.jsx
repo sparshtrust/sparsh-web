@@ -39,8 +39,9 @@ export default function HeroTrail({ images }) {
     let lastIdx = -1;
     let lastSpawn = null;
 
-    // warm the cache so the first stamps don't pop in late
-    sources.forEach((s) => {
+    // warm the cache so the first stamps don't pop in late (not on phones, which never show them)
+    const phone = window.matchMedia("(max-width: 679.98px)").matches;
+    (phone ? [] : sources).forEach((s) => {
       const i = new Image();
       i.sizes = s.sizes;
       i.srcset = s.srcSet;
@@ -135,7 +136,7 @@ export default function HeroTrail({ images }) {
   }, []);
 
   return (
-    <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden pointer-coarse:hidden motion-reduce:hidden">
+    <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden pointer-coarse:hidden motion-reduce:hidden max-mob:hidden">
       {Array.from({ length: POOL }, (_, i) => (
         <div
           key={i}

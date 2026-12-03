@@ -8,7 +8,11 @@ import Icon from "../ui/Icon";
 import { contactHref, navLinks } from "@/lib/navigation";
 
 const linkHover = "hover:underline hover:underline-offset-4";
-const mobItem = "max-mob:flex max-mob:min-h-[44px] max-mob:items-center max-mob:px-[12px]";
+const mobItem = "max-mob:flex max-mob:min-h-[54px] max-mob:items-center max-mob:justify-between max-mob:px-[14px]";
+const mobRow = "max-mob:border-b max-mob:border-primary-green/10";
+const bar = "absolute left-[11px] h-[2px] w-[22px] rounded-full bg-primary-green transition-[translate,rotate,opacity] duration-300 ease-out motion-reduce:transition-none";
+// Phone menu motion: a soft drawer curve, used by the panel and by the About sub-menu inside it
+const drawer = "max-mob:duration-500 max-mob:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
 
 /** Floating cream nav bar. Place inside each page's hero. */
 export default function Header() {
@@ -28,7 +32,8 @@ export default function Header() {
     if (!about && !menu) return;
     const outside = (e) => {
       if (!navRef.current?.contains(e.target)) close();
-      else if (!aboutRef.current?.contains(e.target)) setAbout(false);
+      // Not in the open phone menu: collapsing the sub-menu there would move the links under the finger mid-tap
+      else if (!menu && !aboutRef.current?.contains(e.target)) setAbout(false);
     };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
@@ -59,63 +64,86 @@ export default function Header() {
         <Icon src="/icons/logo-wordmark.svg" className="h-auto w-[calc(86.245*var(--u))]" />
       </Link>
 
+      {/* Phone menu button: three lines that turn into a cross */}
       <button
         type="button"
         ref={menuBtn}
+        aria-label={menu ? "Close menu" : "Open menu"}
         aria-expanded={menu}
         aria-controls="primary-navigation"
-        onClick={() => setMenu(!menu)}
-        className="hidden min-h-[44px] items-center gap-[10px] text-[16px] leading-none max-mob:flex"
+        onClick={() => {
+          if (!menu) setAbout(false); // reopen tidy; on closing, the panel slides away as it is
+          setMenu(!menu);
+        }}
+        className="relative -mr-[8px] hidden size-[44px] max-mob:block"
       >
-        {menu ? "Close" : "Menu"}
-        <Icon src="/icons/chevron-down.svg" className={`h-auto w-[6px] transition-transform ${menu ? "-rotate-90" : "rotate-90"}`} />
+        <span className={`${bar} top-[14px] ${menu ? "translate-y-[7px] rotate-45" : ""}`} />
+        <span className={`${bar} top-[21px] ${menu ? "opacity-0" : ""}`} />
+        <span className={`${bar} top-[28px] ${menu ? "-translate-y-[7px] -rotate-45" : ""}`} />
       </button>
 
-      <nav
-        id="primary-navigation"
-        aria-label="Primary"
-        className={`flex items-center gap-42 font-display text-nav font-medium leading-none max-mob:absolute max-mob:inset-x-0 max-mob:top-[calc(100%+8px)] max-mob:flex-col max-mob:items-stretch max-mob:gap-2 max-mob:rounded-10 max-mob:bg-primary-white max-mob:p-[12px] max-mob:shadow-[0_6px_25px_#001c1740] ${menu ? "max-mob:flex" : "max-mob:hidden"}`}
-      >
-        {navLinks.map((item) =>
-          item.children ? (
-            <div key={item.label} ref={aboutRef} className="relative">
-              <button
-                type="button"
-                ref={aboutBtn}
-                aria-expanded={about}
-                aria-controls="about-navigation"
-                onClick={() => setAbout(!about)}
-                className={`flex items-center gap-[6px] ${linkHover} ${mobItem}`}
-              >
-                {item.label}
-                <Icon src="/icons/chevron-down.svg" className={`h-auto w-[6px] transition-transform ${about ? "-rotate-90" : "rotate-90"}`} />
-              </button>
-              <div
-                id="about-navigation"
-                hidden={!about}
-                className="absolute top-[calc(100%+22px)] -left-18 min-w-145 rounded-10 border border-primary-green/20 bg-primary-white p-8 shadow-[0_6px_25px_#001c1740] max-mob:static max-mob:mx-[12px] max-mob:bg-white/25 max-mob:shadow-none"
-              >
-                {item.children.map((c) => (
-                  <Link key={c.href} href={c.href} onClick={close} className={`block p-10 ${linkHover}`}>
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <Link key={item.href} href={item.href} onClick={close} className={`${linkHover} ${mobItem}`}>
-              {item.label}
-            </Link>
-          ),
-        )}
-        <Button
-          href={contactHref}
-          onClick={close}
-          className="h-48 min-h-[34px] min-w-151 max-mob:min-h-[44px] justify-between focus-visible:outline-primary-green"
+      {/* On phones this clips the panel, so it slides out from behind the bar. On larger screens it has no box. */}
+      <div className="mob:contents max-mob:pointer-events-none max-mob:absolute max-mob:-inset-x-[20px] max-mob:top-[calc(100%-12px)] max-mob:-z-10 max-mob:overflow-hidden max-mob:px-[20px] max-mob:pb-[40px]">
+        <nav
+          id="primary-navigation"
+          aria-label="Primary"
+          data-lenis-prevent={menu ? "" : undefined}
+          className={`flex items-center gap-42 font-display text-nav font-medium leading-none max-mob:mt-[20px] max-mob:max-h-[calc(100svh-100px)] max-mob:flex-col max-mob:items-stretch max-mob:gap-0 max-mob:overflow-y-auto max-mob:rounded-[14px] max-mob:bg-primary-white max-mob:p-[8px] max-mob:text-[18px] max-mob:shadow-[0_10px_30px_#001c1750] max-mob:transition-[translate,visibility] max-mob:*:shrink-0 ${drawer} ${menu ? "max-mob:pointer-events-auto" : "max-mob:invisible max-mob:-translate-y-[calc(100%+20px)]"}`}
         >
-          Contact
-        </Button>
-      </nav>
+          {navLinks.map((item) =>
+            item.children ? (
+              <div key={item.label} ref={aboutRef} className={`relative ${mobRow}`}>
+                <button
+                  type="button"
+                  ref={aboutBtn}
+                  aria-expanded={about}
+                  aria-controls="about-navigation"
+                  onClick={() => setAbout(!about)}
+                  className={`flex items-center gap-[6px] max-mob:w-full ${linkHover} ${mobItem}`}
+                >
+                  {item.label}
+                  <span className={`grid place-items-center max-mob:size-[30px] max-mob:rounded-full max-mob:transition-colors ${about ? "max-mob:bg-lime" : "max-mob:bg-primary-green/10"}`}>
+                    <Icon src="/icons/chevron-down.svg" className={`h-auto w-[6px] transition-transform duration-300 ${about ? "-rotate-90" : "rotate-90"}`} />
+                  </span>
+                </button>
+                {/* Larger screens: a dropdown. Phones: a drawer that grows from zero height. */}
+                <div
+                  id="about-navigation"
+                  className={`mob:absolute mob:top-[calc(100%+22px)] mob:-left-18 mob:min-w-145 mob:rounded-10 mob:border mob:border-primary-green/20 mob:bg-primary-white mob:p-8 mob:shadow-[0_6px_25px_#001c1740] max-mob:grid max-mob:transition-[grid-template-rows,visibility] ${drawer} ${about ? "max-mob:grid-rows-[1fr]" : "mob:hidden max-mob:invisible max-mob:grid-rows-[0fr]"}`}
+                >
+                  <div className="mob:contents max-mob:min-h-0 max-mob:overflow-hidden">
+                    <div className="mob:contents max-mob:mb-[10px] max-mob:rounded-[10px] max-mob:bg-primary-green max-mob:px-[6px] max-mob:py-[4px] max-mob:text-[16px] max-mob:text-primary-white">
+                      {item.children.map((c, i) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={close}
+                          style={{ transitionDelay: about ? `${100 + i * 60}ms` : "0ms" }}
+                          className={`block p-10 max-mob:flex max-mob:min-h-[48px] max-mob:items-center max-mob:justify-between max-mob:px-[12px] max-mob:not-first:border-t max-mob:not-first:border-primary-white/12 max-mob:transition-[opacity,translate] max-mob:duration-300 motion-reduce:transition-none ${about ? "" : "max-mob:-translate-y-[8px] max-mob:opacity-0"} ${linkHover}`}
+                        >
+                          {c.label}
+                          <Icon src="/icons/footer-arrow.svg" className="h-auto w-[10px] rotate-90 mob:hidden" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link key={item.href} href={item.href} onClick={close} className={`${linkHover} ${mobItem} ${mobRow}`}>
+                {item.label}
+              </Link>
+            ),
+          )}
+          <Button
+            href={contactHref}
+            onClick={close}
+            className="h-48 min-h-[34px] min-w-151 mob:justify-between focus-visible:outline-primary-green max-mob:mt-[10px] max-mob:h-[50px]"
+          >
+            Contact
+          </Button>
+        </nav>
+      </div>
     </Container>
     </div>
   );
