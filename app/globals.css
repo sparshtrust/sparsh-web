@@ -30,7 +30,9 @@
     --u: 0.68px;
     --gutter: 20px;
     --section-pad: 52px;
-    --heading-size: clamp(32px, 8vw, 43px);
+    --heading-size: 24px;
+    --body-size: 16px;
+    --text-badge: 14px;
   }
 }
 
@@ -209,14 +211,14 @@ footer[id] {
 }
 
 .ripple {
-  --ring: max(90px, calc(var(--u) * 150));
-  background-image: repeating-radial-gradient(circle at var(--ripple-x, 52%) 50%,
-      #06392A calc(var(--ripple) * var(--ring)),
-      #06392A calc((var(--ripple) + 0.315) * var(--ring)),
-      #084634 calc((var(--ripple) + 0.5) * var(--ring)),
-      #09503B calc((var(--ripple) + 0.685) * var(--ring)),
-      #09503B calc((var(--ripple) + 0.99) * var(--ring)),
-      #06392A calc((var(--ripple) + 1) * var(--ring)));
+  --ring: var(--ring-size, max(90px, calc(var(--u) * 150)));
+  background-image: repeating-radial-gradient(circle at var(--ripple-x, 52%) var(--ripple-y, 50%),
+      var(--ripple-a, #06392A) calc(var(--ripple) * var(--ring)),
+      var(--ripple-a, #06392A) calc((var(--ripple) + 0.315) * var(--ring)),
+      var(--ripple-mid, #084634) calc((var(--ripple) + 0.5) * var(--ring)),
+      var(--ripple-b, #09503B) calc((var(--ripple) + 0.685) * var(--ring)),
+      var(--ripple-b, #09503B) calc((var(--ripple) + 0.99) * var(--ring)),
+      var(--ripple-a, #06392A) calc((var(--ripple) + 1) * var(--ring)));
   animation: ripple 6s linear infinite;
 }
 

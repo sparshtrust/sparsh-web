@@ -14,6 +14,8 @@ const clash = localFont({
   variable: "--font-clash",
   display: "swap",
   src: [
+    { path: "./fonts/Clash_Display-Extralight.woff2", weight: "200", style: "normal" },
+    { path: "./fonts/Clash_Display-Regular.woff2", weight: "400", style: "normal" },
     { path: "./fonts/Clash_Display-Medium.woff2", weight: "500", style: "normal" },
     { path: "./fonts/Clash_Display-Semibold.woff2", weight: "600", style: "normal" },
     { path: "./fonts/Clash_Display-Bold.woff2", weight: "700", style: "normal" },

@@ -2,10 +2,10 @@ import Image from "next/image";
 
 /**
  * Reproduces a Figma image crop. `frame` = [w, h] of the visible frame,
- * `box` = [x, y, w, h] of the full image positioned inside it (Figma px).
+ * `box` = [x, y, w, h] of the full image positioned inside it (Figma px). Optional `transform` = CSS transform (flipped photos).
  * Parent must be `relative overflow-hidden`.
  */
-export default function Crop({ src, alt = "", frame, box, priority = false, loading, sizes = "(max-width: 1000px) 100vw, 50vw", className = "" }) {
+export default function Crop({ src, alt = "", frame, box, priority = false, loading, quality, sizes = "(max-width: 1000px) 100vw, 50vw", className = "", transform }) {
   const [x, y, w, h] = box;
   return (
     <Image
@@ -14,6 +14,7 @@ export default function Crop({ src, alt = "", frame, box, priority = false, load
       width={Math.round(w * 4)}
       height={Math.round(h * 4)}
       sizes={sizes}
+      quality={quality}
       priority={priority}
       loading={loading}
       draggable={false}
@@ -23,6 +24,7 @@ export default function Crop({ src, alt = "", frame, box, priority = false, load
         top: `${(100 * y) / frame[1]}%`,
         width: `${(100 * w) / frame[0]}%`,
         height: `${(100 * h) / frame[1]}%`,
+        transform,
       }}
     />
   );

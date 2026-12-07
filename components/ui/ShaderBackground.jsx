@@ -38,10 +38,10 @@ const TIMELINE_BALLS = [
  *  The glows stay in the green panel (right half beside the photo, the whole section on mobile).
  *  Their centres travel edge to edge, so up to half of each goes past the frame.
  *  X and Y run on different clocks, so the path keeps changing instead of retracing one line. */
-function TimelineBackground() {
+function TimelineBackground({ mirrored = false }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-lime">
-      <div className="absolute inset-y-0 right-0 w-1/2 overflow-hidden max-mob:w-full">
+      <div className={`absolute inset-y-0 w-1/2 overflow-hidden max-mob:w-full ${mirrored ? "left-0" : "right-0"}`}>
         {TIMELINE_BALLS.map(({ x, y }) => (
           <div key={x} className={`drift-x absolute inset-0 ${x}`}>
             <div className={`drift-y absolute inset-0 ${y}`}>
@@ -90,8 +90,8 @@ const variants = {
   },
 };
 
-export default function ShaderBackground({ variant }) {
-  if (variant === "timeline") return <TimelineBackground />;
+export default function ShaderBackground({ variant, mirrored = false }) {
+  if (variant === "timeline") return <TimelineBackground mirrored={mirrored} />;
   if (variant === "donation") return <DonationRipple />;
   const { opacity, ...style } = variants[variant];
   return (

@@ -1,0 +1,18 @@
+import Image from "next/image";
+import { donorWall } from "@/lib/content/donors";
+
+// Cream rounded panel with a 5-column grid of logo cards (2 columns on phones).
+// Card = 284:248; the logo sits in a 200x200 area (24px / 42px padding at 1920).
+export default function DonorGrid() {
+  return (
+    <section aria-label={donorWall.title} className="rounded-42 bg-primary-white py-[var(--section-pad)] text-primary-green max-mob:rounded-[22px]">
+      <ul className="container-site grid max-w-[calc(1516*var(--u))] grid-cols-5 gap-24 max-tab:grid-cols-3 max-tab:gap-[16px] max-tab:max-w-[700px] max-mob:max-w-none max-mob:grid-cols-2 max-mob:gap-x-[16px] max-mob:gap-y-[30px]">
+        {donorWall.items.map((d, i) => (
+          <li key={i} className="grid aspect-[284/248] place-items-center rounded-12 border-primary-green bg-white px-[calc(42/284*100%)] py-[calc(24/284*100%)] max-mob:border max-mob:rounded-[12px]">
+            <Image src={d.logo} alt={d.name} width={354} height={354} sizes="(max-width: 680px) 45vw, 200px" className="aspect-square h-auto w-full object-contain" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

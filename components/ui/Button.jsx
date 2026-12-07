@@ -21,19 +21,20 @@ const motion = "group-hover:translate-x-[calc(32*var(--u))] group-focus-visible:
  */
 export default function Button({ children, href, onClick, variant = "lime", className = "", ...props }) {
   const cls = `${base} ${variants[variant]} ${className}`;
+  // The content hugs itself inside the button, so the left arrow always lands next to the label (also in full-width buttons)
   const inner = (
-    <>
+    <span className="relative inline-flex items-center gap-8">
       <span className={`transition-transform duration-300 ease-out ${motion}`}>{children}</span>
       <span className={`${circle} group-hover:scale-[0.33] group-hover:opacity-0 group-focus-visible:scale-[0.33] group-focus-visible:opacity-0`}>
         <Icon src="/icons/arrow-cta.svg" className={arrowImg} />
       </span>
       <span
         aria-hidden="true"
-        className={`${circle} absolute top-1/2 left-24 -translate-y-1/2 scale-[0.25] opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100`}
+        className={`${circle} absolute top-1/2 left-0 -translate-y-1/2 scale-[0.25] opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100`}
       >
         <Icon src="/icons/arrow-cta-left.svg" className={arrowImg} />
       </span>
-    </>
+    </span>
   );
   return href ? (
     <Link href={href} className={cls} {...props}>

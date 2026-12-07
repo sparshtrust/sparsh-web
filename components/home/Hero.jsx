@@ -14,10 +14,10 @@ export default function Hero() {
       <HeroTrail images={heroCollage.map((c) => c.src)} />
 
       <div className="relative mx-auto flex w-[min(calc(1082*var(--u)),calc(100%-2*var(--gutter)))] flex-col items-center gap-16 text-center max-mob:items-start max-mob:text-left max-tab:w-[min(82%,760px)] max-mob:w-[calc(100%-2*var(--gutter))] max-mob:gap-[18px]">
-        <h1 id="hero-title" className="relative z-10 text-h1 leading-none max-tab:text-[clamp(48px,6.5vw,66px)] max-mob:text-[clamp(38px,9.4vw,60px)]">
+        <h1 id="hero-title" className="capitalize relative z-10 text-h1 leading-none max-tab:text-[clamp(48px,6.5vw,66px)] max-mob:text-[clamp(38px,9.4vw,60px)]">
           {hero.title}
         </h1>
-        <p className="relative z-10 w-[min(100%,calc(668*var(--u)))] max-tab:w-[min(100%,550px)]">{hero.text}</p>
+        <p className="relative z-10 w-[min(100%,calc(668*var(--u)))] text-[16px] max-tab:w-[min(100%,550px)]">{hero.text}</p>
         <Button href={hero.cta.href} className="relative z-30 mt-16 min-h-56 max-tab:min-h-[44px]">
           {hero.cta.label}
         </Button>

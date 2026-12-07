@@ -1,7 +1,7 @@
 /** Small label with a square bullet shown above / beside section titles.
- *  Clash Display Semibold, uppercase. tone: "lime" (on dark) | "green" (on light). */
+ *  Clash Display Semibold, uppercase. tone: "lime" (on dark) | "green" (on light) | "white". */
 export default function Badge({ children, tone = "lime", className = "" }) {
-  const color = tone === "green" ? "text-primary-green" : "text-lime";
+  const color = tone === "green" ? "text-primary-green" : tone === "white" ? "text-primary-white" : "text-lime";
   return (
     <p
       className={`flex items-center gap-8 font-display text-badge font-semibold uppercase leading-[1.1] ${color} ${className}`}
