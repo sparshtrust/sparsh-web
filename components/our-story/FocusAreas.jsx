@@ -10,7 +10,7 @@ export default function FocusAreas() {
     <section
       id="focus-areas"
       aria-labelledby="focus-title"
-      className="rounded-42 bg-primary-white bg-[url('/backgrounds/impact.svg')] bg-center py-[var(--section-pad)] text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto] max-mob:rounded-[22px]"
+      className="rounded-42 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] py-[var(--section-pad)] text-primary-green max-mob:rounded-[22px]"
     >
       <SectionIntro
         tone="green"

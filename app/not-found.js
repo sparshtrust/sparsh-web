@@ -13,7 +13,7 @@ export default function NotFound() {
       <main>
         <section
           aria-labelledby="not-found-title"
-          className="relative isolate flex min-h-[calc(900*var(--u))] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat [background-size:min(100%,1920px)_auto] max-mob:[background-size:1920px_auto] px-[var(--gutter)] pt-[calc(160*var(--u))] pb-[calc(100*var(--u))] text-center max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-56"
+          className="relative isolate flex min-h-[calc(900*var(--u))] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/noise-green.png')] bg-[length:512px_512px] px-[var(--gutter)] pt-[calc(160*var(--u))] pb-[calc(100*var(--u))] text-center max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-56"
         >
           {/* The logo image sits in the zero. Its size is in em, so it scales with the numerals. */}
           <p aria-hidden="true" className="relative font-display text-[min(380px,calc(560*var(--u)))] leading-[0.8] font-semibold text-lime max-mob:text-[150px] max-mob:font-semibold">

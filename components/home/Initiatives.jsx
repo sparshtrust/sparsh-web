@@ -11,7 +11,7 @@ export default async function Initiatives() {
     <section
       id="initiatives"
       aria-labelledby="initiatives-title"
-      className="overflow-clip bg-primary-green bg-[url('/backgrounds/initiatives.svg')] bg-center py-[var(--section-pad)] [background-size:max(100%,calc(2046*var(--u)))_auto]"
+      className="overflow-clip bg-primary-green bg-[url('/backgrounds/noise-green.png')] bg-[length:512px_512px] py-[var(--section-pad)]"
     >
       <SectionIntro badge={badge} title={title} titleId="initiatives-title" text={text}>
         <Button href={cta.href}>{cta.label}</Button>

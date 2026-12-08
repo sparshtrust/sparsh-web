@@ -8,7 +8,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/hero.svg')] bg-top bg-no-repeat pt-[calc(96*var(--u)+clamp(0px,(100svh_-_640px)*0.25,112px))] pb-100 [background-size:min(100%,1920px)_auto] max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-[60px] max-mob:[background-size:1920px_auto]"
+      className="relative isolate flex min-h-[max(100svh,720px)] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/noise-green.png')] bg-[length:512px_512px] pt-[calc(96*var(--u)+clamp(0px,(100svh_-_640px)*0.25,112px))] pb-100 max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-[60px]"
     >
       {/* Cursor-trail photos (mouse devices) */}
       <HeroTrail images={heroCollage.map((c) => c.src)} />

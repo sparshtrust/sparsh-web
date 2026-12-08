@@ -7,7 +7,7 @@ export default function Impact() {
     <section
       id="impact"
       aria-labelledby="impact-title"
-      className="min-h-919 max-mob:min-h-0 bg-primary-white bg-[url('/backgrounds/impact.svg')] bg-center py-[var(--section-pad)] text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto]"
+      className="min-h-919 max-mob:min-h-0 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] py-[var(--section-pad)] text-primary-green"
     >
       <SectionIntro
         tone="green"

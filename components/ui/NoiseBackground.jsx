@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-// Green sections use the same noise texture as the home hero (/backgrounds/hero.svg, 1920 wide), repeated down the section.
+// Green sections use the same grain as the home hero: a small pre-rendered PNG tile (/backgrounds/noise-green.png). A live SVG noise filter was redrawn on scroll / animation and made pages lag.
 // Mounted after first paint / idle time, so it never delays the initial load. Place inside a `relative isolate` parent.
-const NOISE = "url('/backgrounds/hero.svg')";
+const NOISE = "url('/backgrounds/noise-green.png')";
 
 // Previous light/dark grain (soft-light blend): kept for the lime panel, where black noise would look dirty.
 const SOFT_NOISE =
@@ -30,7 +30,7 @@ export default function NoiseBackground({ className = "", variant = "mono", opac
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 -z-10 transition-opacity duration-700 ${soft ? "mix-blend-soft-light" : ""} ${className}`}
-      style={{ backgroundImage: soft ? SOFT_NOISE : NOISE, backgroundSize: soft ? "220px 220px" : "min(100%, 1920px) auto", backgroundPosition: soft ? undefined : "top center", backgroundRepeat: soft ? undefined : "repeat-y", opacity: ready ? level : 0 }}
+      style={{ backgroundImage: soft ? SOFT_NOISE : NOISE, backgroundSize: soft ? "220px 220px" : "512px 512px", opacity: ready ? level : 0 }}
     />
   );
 }

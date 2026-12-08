@@ -31,7 +31,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label="Testimonials"
-      className="bg-primary-green bg-[url('/backgrounds/testimonials.svg')] bg-center py-[var(--section-pad)] [background-size:max(100%,calc(1974*var(--u)))_auto]"
+      className="bg-primary-green bg-[url('/backgrounds/noise-green.png')] bg-[length:512px_512px] py-[var(--section-pad)]"
     >
       <Container
         onKeyDown={onKeyDown}

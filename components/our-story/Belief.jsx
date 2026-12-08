@@ -10,7 +10,7 @@ export default function Belief() {
     <section
       id="belief"
       aria-labelledby="belief-title"
-      className="flex min-h-[var(--belief-h)] items-center rounded-42 bg-primary-white bg-[url('/backgrounds/seed-a.svg')] bg-center py-[var(--belief-pad)] text-primary-green [--belief-h:clamp(600px,100svh,calc(900*var(--u)))] [--belief-pad:max(40px,calc(80*var(--u)))] [background-size:max(100%,calc(2010*var(--u)))_auto] max-mob:block max-mob:min-h-0 max-mob:rounded-[22px] max-mob:py-[var(--section-pad)]"
+      className="flex min-h-[var(--belief-h)] items-center rounded-42 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] py-[var(--belief-pad)] text-primary-green [--belief-h:clamp(600px,100svh,calc(900*var(--u)))] [--belief-pad:max(40px,calc(80*var(--u)))] max-mob:block max-mob:min-h-0 max-mob:rounded-[22px] max-mob:py-[var(--section-pad)]"
     >
       <div className="container-site grid grid-cols-2 items-center max-mob:flex max-mob:flex-col max-mob:items-stretch max-mob:gap-32">
         {/* Figma: two equal halves. The photo keeps its 680/740 ratio from the section height (740 of 900) and sits at the left of its half; the text starts exactly at the centre line. */}

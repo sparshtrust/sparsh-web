@@ -9,7 +9,7 @@ export default function Donors() {
     <section
       id="donors"
       aria-labelledby="donors-title"
-      className="min-h-1043 overflow-clip bg-primary-white bg-[url('/backgrounds/donors.svg')] bg-center py-[var(--section-pad)] text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto] max-mob:min-h-0"
+      className="min-h-1043 overflow-clip bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] py-[var(--section-pad)] text-primary-green max-mob:min-h-0"
     >
       <SectionIntro
         tone="green"

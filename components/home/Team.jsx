@@ -14,7 +14,7 @@ export default function Team({ tone = "light" }) {
       className={`relative isolate overflow-x-clip ${
         dark
           ? "bg-primary-green text-primary-white"
-          : "bg-primary-white bg-[url('/backgrounds/team.svg')] bg-center text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto]"
+          : "bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] text-primary-green"
       }`}
     >
       {dark && <NoiseBackground />}

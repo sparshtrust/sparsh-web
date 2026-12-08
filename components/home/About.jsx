@@ -11,7 +11,7 @@ export default async function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="rounded-42 bg-primary-white bg-[url('/backgrounds/seed-a.svg')] bg-center text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto] max-mob:rounded-[22px]"
+      className="rounded-42 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] text-primary-green max-mob:rounded-[22px]"
     >
       <Container className="grid min-h-784 grid-cols-2 grid-rows-[calc(219*var(--u))_auto] items-start gap-x-24 py-[var(--section-pad)] max-tab:grid-rows-[auto_1fr] max-tab:gap-y-20 max-mob:flex max-mob:flex-col max-mob:items-stretch max-mob:gap-20">
         <Badge tone="green" className="[grid-area:1/1] max-mob:[grid-area:auto]">

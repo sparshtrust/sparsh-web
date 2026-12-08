@@ -17,7 +17,7 @@ export default function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="min-h-794 bg-primary-white bg-[url('/backgrounds/seed-a.svg')] bg-center py-[var(--section-pad)] text-primary-green [background-size:max(100%,calc(2010*var(--u)))_auto]"
+      className="min-h-794 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] py-[var(--section-pad)] text-primary-green"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Container className="grid grid-cols-[32.38%_50.06%] justify-between max-tab:grid-cols-[39%_55%] max-mob:grid-cols-1 max-mob:gap-36">
