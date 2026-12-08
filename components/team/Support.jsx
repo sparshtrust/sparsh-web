@@ -4,12 +4,12 @@ import { support } from "@/lib/content/team";
 
 // Lime rounded call-to-action panel: rings rising from the bottom, plus grain.
 // The panel sits in a green wrapper that carries the same noise as the Team section above, so the spacing around it matches.
-// tone "green" = noise around the panel (Our Team); "cream" = plain cream around it, no noise.
-export default function Support({ tone = "green" }) {
-  const cream = tone === "cream";
+// tone "green" = noise around the panel (Our Team); "cream" = plain cream around it, no noise;
+// "none" = no background at all, for when it sits inside another panel (initiative details); `className` adjusts the spacing.
+export default function Support({ tone = "green", className = "pt-[calc(157*var(--u))] pb-[calc(131*var(--u))] max-mob:pt-[60px] max-mob:pb-[56px]" }) {
   return (
-    <div className={`relative isolate pt-[calc(157*var(--u))] pb-[calc(131*var(--u))] max-mob:pt-[60px] max-mob:pb-[56px] ${cream ? "bg-primary-white" : ""}`}>
-      {!cream && <NoiseBackground />}
+    <div className={`relative isolate ${className} ${tone === "cream" ? "bg-primary-white" : ""}`}>
+      {tone === "green" && <NoiseBackground />}
       <section
         aria-labelledby="support-title"
         className="container-site relative isolate grid min-h-[calc(500*var(--u))] place-items-center overflow-clip rounded-[max(20px,calc(32*var(--u)))] bg-lime px-20 py-48 text-center text-primary-green"

@@ -49,31 +49,85 @@ export async function getAllInitiatives() {
   return builtIn.filter((d) => !seen.has(d.slug) && seen.add(d.slug)).map(toCard);
 }
 
+const PHOTO = `_key, alt, asset, crop, hotspot, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height`;
+
 const DETAIL_QUERY = `*[${BASE} && slug.current == $slug][0] {
-  ${FIELDS}, objective, sections[]{ _key, heading, body },
-  gallery[defined(asset)]{ _key, alt, asset, crop, hotspot, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
+  ${FIELDS}, heroImage, focus, objective, videoPoster, "video": video.asset->url,
+  sections[]{ _key, heading, body, content[]{ ..., _type == "storyPhotos" => { "images": images[defined(asset)]{ ${PHOTO} } } } },
+  gallery[defined(asset)]{ ${PHOTO} },
   seo { title, description, noIndex, ogImage }
 }`;
+
+/** A Sanity photo -> { src, alt, position } (position keeps the editor's hotspot in view inside cropped frames). */
+function toPhoto(g, title) {
+  return {
+    key: g._key,
+    src: urlFor(g).width(1600).auto("format").url(),
+    w: g.w || 1600,
+    h: g.h || 1200,
+    alt: g.alt || title,
+    position: g.hotspot ? `${(g.hotspot.x * 100).toFixed(1)}% ${(g.hotspot.y * 100).toFixed(1)}%` : undefined,
+  };
+}
+
+/**
+ * Story rows for the details page: [{ key, label, blocks }], blocks being
+ * { type: "lead" | "text" | "photos" | "quote" | "stats", ... }.
+ * Also returns `photos`: every photo on the page in order (the viewer steps through these), each block photo carrying its `index`.
+ * Sections without Content blocks (imported ones) show their Text with the next two gallery photos.
+ */
+function buildStory(doc) {
+  const photos = [];
+  const add = (g) => {
+    const p = { ...toPhoto(g, doc.title), index: photos.length };
+    photos.push(p);
+    return p;
+  };
+  const spare = [...(doc.gallery || [])];
+  const rows = [];
+
+  if (doc.objective) rows.push({ key: "objective", label: "Objective", blocks: [{ key: "objective", type: "lead", text: doc.objective }] });
+
+  for (const s of doc.sections || []) {
+    const blocks = [];
+    if (s.content?.length) {
+      for (const b of s.content) {
+        if (b._type === "storyLead" && b.text) blocks.push({ key: b._key, type: "lead", text: b.text });
+        else if (b._type === "storyText" && b.body?.length) blocks.push({ key: b._key, type: "text", body: b.body });
+        else if (b._type === "storyQuote" && b.body?.length) blocks.push({ key: b._key, type: "quote", body: b.body });
+        else if (b._type === "storyStats" && b.items?.length) blocks.push({ key: b._key, type: "stats", items: b.items.map((i) => ({ key: i._key, value: i.value, title: i.title, text: i.text })) });
+        else if (b._type === "storyPhotos" && b.images?.length) blocks.push({ key: b._key, type: "photos", shape: b.shape || "wide", images: b.images.map(add) });
+      }
+    } else {
+      if (s.body?.length) blocks.push({ key: `${s._key}-text`, type: "text", body: s.body });
+      const pair = spare.splice(0, 2);
+      if (pair.length) blocks.push({ key: `${s._key}-photos`, type: "photos", shape: "wide", images: pair.map(add) });
+    }
+    if (blocks.length) rows.push({ key: s._key, label: s.heading, blocks });
+  }
+
+  // Gallery photos not placed in a row can still be browsed in the photo viewer
+  const rest = spare.map(add);
+  return { rows, photos, posterPhoto: rest[0] || photos[0] };
+}
 
 /** One initiative for its details page, or null. Refreshed at most once a minute. */
 export async function getInitiative(slug) {
   const doc = await client.withConfig({ useCdn: false }).fetch(DETAIL_QUERY, { slug }, { next: { revalidate: 60, tags: ["initiative"] } });
   if (!doc) return null;
   const card = toCard(doc, 0);
+  const { rows, photos, posterPhoto } = buildStory(doc);
+  const hero = doc.heroImage?.asset ? doc.heroImage : doc.image;
   return {
     ...card,
-    coverUrl: urlFor(doc.image).width(1600).auto("format").url(),
-    coverW: 1600,
-    coverH: 1000,
+    focus: doc.focus || "",
+    heroUrl: urlFor(hero).width(2400).auto("format").url(),
+    heroPosition: hero.hotspot ? `${(hero.hotspot.x * 100).toFixed(1)}% ${(hero.hotspot.y * 100).toFixed(1)}%` : "center",
     objective: doc.objective || "",
-    sections: doc.sections || [],
-    gallery: (doc.gallery || []).map((g) => ({
-      key: g._key,
-      src: urlFor(g).width(1200).auto("format").url(),
-      w: g.w || 1200,
-      h: g.h || 900,
-      alt: g.alt || doc.title,
-    })),
+    rows,
+    photos,
+    video: doc.video || null,
+    poster: doc.videoPoster?.asset ? { src: urlFor(doc.videoPoster).width(1800).auto("format").url(), position: undefined } : posterPhoto || null,
     seo: {
       title: doc.seo?.title,
       description: doc.seo?.description,
@@ -81,6 +135,13 @@ export async function getInitiative(slug) {
       image: urlFor(doc.seo?.ogImage?.asset ? doc.seo.ogImage : doc.image).width(1200).height(630).fit("crop").url(),
     },
   };
+}
+
+/** Up to `count` other initiatives for "Explore more": same project type first, then the rest, in display order. */
+export async function getRelatedInitiatives(item, count = 4) {
+  const others = (await getAllInitiatives()).filter((i) => i.slug !== item.slug);
+  const same = others.filter((i) => i.projectType === item.projectType);
+  return [...same, ...others.filter((i) => i.projectType !== item.projectType)].slice(0, count);
 }
 
 /** Slugs of every initiative (details pages built ahead of time + sitemap). */

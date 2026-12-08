@@ -1,3 +1,4 @@
+import CountUp from "@/components/ui/CountUp";
 import PageHero from "@/components/ui/PageHero";
 import { storyHero } from "@/lib/content/our-story";
 
@@ -12,7 +13,9 @@ export default function StoryHero() {
             key={s.label}
             className="flex flex-col items-start gap-4 text-left mob:px-48 mob:first:pl-0 mob:last:pr-0 mob:not-first:border-l mob:not-first:border-white/20"
           >
-            <dd className="font-display text-[max(30px,calc(36*var(--u)))] max-mob:text-[42px] font-bold leading-none text-lime">{s.value}</dd>
+            <dd className="font-display text-[max(30px,calc(36*var(--u)))] max-mob:text-[42px] font-bold leading-none text-lime">
+              <CountUp value={s.value} />
+            </dd>
             <dt className="text-[max(12px,calc(14*var(--u)))] text-primary-white/70 max-mob:text-[16px]">{s.label}</dt>
           </div>
         ))}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import CarouselArrow from "@/components/ui/CarouselArrow";
+import CountUp from "@/components/ui/CountUp";
 
 // Phone slider arrows: outlined circles instead of the filled lime ones
 const arrow = "border-[1.5px] border-primary-green bg-transparent! shadow-none!";
@@ -32,7 +33,7 @@ export default function ImpactStats({ stats }) {
           >
             <dt>
               <span className="absolute top-42 left-42 font-display text-[calc(64*var(--u))] font-semibold leading-[1.1] max-tab:top-24 max-tab:left-22 max-mob:static max-mob:mb-[8px] max-mob:block max-mob:text-[54px] max-mob:font-bold max-mob:leading-none">
-                {s.value}
+                <CountUp value={s.value} />
               </span>
               <span className="block text-[max(14px,calc(18*var(--u)))] font-bold leading-[1.4] tracking-[-0.5px] max-mob:text-[16px] max-mob:capitalize">{s.title}</span>
             </dt>

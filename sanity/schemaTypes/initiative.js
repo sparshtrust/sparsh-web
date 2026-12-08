@@ -52,25 +52,129 @@ export const initiative = defineType({
 
     // ---- Details page (/our-initiatives/<slug>)
     defineField({
+      name: "heroImage",
+      title: "Top banner image (optional)",
+      type: "image",
+      group: "details",
+      options: { hotspot: true },
+      description: "The photo behind the title, under a green tint. Leave empty to use the card image.",
+    }),
+    defineField({
+      name: "focus",
+      title: "Focus tag (optional)",
+      type: "string",
+      group: "details",
+      description: "Shown as a tag next to the project type and status, e.g. Nutrition, Education, Healthcare.",
+    }),
+    defineField({
       name: "objective",
       type: "text",
       rows: 3,
       group: "details",
-      description: "One or two sentences on what this initiative sets out to do. Also used as the page's search description when SEO is empty.",
+      description: "One or two sentences on what this initiative sets out to do. Opens the page as the first row. Also used as the page's search description when SEO is empty.",
     }),
     defineField({
       name: "sections",
       title: "Story sections",
       type: "array",
       group: "details",
-      description: "e.g. Why did we do it? / What did we do? / Outcome",
+      description: "Each section is one row of the page: its label on the left, its content on the right. e.g. Why did we do it? / What did we do? / Outcome",
       of: [
         {
           type: "object",
           name: "section",
           fields: [
-            defineField({ name: "heading", type: "string", validation: (r) => r.required() }),
-            defineField({ name: "body", type: "array", of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [{ title: "Bullet", value: "bullet" }] }] }),
+            defineField({ name: "heading", title: "Label", type: "string", description: "The small label on the left, e.g. Why did we do it?", validation: (r) => r.required() }),
+            defineField({
+              name: "content",
+              type: "array",
+              description: "Build the row from blocks, in the order they should appear. When this is empty, the Text below is shown with two gallery photos.",
+              of: [
+                {
+                  type: "object",
+                  name: "storyLead",
+                  title: "Headline",
+                  fields: [defineField({ name: "text", type: "text", rows: 3, description: "A short statement in large type.", validation: (r) => r.required() })],
+                  preview: { select: { title: "text" }, prepare: ({ title }) => ({ title, subtitle: "Headline" }) },
+                },
+                {
+                  type: "object",
+                  name: "storyText",
+                  title: "Text",
+                  fields: [defineField({ name: "body", type: "array", of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [{ title: "Bullet", value: "bullet" }] }] })],
+                  preview: { select: { body: "body" }, prepare: ({ body }) => ({ title: body?.[0]?.children?.map((c) => c.text).join("") || "Text", subtitle: "Text" }) },
+                },
+                {
+                  type: "object",
+                  name: "storyPhotos",
+                  title: "Photos",
+                  fields: [
+                    defineField({
+                      name: "images",
+                      type: "array",
+                      options: { layout: "grid" },
+                      description: "One photo spans the full width; two or more sit side by side, two per row.",
+                      of: [{ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string" })] }],
+                      validation: (r) => r.min(1),
+                    }),
+                    defineField({
+                      name: "shape",
+                      type: "string",
+                      options: { list: [{ title: "Wide", value: "wide" }, { title: "Tall", value: "tall" }], layout: "radio", direction: "horizontal" },
+                      initialValue: "wide",
+                      description: "Frame shape for side-by-side photos.",
+                    }),
+                  ],
+                  preview: { select: { images: "images" }, prepare: ({ images }) => ({ title: `${images?.length || 0} photo(s)`, subtitle: "Photos", media: images?.[0] }) },
+                },
+                {
+                  type: "object",
+                  name: "storyQuote",
+                  title: "Large text / quote",
+                  fields: [
+                    defineField({
+                      name: "body",
+                      type: "array",
+                      description: "Large type. Use bold to highlight words.",
+                      of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [], marks: { decorators: [{ title: "Bold", value: "strong" }], annotations: [] } }],
+                    }),
+                  ],
+                  preview: { select: { body: "body" }, prepare: ({ body }) => ({ title: body?.[0]?.children?.map((c) => c.text).join("") || "Large text", subtitle: "Large text / quote" }) },
+                },
+                {
+                  type: "object",
+                  name: "storyStats",
+                  title: "Impact numbers",
+                  fields: [
+                    defineField({
+                      name: "items",
+                      type: "array",
+                      validation: (r) => r.min(1).max(4),
+                      of: [
+                        {
+                          type: "object",
+                          name: "stat",
+                          fields: [
+                            defineField({ name: "value", type: "string", description: 'e.g. 120+ or 08+ (counts up from 0)', validation: (r) => r.required() }),
+                            defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+                            defineField({ name: "text", type: "text", rows: 2 }),
+                          ],
+                          preview: { select: { title: "value", subtitle: "title" } },
+                        },
+                      ],
+                    }),
+                  ],
+                  preview: { select: { items: "items" }, prepare: ({ items }) => ({ title: (items || []).map((i) => i.value).join(" · ") || "Impact numbers", subtitle: "Impact numbers" }) },
+                },
+              ],
+            }),
+            defineField({
+              name: "body",
+              title: "Text (simple)",
+              type: "array",
+              description: "Used only when Content is empty.",
+              of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [{ title: "Bullet", value: "bullet" }] }],
+            }),
           ],
           preview: { select: { title: "heading" } },
         },
@@ -81,7 +185,24 @@ export const initiative = defineType({
       type: "array",
       group: "details",
       options: { layout: "grid" },
+      description: "Fills the photo slots of sections built from Text (simple). Visitors can click any photo to browse them all.",
       of: [{ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string" })] }],
+    }),
+    defineField({
+      name: "video",
+      title: "Visual story video (optional)",
+      type: "file",
+      group: "details",
+      options: { accept: "video/mp4" },
+      description: "Adds a Visual story row with a play button at the end of the story. No video = no Visual story row. MP4 (H.264), 720p, exported for web.",
+    }),
+    defineField({
+      name: "videoPoster",
+      title: "Visual story picture (optional)",
+      type: "image",
+      group: "details",
+      options: { hotspot: true },
+      description: "The picture under the play button. Leave empty to use a gallery photo.",
     }),
 
     defineField({ name: "showOnHome", title: "Show on home page", type: "boolean", group: "home", initialValue: false, description: "Adds this initiative to the home page carousel." }),

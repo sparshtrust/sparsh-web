@@ -4,14 +4,17 @@ import { useEffect, useId, useRef, useState } from "react";
 
 const heading = "font-display text-[max(11px,calc(14*var(--u)))] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-primary-green";
 
+// Every option shows its count: green when chosen, grey otherwise (colours ease between the two)
 const Count = ({ n, active }) => (
-  <span className={`inline-grid min-w-[max(22px,calc(28*var(--u)))] place-items-center rounded-full px-[max(6px,calc(8*var(--u)))] py-[2px] font-sans text-[max(10px,calc(12*var(--u)))] font-semibold leading-[1.4] text-primary-green ${active ? "bg-lime" : "bg-[#E9DED2]"}`}>
+  <span
+    className={`inline-grid min-w-[max(22px,calc(28*var(--u)))] place-items-center rounded-full px-[max(6px,calc(8*var(--u)))] py-[2px] font-sans text-[max(10px,calc(12*var(--u)))] font-semibold leading-[1.4] tabular-nums transition-colors duration-300 ease-out ${active ? "bg-primary-green text-primary-white" : "bg-[#E4E0DA] text-primary-green/60"}`}
+  >
     {n}
   </span>
 );
 
 /**
- * Desktop filter: a single-choice radio list. The chosen option shows its count.
+ * Desktop filter: a single-choice radio list. Every option shows its count; the chosen one's is green.
  * `options` = [{ value, label, count }].
  */
 export function RadioFilter({ title, name, options, value, onChange }) {
@@ -26,14 +29,23 @@ export function RadioFilter({ title, name, options, value, onChange }) {
             className={`group flex cursor-pointer items-center gap-[max(8px,calc(12*var(--u)))] py-[max(9px,calc(12*var(--u)))] font-display text-[max(14px,calc(18*var(--u)))] font-medium leading-[1.2] text-primary-green ${i < options.length - 1 ? "border-b border-primary-green/15" : ""}`}
           >
             <input type="radio" name={name} value={o.value} checked={on} onChange={() => onChange(o.value)} className="peer sr-only" />
-            <span
+            {/* Drawn as SVG: CSS borders on a fractional-px box round unevenly (ovals, off-centre dot); SVG always stays a true circle */}
+            <svg
               aria-hidden="true"
-              className="grid size-[max(14px,calc(18*var(--u)))] shrink-0 place-items-center aspect-square rounded-full border-[1.5px] border-primary-green transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-green"
+              viewBox="0 0 18 18"
+              className="block size-[max(14px,calc(18*var(--u)))] shrink-0 overflow-visible rounded-full text-primary-green peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-green"
             >
-              <span className={`size-[55%] rounded-full aspect-square bg-primary-green transition-transform duration-200 ${on ? "scale-100" : "scale-0"}`} />
-            </span>
-            <span className="transition-opacity group-hover:opacity-75">{o.label}</span>
-            {on && <Count n={o.count} active />}
+              <circle cx="9" cy="9" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle
+                cx="9"
+                cy="9"
+                r="5"
+                fill="currentColor"
+                className={`origin-center transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] [transform-box:fill-box] ${on ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+              />
+            </svg>
+            <span className="transition-opacity duration-200 group-hover:opacity-75">{o.label}</span>
+            <Count n={o.count} active={on} />
           </label>
         );
       })}
@@ -111,7 +123,7 @@ export function DropdownFilter({ title, options, value, onChange, align = "left"
           id={`${id}-list`}
           role="listbox"
           aria-labelledby={`${id}-label`}
-          className={`absolute top-[calc(100%+6px)] z-30 grid w-max min-w-full max-w-[calc(100vw-2*var(--gutter))] gap-[2px] ${align === "right" ? "right-0" : "left-0"} rounded-[14px] border border-primary-green/10 bg-[#FBF6F1] p-[6px] text-primary-green shadow-[0_10px_30px_#06392a26]`}
+          className={`absolute top-[calc(100%+6px)] z-30 grid origin-top animate-[dropdown-in_180ms_ease-out] motion-reduce:animate-none w-max min-w-full max-w-[calc(100vw-2*var(--gutter))] gap-[2px] ${align === "right" ? "right-0" : "left-0"} rounded-[14px] border border-primary-green/10 bg-[#FBF6F1] p-[6px] text-primary-green shadow-[0_10px_30px_#06392a26]`}
         >
           {options.map((o, i) => {
             const on = o.value === current.value;
@@ -123,7 +135,7 @@ export function DropdownFilter({ title, options, value, onChange, align = "left"
                 aria-selected={on}
                 onPointerEnter={() => setActive(i)}
                 onClick={() => pick(i)}
-                className={`flex cursor-pointer items-center gap-[10px] rounded-[10px] px-[10px] py-[10px] font-sans text-[14px] ${on || i === active ? "bg-[#EFE5DA]" : ""} ${on ? "font-semibold" : ""}`}
+                className={`flex cursor-pointer items-center gap-[10px] rounded-[10px] px-[10px] py-[10px] font-sans text-[14px] transition-colors duration-200 ${on || i === active ? "bg-[#EFE5DA]" : ""} ${on ? "font-semibold" : ""}`}
               >
                 <svg aria-hidden="true" className={`shrink-0 ${on ? "" : "invisible"}`} width="13" height="10" viewBox="0 0 13 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M1.5 5.2 4.8 8.5 11.5 1.5" />

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import Footer from "@/components/layout/Footer";
@@ -11,6 +12,7 @@ export default function SiteLayout({ children }) {
       <Header />
       {children}
       <Footer />
+      <Analytics />
     </ReactLenis>
   );
 }

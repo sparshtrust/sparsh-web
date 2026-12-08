@@ -96,10 +96,15 @@ export default function InitiativesExplorer({ items, initialType = ALL, initialS
           </p>
 
           {results.length ? (
-            <ul className="grid grid-cols-3 gap-x-[calc(40*var(--u))] gap-y-[calc(48*var(--u))] max-tab:grid-cols-2 max-tab:gap-[20px] max-mob:grid-cols-1 max-mob:gap-[24px]">
-              {shown.map((item) => (
+            // Keyed on the filters: a filter change re-runs the cards' entrance, so the new set fades up in a short cascade
+            // instead of swapping in place. Each batch of 9 cascades the same way as it loads.
+            <ul
+              key={`${type}-${status}`}
+              className="grid grid-cols-3 gap-x-[calc(40*var(--u))] gap-y-[calc(48*var(--u))] max-tab:grid-cols-2 max-tab:gap-[20px] max-mob:grid-cols-1 max-mob:gap-[24px]"
+            >
+              {shown.map((item, i) => (
                 <li key={item.id}>
-                  <ProjectCard item={item} />
+                  <ProjectCard item={item} delay={(i % PAGE_SIZE) * 60} />
                 </li>
               ))}
               {/* Placeholders for the next batch while it is on its way */}
