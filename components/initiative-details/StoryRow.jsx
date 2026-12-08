@@ -17,9 +17,9 @@ const FULL_SIZES = "(max-width: 1000px) 90vw, 1070px";
 
 export function Eyebrow({ children, className = "" }) {
   return (
-    <span className={`inline-flex items-center gap-8 font-display text-badge font-bold uppercase leading-[1.1] ${className}`}>
+    <span className={`inline-flex min-h-[1.1em] items-center gap-8 font-display text-badge font-bold uppercase leading-[1.1] ${className}`}>
       <span aria-hidden="true" className="block size-[max(6px,calc(8*var(--u)))] shrink-0 bg-current" />
-      {children}
+      <span className="trim-caps">{children}</span>
     </span>
   );
 }

@@ -118,6 +118,13 @@
   margin-inline: auto;
 }
 
+/* Trims a text box to exactly the capital letters (cap height to baseline). Used on uppercase badge labels so a
+   centred square bullet lines up with the middle of the letters, instead of the font's uneven line box.
+   Chrome / Edge / Safari; other browsers keep the normal box. */
+@utility trim-caps {
+  text-box: trim-both cap alphabetic;
+}
+
 /* Anchor links (/#initiatives etc.) should land below the fixed header */
 section[id],
 footer[id] {

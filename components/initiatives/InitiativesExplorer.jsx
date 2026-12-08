@@ -84,9 +84,9 @@ export default function InitiativesExplorer({ items }) {
   return (
     <section ref={section} aria-labelledby="projects-title" className="rounded-42 bg-primary-white py-[calc(100*var(--u))] text-primary-green max-tab:py-[var(--section-pad)] max-mob:rounded-[22px]">
       <div className="mx-auto grid w-[min(calc(1610*var(--u)),calc(100%-2*var(--gutter)))] grid-cols-[calc(300*var(--u))_1fr] items-start gap-x-[calc(76*var(--u))] max-tab:grid-cols-1 max-tab:gap-y-[20px]">
-        <h2 id="projects-title" className="flex items-center gap-8 font-display text-[18px] font-semibold uppercase leading-[1.1] tab:sr-only">
-          <span aria-hidden="true" className="block size-[8px] bg-current" />
-          Projects
+        <h2 id="projects-title" className="flex min-h-[1.1em] items-center gap-8 font-display text-[18px] font-semibold uppercase leading-[1.1] tab:sr-only">
+          <span aria-hidden="true" className="block size-[8px] shrink-0 bg-current" />
+          <span className="trim-caps">Projects</span>
         </h2>
 
         {/* Desktop: sticky radio lists */}
