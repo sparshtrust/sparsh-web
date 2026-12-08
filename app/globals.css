@@ -32,7 +32,6 @@
     --section-pad: 52px;
     --heading-size: 24px;
     --body-size: 16px;
-    --text-badge: 14px;
   }
 }
 
@@ -65,7 +64,7 @@
   /* Type scale (fluid, Figma px) */
   --text-body: var(--body-size);
   --text-nav: max(14px, calc(18 * var(--u)));
-  --text-badge: max(11px, calc(14 * var(--u)));
+  --text-badge: 14px;
   --text-h1: calc(78 * var(--u));
   --text-h2: var(--heading-size);
 }
