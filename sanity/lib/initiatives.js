@@ -7,8 +7,16 @@ const FIELDS = `"id": _id, "slug": slug.current, title, cardTitle, region, proje
 const BASE = `_type == "initiative" && defined(slug.current) && defined(image.asset)`;
 const ORDER = `order(coalesce(order, 9999) asc, _createdAt asc)`;
 
-// How many cards the home carousel shows when nobody has ticked "Show on home page" yet.
-const HOME_DEFAULT_COUNT = 8;
+// What the home carousel shows when nobody has ticked "Show on home page": the first few of each project type
+// (in display order), alternating human / animal so both kinds appear as the carousel moves.
+const HOME_DEFAULT_MIX = { "human-welfare": 4, "animal-welfare": 3 };
+
+function defaultHomeMix(docs) {
+  const groups = Object.entries(HOME_DEFAULT_MIX).map(([type, count]) => docs.filter((d) => (d.projectType || "human-welfare") === type).slice(0, count));
+  const mixed = [];
+  for (let i = 0; groups.some((g) => i < g.length); i++) groups.forEach((g) => g[i] && mixed.push(g[i]));
+  return mixed;
+}
 
 const fetchDocs = (query) => client.withConfig({ useCdn: false }).fetch(query, {}, { next: { revalidate: 60, tags: ["initiative"] } });
 
@@ -32,12 +40,13 @@ function toCard({ image, lines, crop, ...doc }, i) {
   };
 }
 
-/** Cards for the home carousel: the ones marked "Show on home page" (or the first few, until any are marked). Refreshed at most once a minute. */
+/** Cards for the home carousel: the ones marked "Show on home page" (in display order), or, until any are marked,
+ *  4 human welfare + 3 animal welfare initiatives. Refreshed at most once a minute. */
 export async function getHomeInitiatives() {
   const docs = await fetchDocs(`*[${BASE}] | ${ORDER} { ${FIELDS} }`);
   if (!docs.length) return builtIn.map(toCard);
   const picked = docs.filter((d) => d.showOnHome);
-  return (picked.length ? picked : docs.slice(0, HOME_DEFAULT_COUNT)).map(toCard);
+  return (picked.length ? picked : defaultHomeMix(docs)).map(toCard);
 }
 
 /** Every initiative for the /initiatives listing (filters run in the browser). Refreshed at most once a minute. */
