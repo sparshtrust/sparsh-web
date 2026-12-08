@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { Fragment, useState } from "react";
 import Icon from "../ui/Icon";
-import { directory, slugify } from "@/lib/content/footer";
 
 const item = "inline-flex items-center gap-12 text-left transition-colors hover:text-lime";
 
-/** Footer "Explore Initiatives" directory: columns on larger screens, an accordion on phones. */
-export default function FooterDirectory() {
+/** Footer "Explore Initiatives" directory: columns on larger screens, an accordion on phones.
+ *  `columns` = up to 4 lists of { title, slug } (from Sanity, in the listing's order). */
+export default function FooterDirectory({ columns }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -36,9 +36,9 @@ export default function FooterDirectory() {
         <div className="max-mob:min-h-0 max-mob:overflow-hidden">
           <nav
             aria-label="Initiatives"
-            className="mt-48 flex items-start justify-between font-display text-[max(15px,calc(20*var(--u)))] font-medium leading-[1.1] max-tab:gap-18 max-mob:mt-0 max-mob:flex-col max-mob:gap-[16px] max-mob:pt-[20px] max-mob:pb-[4px]"
+            className="mt-48 flex items-start justify-between font-sans text-[max(15px,calc(20*var(--u)))] font-medium leading-[1.1] max-tab:gap-18 max-mob:mt-0 max-mob:flex-col max-mob:gap-[16px] max-mob:pt-[20px] max-mob:pb-[4px]"
           >
-            {directory.map((col, i) => (
+            {columns.map((col, i) => (
               <Fragment key={i}>
                 {i > 0 && (
                   <div aria-hidden="true" className="relative h-206 min-w-24 flex-1 max-tab:hidden">
@@ -46,10 +46,10 @@ export default function FooterDirectory() {
                   </div>
                 )}
                 <ul className="grid gap-24 max-mob:gap-[16px]">
-                  {col.map((title) => (
-                    <li key={title}>
-                      <Link href={`/initiatives/${slugify(title)}`} className={item}>
-                        {title}
+                  {col.map((initiative) => (
+                    <li key={initiative.slug}>
+                      <Link href={`/our-initiatives/${initiative.slug}`} className={item}>
+                        {initiative.title}
                         <Icon src="/icons/footer-arrow.svg" className="h-auto w-10 shrink-0 rotate-90" />
                       </Link>
                     </li>

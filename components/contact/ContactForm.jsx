@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Script from "next/script";
 import Button from "@/components/ui/Button";
 import Select from "@/components/ui/Select";
 import { contactForm, contactInfo } from "@/lib/content/contact";
@@ -11,6 +12,16 @@ const field =
   "mt-8 block min-h-[max(40px,calc(46*var(--u)))] w-full rounded-[4px] bg-primary-white px-12 text-[max(14px,calc(16*var(--u)))] text-primary-green placeholder:text-primary-green/45 focus-visible:outline-lime max-mob:min-h-[44px] max-mob:text-[16px]";
 const bad = "outline-2 outline-offset-0 outline-[#ff8f80]";
 const empty = { name: "", email: "", phone: "", purpose: "", message: "", website: "" };
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+/** Gets an invisible reCAPTCHA v3 token for the "contact" action (empty string if the script is unavailable). */
+function getRecaptchaToken() {
+  return new Promise((resolve) => {
+    const g = typeof window !== "undefined" ? window.grecaptcha : undefined;
+    if (!RECAPTCHA_SITE_KEY || !g) return resolve("");
+    g.ready(() => g.execute(RECAPTCHA_SITE_KEY, { action: "contact" }).then(resolve, () => resolve("")));
+  });
+}
 
 function FieldError({ id, children }) {
   return children ? (
@@ -57,7 +68,8 @@ export default function ContactForm() {
     }
     setSending(true);
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+      const recaptchaToken = await getRecaptchaToken();
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, recaptchaToken }) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setValues(empty);
@@ -76,6 +88,7 @@ export default function ContactForm() {
 
   return (
     <>
+      {RECAPTCHA_SITE_KEY && <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />}
       <form
         onSubmit={onSubmit}
         noValidate
@@ -112,14 +125,14 @@ export default function ContactForm() {
         </div>
         <label className={`${label} col-span-full`}>
           Your Message
-          <textarea {...input("message")} rows={5} maxLength={1000} placeholder="Type your message here" className={`${field} min-h-[calc(110*var(--u))] py-12 max-mob:min-h-[120px] ${errors.message ? bad : ""}`} />
+          <textarea {...input("message")} rows={5} maxLength={1000} placeholder="Type your message here" className={`${field} min-h-[calc(110*var(--u))] resize-none overflow-y-auto py-12 max-mob:min-h-[120px] ${errors.message ? bad : ""}`} />
           <FieldError id="message-error">{errors.message}</FieldError>
         </label>
 
         {/* Spam trap: hidden from people, bots fill it in */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => set("website", e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
-        <Button type="submit" disabled={sending} className="col-span-full mt-4 w-full disabled:opacity-70">
+        <Button type="submit" loading={sending} className="col-span-full mt-4 w-full disabled:cursor-wait disabled:opacity-80">
           {sending ? "Sending…" : contactForm.submitLabel}
         </Button>
       </form>

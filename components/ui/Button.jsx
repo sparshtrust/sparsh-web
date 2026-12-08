@@ -18,11 +18,19 @@ const motion = "group-hover:translate-x-[calc(32*var(--u))] group-focus-visible:
  * Primary CTA. The ONLY hover effect (project-wide, no colour change):
  * the label slides right while the arrow on the right shrinks away and a new arrow grows in on the left.
  * Renders <Link> when `href` is given, otherwise <button>.
+ * `loading` (buttons only): disables it, drops the hover motion and swaps the arrow for a spinner.
  */
-export default function Button({ children, href, onClick, variant = "lime", className = "", ...props }) {
+export default function Button({ children, href, onClick, variant = "lime", className = "", loading = false, ...props }) {
   const cls = `${base} ${variants[variant]} ${className}`;
   // The content hugs itself inside the button, so the left arrow always lands next to the label (also in full-width buttons)
-  const inner = (
+  const inner = loading ? (
+    <span className="relative inline-flex items-center gap-8">
+      <span>{children}</span>
+      <span className={circle} aria-hidden="true">
+        <span className="size-[60%] animate-spin rounded-full border-2 border-primary-green/25 border-t-primary-green" />
+      </span>
+    </span>
+  ) : (
     <span className="relative inline-flex items-center gap-8">
       <span className={`transition-transform duration-300 ease-out ${motion}`}>{children}</span>
       <span className={`${circle} group-hover:scale-[0.33] group-hover:opacity-0 group-focus-visible:scale-[0.33] group-focus-visible:opacity-0`}>
@@ -41,7 +49,7 @@ export default function Button({ children, href, onClick, variant = "lime", clas
       {inner}
     </Link>
   ) : (
-    <button type="button" onClick={onClick} className={cls} {...props}>
+    <button type="button" onClick={onClick} className={cls} {...props} disabled={loading || props.disabled} aria-busy={loading || undefined}>
       {inner}
     </button>
   );

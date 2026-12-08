@@ -5,12 +5,20 @@ import Icon from "../ui/Icon";
 import ShaderBackground from "../ui/ShaderBackground";
 import FooterDirectory from "./FooterDirectory";
 import { footerCta, footerLinks } from "@/lib/content/footer";
+import { getAllInitiatives } from "@/sanity/lib/initiatives";
+
+// Splits the initiatives into 4 columns, filled top to bottom (5 + 5 + 5 + 5 for 20)
+const toColumns = (list, n = 4) => {
+  const per = Math.ceil(list.length / n);
+  return Array.from({ length: n }, (_, i) => list.slice(i * per, (i + 1) * per)).filter((c) => c.length);
+};
 
 const item =
   "inline-flex items-center gap-12 text-left transition-colors hover:text-lime";
 const arrow = <Icon src="/icons/footer-arrow.svg" className="h-auto w-10 shrink-0 rotate-90" />;
 
-export default function Footer() {
+export default async function Footer() {
+  const initiatives = await getAllInitiatives();
   return (
     <footer
       id="explore"
@@ -23,7 +31,7 @@ export default function Footer() {
       />
 
       <Container>
-        <FooterDirectory />
+        <FooterDirectory columns={toColumns(initiatives.map(({ title, slug }) => ({ title, slug })))} />
 
         <div className="mt-183 flex min-h-636 w-[min(100%,calc(636*var(--u)))] flex-col justify-between gap-48 max-mob:mt-54 max-mob:min-h-0">
           <div className="grid gap-24">

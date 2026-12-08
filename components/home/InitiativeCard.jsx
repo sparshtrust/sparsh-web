@@ -6,15 +6,15 @@ import Icon from "@/components/ui/Icon";
 const tagCls = "grid min-h-48 place-items-center rounded-full border border-current px-16 py-12";
 
 /**
- * One initiative card. Every card has the same hover state (the Annapurna design):
- * bottom shade grows, caption lifts, extra "Human Welfare" tag + dove badge fade in, "Explore more" appears.
+ * One home carousel card. Every card has the same hover state (the Annapurna design):
+ * bottom shade grows, caption lifts, the project type tag + dove badge fade in, "Explore more" appears.
+ * Highlighted cards (Studio: "Highlight on home page") show the tag and dove all the time, in lime.
  */
 export default function InitiativeCard({ item, primary, offscreen = false, onSelect }) {
-  const accent = item.tag || item.dove;
-  const hoverTag = item.tag ? null : "Human Welfare";
+  const accent = item.highlight;
   return (
     <Link
-      href={`/initiatives/${item.slug}`}
+      href={`/our-initiatives/${item.slug}`}
       tabIndex={primary ? 0 : -1}
       aria-hidden={offscreen || undefined}
       onClick={(e) => {
@@ -35,15 +35,12 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
         <span className="absolute top-28 left-23 flex gap-8 font-display text-badge font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
-          {item.ongoing && <span className={tagCls}>Ongoing</span>}
-          {item.tag && <span className={tagCls}>{item.tag}</span>}
-          {hoverTag && (
-            <span className={`${tagCls} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}>{hoverTag}</span>
-          )}
+          {item.status === "ongoing" && <span className={tagCls}>Ongoing</span>}
+          <span className={`${tagCls} ${accent ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>{item.typeLabel}</span>
         </span>
 
         <span
-          className={`absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft ${item.dove ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
+          className={`absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft ${accent ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
         >
           <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-38 object-cover" />
         </span>

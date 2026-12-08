@@ -5,7 +5,7 @@ import Image from "next/image";
  * `box` = [x, y, w, h] of the full image positioned inside it (Figma px). Optional `transform` = CSS transform (flipped photos).
  * Parent must be `relative overflow-hidden`.
  */
-export default function Crop({ src, alt = "", frame, box, priority = false, loading, quality, sizes = "(max-width: 1000px) 100vw, 50vw", className = "", transform }) {
+export default function Crop({ src, alt = "", frame, box, priority = false, loading, quality, sizes = "(max-width: 1000px) 100vw, 50vw", className = "", transform, onLoad }) {
   const [x, y, w, h] = box;
   return (
     <Image
@@ -18,6 +18,7 @@ export default function Crop({ src, alt = "", frame, box, priority = false, load
       priority={priority}
       loading={loading}
       draggable={false}
+      onLoad={onLoad}
       className={`pointer-events-none absolute block max-w-none object-cover ${className}`}
       style={{
         left: `${(100 * x) / frame[0]}%`,
