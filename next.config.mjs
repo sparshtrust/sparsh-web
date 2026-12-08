@@ -1,5 +1,16 @@
+const NOINDEX = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep everything but the live domain out of search engines (staging *.vercel.app, previews), and the Studio out everywhere.
+  // Keep the host list in step with PRODUCTION_HOSTS in lib/site.js.
+  async headers() {
+    return [
+      { source: "/:path*", missing: [{ type: "host", value: "(www\\.)?sparshtrust\\.org" }], headers: NOINDEX },
+      { source: "/admin/:path*", headers: NOINDEX },
+      { source: "/admin", headers: NOINDEX },
+    ];
+  },
   // The listing used to live at /initiatives during development; keep old links working
   async redirects() {
     return [

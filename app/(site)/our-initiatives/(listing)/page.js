@@ -1,7 +1,6 @@
 import InitiativesExplorer from "@/components/initiatives/InitiativesExplorer";
 import PageHero from "@/components/ui/PageHero";
 import { initiativesHero } from "@/lib/content/initiatives";
-import { PROJECT_STATUSES, PROJECT_TYPES } from "@/lib/initiative-options";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllInitiatives } from "@/sanity/lib/initiatives";
 
@@ -12,15 +11,13 @@ export const metadata = buildMetadata({
   path: "/our-initiatives",
 });
 
-// ?type=animal-welfare&status=ongoing opens the listing already filtered (unknown values fall back to "all")
-const pick = (value, list) => (list.some((o) => o.value === value) ? value : "all");
-
-export default async function Initiatives({ searchParams }) {
-  const [items, params] = await Promise.all([getAllInitiatives(), searchParams]);
+// Static (refreshed with the initiatives, at most once a minute). Filters in the address (?type=&status=) are applied in the browser.
+export default async function Initiatives() {
+  const items = await getAllInitiatives();
   return (
     <main>
       <PageHero id="initiatives-hero-title" title={initiativesHero.title} text={initiativesHero.text} />
-      <InitiativesExplorer items={items} initialType={pick(params.type, PROJECT_TYPES)} initialStatus={pick(params.status, PROJECT_STATUSES)} />
+      <InitiativesExplorer items={items} />
     </main>
   );
 }

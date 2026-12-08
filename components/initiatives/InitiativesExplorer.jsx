@@ -25,13 +25,24 @@ function syncUrl(type, status) {
  * All initiatives arrive with the page (small JSON), so filters and counts are instant; cards are shown
  * 9 at a time, and the next 9 appear as the visitor nears the end of the grid. Each card shimmers until its photo loads.
  */
-export default function InitiativesExplorer({ items, initialType = ALL, initialStatus = ALL }) {
-  const [type, setType] = useState(initialType);
-  const [status, setStatus] = useState(initialStatus);
+export default function InitiativesExplorer({ items }) {
+  const [type, setType] = useState(ALL);
+  const [status, setStatus] = useState(ALL);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const section = useRef(null);
   const sentinel = useRef(null);
   const lenis = useLenis();
+
+  // ?type=animal-welfare&status=ongoing opens the listing already filtered. Read here in the browser (unknown values fall back to "all"),
+  // so the page itself stays static: cacheable, and eligible for the browser's instant back/forward cache.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pick = (value, list) => (list.some((o) => o.value === value) ? value : ALL);
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the address bar (an external source) after hydration */
+    setType(pick(params.get("type"), PROJECT_TYPES));
+    setStatus(pick(params.get("status"), PROJECT_STATUSES));
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
 
   const results = useMemo(() => items.filter((i) => matches(i, type, status)), [items, type, status]);
   const shown = results.slice(0, visible);
