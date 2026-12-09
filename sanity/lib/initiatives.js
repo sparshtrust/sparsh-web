@@ -40,11 +40,12 @@ function toCard({ image, lines, crop, ...doc }, i) {
   };
 }
 
-/** Cards for the home carousel: the ones marked "Show on home page" (in display order), or, until any are marked,
- *  4 human welfare + 3 animal welfare initiatives. Refreshed at most once a minute. */
+/** Cards for the home carousel: ongoing initiatives only (completed ones stay on the listing page). Of those, the ones
+ *  marked "Show on home page" (in display order), or, until any are marked, 4 human welfare + 3 animal welfare.
+ *  Refreshed at most once a minute. */
 export async function getHomeInitiatives() {
-  const docs = await fetchDocs(`*[${BASE}] | ${ORDER} { ${FIELDS} }`);
-  if (!docs.length) return builtIn.map(toCard);
+  const docs = (await fetchDocs(`*[${BASE}] | ${ORDER} { ${FIELDS} }`)).filter((d) => (d.status || "ongoing") === "ongoing");
+  if (!docs.length) return builtIn.filter((d) => d.status === "ongoing").map(toCard);
   const picked = docs.filter((d) => d.showOnHome);
   return (picked.length ? picked : defaultHomeMix(docs)).map(toCard);
 }

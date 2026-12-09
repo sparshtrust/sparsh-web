@@ -14,8 +14,9 @@ export function ProjectCardSkeleton({ className = "" }) {
 }
 
 /**
- * Listing card (/initiatives). Same hover as the home carousel card (bottom shade grows, caption lifts, "Explore more" appears),
- * without the project type / status tags, since the filters already say what is shown. The dove badge is always on.
+ * Listing / related card. Same look as the home carousel card: the project type tag (top left) is always shown, level with the
+ * dove badge (top right), which marks an ongoing project. No "Ongoing" text tag. Hover: bottom shade grows, caption lifts,
+ * "Explore more" appears.
  * Everything inside is sized in container units (cqw), so the card looks the same at any column width.
  */
 export default function ProjectCard({ item, delay = 0 }) {
@@ -37,9 +38,16 @@ export default function ProjectCard({ item, delay = 0 }) {
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
-        <span className="absolute top-[4.2cqw] right-[4.2cqw] grid size-[8.8cqw] min-w-[32px] min-h-[32px] place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft">
-          <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-[70%] object-cover" />
+        {/* Tag and badge share one height and top offset; the tag's text is centred in the pill (trim-caps drops the space above capitals) */}
+        <span className="absolute top-[4.2cqw] left-[4.2cqw] grid h-[8.8cqw] min-h-[32px] place-items-center rounded-full border border-current px-[3cqw] font-display text-[max(10px,2.4cqw)] font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
+          <span className="trim-caps whitespace-nowrap">{item.typeLabel}</span>
         </span>
+
+        {item.status === "ongoing" && (
+          <span className="absolute top-[4.2cqw] right-[4.2cqw] grid size-[8.8cqw] min-w-[32px] min-h-[32px] place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft">
+            <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-[70%] object-cover" />
+          </span>
+        )}
       </span>
 
       <span className="pointer-events-none absolute bottom-[7.32%] left-1/2 grid w-[92%] -translate-x-1/2 justify-items-center gap-[1.5cqw] text-center transition-[bottom] duration-300 group-hover:bottom-[12.5%] group-focus-visible:bottom-[12.5%] group-hover:text-lime-soft group-focus-visible:text-lime-soft">

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import CarouselArrow from "@/components/ui/CarouselArrow";
 import CountUp from "@/components/ui/CountUp";
+import WaveCard from "@/components/ui/WaveCard";
 
 // Phone slider arrows: outlined circles instead of the filled lime ones
 const arrow = "border-[1.5px] border-primary-green bg-transparent! shadow-none!";
@@ -27,7 +28,7 @@ export default function ImpactStats({ stats }) {
         className="grid grid-cols-4 overflow-hidden rounded-24 border-[1.5px] border-primary-green max-mob:-mx-[var(--gutter)] max-mob:flex max-mob:snap-x max-mob:snap-mandatory max-mob:scroll-px-[var(--gutter)] max-mob:gap-[20px] max-mob:overflow-x-auto max-mob:rounded-none max-mob:border-0 max-mob:px-[var(--gutter)] max-mob:[scrollbar-width:none] motion-safe:scroll-smooth"
       >
         {stats.map((s) => (
-          <div
+          <WaveCard
             key={s.title}
             className="relative flex min-h-450 flex-col justify-end gap-16 p-42 mob:not-first:border-l mob:not-first:border-primary-green max-tab:min-h-245 max-tab:p-22 max-mob:min-h-0 max-mob:w-[70vw] max-mob:shrink-0 max-mob:snap-start max-mob:snap-always max-mob:justify-start max-mob:gap-[28px] max-mob:rounded-[20px] max-mob:border max-mob:border-primary-green max-mob:px-[22px] max-mob:pt-[22px] max-mob:pb-[26px] max-mob:last:snap-end"
           >
@@ -38,7 +39,7 @@ export default function ImpactStats({ stats }) {
               <span className="block text-[max(14px,calc(18*var(--u)))] font-bold leading-[1.4] tracking-[-0.5px] max-mob:text-[16px] max-mob:capitalize">{s.title}</span>
             </dt>
             <dd className="text-primary-green/80">{s.text}</dd>
-          </div>
+          </WaveCard>
         ))}
       </dl>
 

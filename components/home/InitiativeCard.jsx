@@ -3,12 +3,13 @@ import Link from "next/link";
 import Crop from "@/components/ui/Crop";
 import Icon from "@/components/ui/Icon";
 
-const tagCls = "grid min-h-48 place-items-center rounded-full border border-current px-16 py-12";
+// Same 48px height as the dove badge, text centred in it (trim-caps removes the extra space above capitals)
+const tagCls = "grid h-48 place-items-center rounded-full border border-current px-16";
 
 /**
- * One home carousel card. Every card has the same hover state (the Annapurna design):
- * bottom shade grows, caption lifts, the project type tag + dove badge fade in, "Explore more" appears.
- * Highlighted cards (Studio: "Highlight on home page") show the tag and dove all the time, in lime.
+ * One home carousel card. The home page lists ongoing initiatives only, so the dove badge (top right) marks "ongoing"
+ * and, with the project type tag (top left, level with it), is always shown. Hover: bottom shade grows, caption lifts,
+ * the tag and badge turn lime-soft, "Explore more" appears. Highlighted cards ("Highlight on home page") are lime.
  */
 export default function InitiativeCard({ item, primary, offscreen = false, onSelect }) {
   const accent = item.highlight;
@@ -34,14 +35,13 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
-        <span className="absolute top-28 left-23 flex gap-8 font-display text-badge font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
-          {item.status === "ongoing" && <span className={tagCls}>Ongoing</span>}
-          <span className={`${tagCls} ${accent ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>{item.typeLabel}</span>
+        <span className="absolute top-23 left-23 flex font-display text-badge font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
+          <span className={tagCls}>
+            <span className="trim-caps">{item.typeLabel}</span>
+          </span>
         </span>
 
-        <span
-          className={`absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft ${accent ? "" : "opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
-        >
+        <span className="absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft">
           <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-38 object-cover" />
         </span>
       </span>

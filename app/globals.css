@@ -278,3 +278,55 @@ footer[id] {
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
 }
+
+/* Stat cards (home "Impact" numbers + initiative "Impact numbers"): on hover the card turns deep green with cream text, a soft
+   light fills the card, and the Donation ripple (.ripple rings flowing outward) plays from a random point (WaveCard picks it,
+   never the spot used by the card hovered before). Hover only on devices that have it; reduced motion keeps the rings still. */
+.wave-card {
+  isolation: isolate;
+  overflow: hidden;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+.wave-card__waves,
+.wave-card__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+.wave-card__waves {
+  --ring-size: max(80px, calc(var(--u) * 110));
+  --ripple-a: #06392a;
+  --ripple-mid: #0f6b51;
+  --ripple-b: #17855f;
+  transition: opacity 800ms ease;
+  animation-duration: 5s; /* a little faster than the Donation ripple (6s) */
+  animation-play-state: paused;
+}
+/* Static soft light that fills the whole card (the How It Works glow, on the dark card) */
+.wave-card__glow {
+  background: radial-gradient(ellipse farthest-corner at 50% 50%, rgb(245 255 146 / 0.5) 0%, rgb(245 255 146 / 0.38) 35%, rgb(245 255 146 / 0.24) 70%, rgb(245 255 146 / 0.14) 100%);
+  transition: opacity 700ms ease;
+}
+@media (hover: hover) {
+  .wave-card:hover {
+    background-color: var(--color-primary-green);
+    color: var(--color-primary-white);
+  }
+  .wave-card:hover :is(dt, dd, p, h3, span) {
+    color: var(--color-primary-white);
+  }
+  .wave-card:hover .wave-card__glow {
+    opacity: 1;
+  }
+  .wave-card:hover .wave-card__waves {
+    opacity: 0.6;
+    animation-play-state: running;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-card__waves {
+    animation: none;
+  }
+}

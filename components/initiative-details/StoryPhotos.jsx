@@ -82,7 +82,7 @@ function Viewer({ photos, title, start, onClose }) {
         type="button"
         onClick={() => ref.current.close()}
         aria-label="Close photos"
-        className="absolute -top-56 right-0 grid h-44 w-44 place-items-center rounded-full bg-lime text-[24px] leading-none text-primary-green"
+        className="absolute -top-[25px] -right-[min(25px,3.5vw)] z-10 grid h-44 w-44 place-items-center rounded-full bg-lime text-[24px] leading-none text-primary-green shadow-[0_2px_8px_rgb(0_0_0/0.35)] max-mob:h-[40px] max-mob:w-[40px]"
       >
         &times;
       </button>
