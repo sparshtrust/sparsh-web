@@ -20,7 +20,7 @@ export default function AboutVideo({ video, poster, className }) {
         {poster ? (
           <Image src={poster} alt="" fill sizes="(max-width: 1000px) 90vw, 700px" className="object-cover" />
         ) : (
-          <Crop src={PICTURE} alt="Sparsh Trust volunteers with children" frame={[533, 333]} box={[-3, -25, 540, 383]} sizes="(max-width: 1000px) 90vw, 700px" />
+          <Crop src={PICTURE} alt="Sparsh founders with a young girl, rescued goats and a calf" frame={[533, 333]} box={[-3, -25, 540, 383]} sizes="(max-width: 1000px) 90vw, 700px" />
         )}
         <PlayBadge name="about" className="top-1/2 left-1/2 w-[calc(431.25*var(--u))] -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 group-hover:scale-[1.06]" />
       </button>

@@ -37,7 +37,7 @@ export default function TestimonialPhotos({ photos, layers, onSettled }) {
             className={`absolute inset-0 overflow-hidden ${layer.dir ? "photo-slide" : ""}`}
           >
             <div className={`absolute inset-0 ${layer.dir ? "photo-parallax" : ""}`}>
-              <Photo photo={photos[layer.index]} alt={top ? photos[layer.index].label : ""} />
+              <Photo photo={photos[layer.index]} alt={top ? photos[layer.index].alt || photos[layer.index].label : ""} />
             </div>
           </div>
         );

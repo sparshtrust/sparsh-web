@@ -60,7 +60,7 @@ export default function StoriesCarousel({ items }) {
               <span
                 className={`absolute inset-0 overflow-hidden border bg-primary-green transition-[border-radius,border-color] duration-[600ms] ${center ? "rounded-24 border-white" : "rounded-16 border-white/55"}`}
               >
-                <Crop src={story.image} alt={center ? story.title : ""} frame={story.size} box={story.crop} sizes="(max-width: 680px) 76vw, 900px" loading="eager" />
+                <Crop src={story.image} alt={center ? story.alt || story.title : ""} frame={story.size} box={story.crop} sizes="(max-width: 680px) 76vw, 900px" loading="eager" />
               </span>
               <span
                 className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-lime font-display font-semibold leading-[1.1] text-primary-green transition-opacity duration-500 ${showLabel ? "opacity-100" : "opacity-0"} ${center ? "rounded-12 px-24 py-16 text-[calc(28*var(--u))] max-mob:text-[11px]" : "rounded-8 px-[calc(15.874*var(--u))] py-[calc(10.583*var(--u))] text-[max(14px,calc(18.52*var(--u)))] max-mob:text-[11px]"}`}

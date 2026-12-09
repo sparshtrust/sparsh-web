@@ -31,7 +31,7 @@ export default function Donation() {
       </div>
 
       <div className="relative overflow-hidden max-mob:hidden">
-        <Crop src="/images/home/children-together.webp" alt="Children smiling together at a Sparsh initiative" frame={[960, 900]} box={[0, -45, 960, 945]} sizes="(max-width: 680px) 100vw, 50vw" />
+        <Crop src="/images/home/children-together.webp" alt="Four smiling girls with a Sparsh volunteer beside a stream" frame={[960, 900]} box={[0, -45, 960, 945]} sizes="(max-width: 680px) 100vw, 50vw" />
       </div>
     </section>
   );

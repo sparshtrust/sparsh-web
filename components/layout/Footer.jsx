@@ -69,9 +69,9 @@ export default async function Footer() {
               <p className="font-sans text-[max(10px,calc(12*var(--u)))] font-bold uppercase leading-[1.2] tracking-[1.2px]">
                 Copyright © 2022 - {new Date().getFullYear()} Sparsh Trust.
               </p>
-              <p className="font-sans text-[max(11px,calc(14*var(--u)))] font-semibold capitalize leading-[1.2] text-lime">
+              <a href="https://www.nextsavy.com/" target="_blank" rel="noopener noreferrer" className="font-sans text-[max(11px,calc(14*var(--u)))] font-semibold capitalize leading-[1.2] text-lime">
                 crafted by Nextsavy Technologies
-              </p>
+              </a>
             </div>
           </div>
         </div>
