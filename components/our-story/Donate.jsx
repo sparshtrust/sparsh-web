@@ -12,11 +12,11 @@ export default function Donate() {
     <section
       id="donate"
       aria-labelledby="donate-title"
-      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-lime text-primary-green max-mob:min-h-0 max-mob:grid-cols-1"
+      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-lime text-primary-green max-[768px]:min-h-0 max-[768px]:grid-cols-1"
     >
       <ShaderBackground variant="timeline" mirrored />
 
-      <div className="w-[min(75%,calc(660*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-mob:w-[calc(100%-2*var(--gutter))] max-mob:py-[var(--section-pad)]">
+      <div className="w-[min(75%,calc(660*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-[768px]:w-[calc(100%-2*var(--gutter))] max-[768px]:py-[var(--section-pad)]">
         <div className="grid gap-24">
           <Badge tone="green">{badge}</Badge>
           <h2 id="donate-title">{title}</h2>
@@ -37,7 +37,7 @@ export default function Donate() {
         </Button>
       </div>
 
-      <div className="relative overflow-hidden max-mob:hidden">
+      <div className="relative overflow-hidden max-[768px]:hidden">
         <Crop src={image.src} alt={image.alt} frame={[960, 900]} box={[0, -80, 960, 1280]} sizes="(max-width: 680px) 100vw, 50vw" />
       </div>
     </section>

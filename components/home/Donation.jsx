@@ -9,11 +9,11 @@ export default function Donation() {
     <section
       id="donate"
       aria-labelledby="donation-title"
-      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-primary-green max-mob:min-h-0 max-mob:grid-cols-1"
+      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-primary-green max-[768px]:min-h-0 max-[768px]:grid-cols-1"
     >
       <ShaderBackground variant="donation" />
 
-      <div className="w-[min(75%,calc(604*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-mob:w-[calc(100%-2*var(--gutter))] max-mob:py-[var(--section-pad)]">
+      <div className="w-[min(75%,calc(604*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-[768px]:w-[calc(100%-2*var(--gutter))] max-[768px]:py-[var(--section-pad)]">
         <div className="grid gap-24">
           <Badge>{donation.badge}</Badge>
           <h2 id="donation-title">{donation.title}</h2>
@@ -30,7 +30,7 @@ export default function Donation() {
         </ul>
       </div>
 
-      <div className="relative overflow-hidden max-mob:hidden">
+      <div className="relative overflow-hidden max-[768px]:order-first max-[768px]:aspect-[4/3]">
         <Crop src="/images/home/children-together.webp" alt="Four smiling girls with a Sparsh volunteer beside a stream" frame={[960, 900]} box={[0, -45, 960, 945]} sizes="(max-width: 680px) 150vw, 75vw" quality={90} />
       </div>
     </section>

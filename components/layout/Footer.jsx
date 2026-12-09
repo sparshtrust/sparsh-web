@@ -22,27 +22,27 @@ export default async function Footer() {
   return (
     <footer
       id="explore"
-      className="relative isolate min-h-1709 overflow-clip bg-primary-green pt-92 max-mob:min-h-0 max-mob:pt-[var(--section-pad)] max-mob:pb-[68vw]"
+      className="relative isolate min-h-1709 overflow-clip bg-primary-green pt-92 max-[1120px]:min-h-0 max-[1120px]:pt-[var(--section-pad)] max-[1120px]:pb-[24vw] max-mob:pb-[68vw]"
     >
       <ShaderBackground variant="footer" />
       <Icon
         src="/backgrounds/footer-art.svg"
-        className="pointer-events-none absolute bottom-0 left-[calc(50%-839*var(--u))] -z-10 h-auto w-[calc(1831*var(--u))] max-w-none max-mob:left-[3%] max-mob:w-[101%]"
+        className="pointer-events-none absolute bottom-0 left-[calc(50%-839*var(--u))] -z-10 h-auto w-[calc(1831*var(--u))] max-w-none max-[1120px]:left-[3%] max-[1120px]:w-[101%]"
       />
 
       <Container>
         <FooterDirectory columns={toColumns(initiatives.map(({ title, slug }) => ({ title, slug })))} />
 
-        <div className="mt-183 flex min-h-636 w-[min(100%,calc(636*var(--u)))] flex-col justify-between gap-48 max-mob:mt-54 max-mob:min-h-0">
+        <div className="mt-183 flex min-h-636 w-[min(100%,calc(636*var(--u)))] flex-col justify-between gap-48 max-[1120px]:mt-54 max-[1120px]:min-h-0">
           <div className="grid gap-24">
             <p className="font-display text-[max(22px,calc(32*var(--u)))] font-medium leading-[1.2]">{footerCta.text}</p>
             <Button href={footerCta.button.href}>{footerCta.button.label}</Button>
           </div>
 
-          <div className="flex items-start justify-between gap-20 font-display text-[max(15px,calc(20*var(--u)))] font-medium leading-[1.1] max-mob:grid max-mob:grid-cols-2 max-mob:gap-x-[14px] max-mob:gap-y-[32px]">
+          <div className="flex items-start justify-between gap-20 font-display text-[max(15px,calc(20*var(--u)))] font-medium leading-[1.1] max-[1120px]:grid max-[1120px]:grid-cols-2 max-[1120px]:gap-x-[14px] max-[1120px]:gap-y-[32px]">
             {footerLinks.map((group, i) => (
               // Phones: the two "Quick Links" columns sit side by side, with "Company" on its own row below
-              <div key={i} className={i > 0 && !group.hiddenTitle ? "max-mob:col-span-2" : ""}>
+              <div key={i} className={i > 0 && !group.hiddenTitle ? "max-[1120px]:col-span-2" : ""}>
                 <h3
                   aria-hidden={group.hiddenTitle || undefined}
                   className={`mb-32 font-sans text-[max(11px,calc(14*var(--u)))] font-extrabold uppercase leading-[1.3] tracking-[1.4px] max-mob:tracking-[0.7px] ${group.hiddenTitle ? "invisible" : ""}`}

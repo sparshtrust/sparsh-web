@@ -10,15 +10,15 @@ export default function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="timeline-title"
-      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-lime text-primary-green max-mob:min-h-0 max-mob:grid-cols-1"
+      className="relative isolate grid min-h-900 grid-cols-2 overflow-clip bg-lime text-primary-green max-[768px]:min-h-0 max-[768px]:grid-cols-1"
     >
       <ShaderBackground variant="timeline" />
 
-      <div className="relative overflow-hidden max-mob:hidden">
+      <div className="relative overflow-hidden max-[768px]:hidden">
         <Crop src="/images/home/timeline.webp" alt="A young girl holding a plate of rice and dal" frame={[960, 900]} box={[0, 0, 959, 982]} sizes="(max-width: 680px) 100vw, 50vw" />
       </div>
 
-      <div className="w-[min(75%,calc(600*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-mob:w-[calc(100%-2*var(--gutter))] max-mob:py-[var(--section-pad)]">
+      <div className="w-[min(75%,calc(600*var(--u)))] self-center justify-self-center py-70 max-tab:w-[84%] max-tab:py-50 max-[768px]:w-[calc(100%-2*var(--gutter))] max-[768px]:py-[var(--section-pad)]">
         <div className="grid gap-24">
           <Badge tone="green">{badge}</Badge>
           <h2 id="timeline-title">{title}</h2>

@@ -43,7 +43,7 @@ export default function TestimonialSlider({ badge, items: photos }) { // each it
     >
       <Container
         onKeyDown={onKeyDown}
-        className="grid grid-cols-[49.29%_36.61%] gap-x-[5.65%] max-tab:grid-cols-[47%_47%] max-tab:gap-x-[6%] max-mob:grid-cols-1 max-mob:gap-y-28"
+        className="grid grid-cols-[49.29%_36.61%] gap-x-[5.65%] max-tab:grid-cols-[47%_47%] max-tab:gap-x-[6%] max-[768px]:grid-cols-1 max-[768px]:gap-y-28"
       >
         <TestimonialPhotos photos={photos} layers={layers} onSettled={() => setLayers((stack) => stack.slice(-1))} />
 
@@ -62,7 +62,7 @@ export default function TestimonialSlider({ badge, items: photos }) { // each it
             </div>
           </div>
 
-          <div role="group" aria-label="Testimonial slider" className="flex items-center justify-center gap-24 max-mob:gap-12 max-mob:self-center">
+          <div role="group" aria-label="Testimonial slider" className="flex items-center justify-center gap-24 max-[768px]:gap-12 max-[768px]:self-center">
             <CarouselArrow direction="previous" subject="testimonial" className="bg-lime" onClick={() => change(-1)} />
             <div className="flex gap-4">
               {photos.map((p, i) => (
