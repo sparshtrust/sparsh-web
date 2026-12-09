@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
@@ -16,6 +18,8 @@ const drawer = "max-mob:duration-500 max-mob:ease-[cubic-bezier(0.32,0.72,0,1)] 
 
 /** Floating cream nav bar. Place inside each page's hero. */
 export default function Header() {
+  const pathname = usePathname();
+  const lenis = useLenis();
   const [menu, setMenu] = useState(false);
   const [about, setAbout] = useState(false);
   const navRef = useRef(null);
@@ -26,6 +30,17 @@ export default function Header() {
   const close = () => {
     setAbout(false);
     setMenu(false);
+  };
+
+  // The logo always lands at the very top of the home page. Already on it: Link would do nothing, so scroll up ourselves
+  // (and drop any #section from the address).
+  const goHome = (e) => {
+    close();
+    if (pathname !== "/") return;
+    e.preventDefault();
+    if (window.location.hash) window.history.replaceState(null, "", "/");
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -59,7 +74,7 @@ export default function Header() {
       onKeyDown={onKeyDown}
       className="pointer-events-auto relative flex min-h-72 items-center justify-between rounded-12 bg-primary-white py-0 pr-24 pl-28 text-primary-green shadow-[0_4px_30px_rgba(0,28,23,0.18)] max-mob:min-h-[56px] max-mob:rounded-10 max-mob:px-[14px]"
     >
-      <Link href="/" aria-label="Sparsh Trust home" onClick={close} className="flex shrink-0 items-center gap-8">
+      <Link href="/" aria-label="Sparsh Trust home" onClick={goHome} className="flex shrink-0 items-center gap-8">
         <Icon src="/icons/logo-mark.svg" className="h-auto w-[calc(36.755*var(--u))]" />
         <Icon src="/icons/logo-wordmark.svg" className="h-auto w-[calc(86.245*var(--u))]" />
       </Link>

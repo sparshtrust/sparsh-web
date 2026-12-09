@@ -23,7 +23,7 @@ export default async function About() {
 
         <AboutVideo
           {...video}
-          className="group relative isolate mt-160 block aspect-[533/333] w-[64.37%] overflow-hidden rounded-[calc(21.12*var(--u))] bg-white [grid-area:1/1/3] max-tab:mt-34 max-tab:w-[86%] max-tab:self-center max-mob:mt-0 max-mob:w-full max-mob:[grid-area:auto]"
+          className="group relative isolate mt-160 block aspect-[543/333] w-[64.37%] overflow-hidden rounded-[calc(21.12*var(--u))] bg-white [grid-area:1/1/3] max-tab:mt-34 max-tab:w-[86%] max-tab:self-center max-mob:mt-0 max-mob:w-full max-mob:[grid-area:auto]"
         />
 
         <div className="flex flex-col items-start gap-22 text-justify [grid-area:2/2] max-tab:text-left max-mob:gap-14 max-mob:[grid-area:auto]">

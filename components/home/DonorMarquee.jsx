@@ -3,16 +3,16 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-const LOOP_SECONDS = 70; // time for one full logo set to pass
+const SPEED = 24; // px per second at normal speed (constant however many logos there are)
 const HOVER_SPEED = 0.12; // fraction of normal speed while hovered
 const EASE = 3; // higher = quicker ease between speeds (time constant ≈ 1/EASE seconds)
 
 function Copy({ logos, hidden }) {
   return (
     <div className="flex shrink-0 gap-8 pr-8" aria-hidden={hidden || undefined}>
-      {logos.map((src) => (
-        <div key={src} className="grid h-198 w-234 shrink-0 place-items-center rounded-12 bg-white max-mob:h-[106px] max-mob:w-[134px]">
-          <Image src={src} alt={hidden ? "" : "Sparsh donor partner logo"} width={354} height={354} sizes="160px" className="h-auto w-150 max-mob:w-[90px]" />
+      {logos.map((d, i) => (
+        <div key={`${d.id}-${i}`} className="grid h-198 w-234 shrink-0 place-items-center rounded-12 bg-white max-mob:h-[106px] max-mob:w-[134px]">
+          <Image src={d.logo} alt={hidden ? "" : d.name} width={354} height={354} sizes="160px" className="h-auto w-150 max-mob:w-[90px]" />
         </div>
       ))}
     </div>
@@ -66,7 +66,7 @@ export default function DonorMarquee({ rowOne, rowTwo }) {
       last = now;
       speed += (target.current - speed) * (1 - Math.exp(-EASE * dt)); // gradual slow-down / resume
       for (const r of rows) {
-        r.x += r.dir * speed * (r.w / LOOP_SECONDS) * dt;
+        r.x += r.dir * speed * SPEED * dt;
         if (r.dir > 0 && r.x >= 0) r.x -= r.w;
         if (r.dir < 0 && r.x <= -r.w) r.x += r.w;
         r.el.style.transform = `translate3d(${r.x}px,0,0)`;

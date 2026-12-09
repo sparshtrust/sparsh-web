@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CarouselArrow from "@/components/ui/CarouselArrow";
 import InitiativeCard from "./InitiativeCard";
 
@@ -8,12 +8,39 @@ const wrap = (v, n) => ((v % n) + n) % n;
 // Slots rendered around the centre: 5 visible (+/-2) and one off-screen on each side so cards slide in/out smoothly.
 const SLOTS = [-3, -2, -1, 0, 1, 2, 3];
 
-export default function InitiativesCarousel({ items, initialIndex = 2 }) {
+// Set when a card opens its page, read once when the home page is shown again (browser Back), so the carousel comes back
+// on the card the visitor left from. A plain reload or a fresh visit never has it, and opens on `initialIndex`.
+const RETURN_KEY = "sparsh:home-carousel";
+
+export default function InitiativesCarousel({ items, initialIndex = 0 }) {
   // `pos` is an ever-growing virtual position (never wrapped), so each slide keeps its identity
   // and simply glides; the item shown is items[wrap(virtualIndex)].
   const [pos, setPos] = useState(() => wrap(initialIndex, items.length));
   const current = wrap(pos, items.length);
   const change = (step) => setPos((p) => p + step);
+
+  // Back from a details page: jump (no slide animation) to the card the visitor opened.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    let slug = null;
+    try {
+      slug = sessionStorage.getItem(RETURN_KEY);
+    } catch {}
+    const at = slug ? items.findIndex((i) => i.slug === slug) : -1;
+    const raf = requestAnimationFrame(() => {
+      try {
+        sessionStorage.removeItem(RETURN_KEY); // used up (removed here, not above, so a dev-mode double mount still finds it)
+      } catch {}
+      if (at >= 0) setPos(at);
+      requestAnimationFrame(() => setSettled(true)); // animations only after the jump has been painted
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [items]);
+  const remember = (slug) => {
+    try {
+      sessionStorage.setItem(RETURN_KEY, slug);
+    } catch {}
+  };
 
   const onKeyDown = (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -30,7 +57,7 @@ export default function InitiativesCarousel({ items, initialIndex = 2 }) {
             <div
               key={virtual}
               // Slides move with `translate` (compositor only, no layout work per frame), which keeps them smooth.
-              className="absolute left-1/2 w-[var(--card-width)] transition-[translate] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate] motion-reduce:transition-none"
+              className={`absolute left-1/2 w-[var(--card-width)] ${settled ? "transition-[translate]" : ""} duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate] motion-reduce:transition-none`}
               style={{ translate: `calc(-50% + ${offset} * var(--pitch)) 0` }}
             >
               <InitiativeCard
@@ -38,6 +65,7 @@ export default function InitiativesCarousel({ items, initialIndex = 2 }) {
                 primary={offset === 0}
                 offscreen={Math.abs(offset) === 3}
                 onSelect={() => setPos(virtual)}
+                onOpen={() => remember(items[wrap(virtual, items.length)].slug)}
               />
             </div>
           );

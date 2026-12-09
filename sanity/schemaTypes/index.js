@@ -1,3 +1,6 @@
+import { testimonial } from "./testimonial";
+import { pageSeo } from "./pageSeo";
+import { donor } from "./donor";
 import { homeVideo } from "./homeVideo";
 import { contactMessage } from "./contactMessage";
 import { initiative } from "./initiative";
@@ -6,4 +9,4 @@ import { seo } from "./seo";
 import { siteSettings } from "./siteSettings";
 import { story } from "./story";
 
-export const schemaTypes = [homeVideo, contactMessage, initiative, mediaCoverage, story, seo, siteSettings];
+export const schemaTypes = [pageSeo, testimonial, donor, homeVideo, contactMessage, initiative, mediaCoverage, story, seo, siteSettings];

@@ -5,7 +5,8 @@ import { mediaHero } from "@/lib/content/media-coverage";
 import { getMediaItems } from "@/sanity/lib/media";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Media Coverage - Sparsh Trust",
   description:
     "See how the media has featured Sparsh Trust and the work we do to raise awareness about social problems in rural and urban areas.",

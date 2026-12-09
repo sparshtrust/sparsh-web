@@ -6,7 +6,8 @@ import PageHero from "@/components/ui/PageHero";
 import { donorsHero } from "@/lib/content/donors";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Our Donors - Sparsh Trust",
   description:
     "The individuals, partners and organisations whose compassion helps Sparsh Trust create meaningful and sustainable impact across every initiative.",

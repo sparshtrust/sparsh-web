@@ -8,10 +8,12 @@ import Impact from "@/components/home/Impact";
 import Initiatives from "@/components/home/Initiatives";
 import Stories from "@/components/home/Stories";
 import Team from "@/components/home/Team";
+import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import Testimonials from "@/components/home/Testimonials";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Sparsh Trust - One Act of Kindness Can Create a Lifetime of Impact",
   description:
     "Sparsh Trust supports initiatives that uplift lives, strengthen communities and create meaningful impact across human and animal welfare.",
@@ -21,6 +23,7 @@ export const metadata = buildMetadata({
 export default function Home() {
   return (
     <main>
+      <OrganizationJsonLd />
       <Hero />
       <About />
       <Initiatives />

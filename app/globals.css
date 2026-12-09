@@ -287,6 +287,15 @@ footer[id] {
   overflow: hidden;
   transition: background-color 400ms ease, color 400ms ease;
 }
+/* Text colour must change in lockstep: plain text just inherits the card's own 400ms fade (no transition of its own, so
+   nothing lags behind), and the soft description (text-primary-green/80) fades with the same 400ms to its hover colour. */
+.wave-card :is(dt, dd, p, h3, span, strong, small):not([class*="/80"]) {
+  color: inherit;
+  transition: none;
+}
+.wave-card [class*="/80"] {
+  transition: color 400ms ease;
+}
 .wave-card__waves,
 .wave-card__glow {
   position: absolute;
@@ -314,7 +323,7 @@ footer[id] {
     background-color: var(--color-primary-green);
     color: var(--color-primary-white);
   }
-  .wave-card:hover :is(dt, dd, p, h3, span) {
+  .wave-card:hover [class*="/80"] {
     color: var(--color-primary-white);
   }
   .wave-card:hover .wave-card__glow {

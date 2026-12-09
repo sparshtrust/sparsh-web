@@ -11,7 +11,7 @@ const tagCls = "grid h-48 place-items-center rounded-full border border-current 
  * and, with the project type tag (top left, level with it), is always shown. Hover: bottom shade grows, caption lifts,
  * the tag and badge turn lime-soft, "Explore more" appears. Highlighted cards ("Highlight on home page") are lime.
  */
-export default function InitiativeCard({ item, primary, offscreen = false, onSelect }) {
+export default function InitiativeCard({ item, primary, offscreen = false, onSelect, onOpen }) {
   const accent = item.highlight;
   return (
     <Link
@@ -19,10 +19,11 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
       tabIndex={primary ? 0 : -1}
       aria-hidden={offscreen || undefined}
       onClick={(e) => {
-        if (!primary) {
+        // A side card: clicking it brings it to the centre, but its "Explore more" button opens the page right away.
+        if (!primary && !e.target.closest("[data-explore]")) {
           e.preventDefault();
           onSelect();
-        }
+        } else onOpen?.();
       }}
       className={`group relative isolate block aspect-[544/560] w-full rounded-24 border border-white bg-lime shadow-[0_4px_calc(80*var(--u))_calc(10*var(--u))_#0003] hover:z-10 hover:text-lime-soft focus-visible:z-10 focus-visible:text-lime-soft max-mob:rounded-16 ${accent ? "text-lime-soft" : "text-primary-white"}`}
     >
@@ -59,7 +60,8 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
 
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[94.64%] left-1/2 inline-flex -translate-x-1/2 scale-[0.43] items-center gap-8 whitespace-nowrap rounded-8 bg-lime-soft px-24 py-16 font-display text-nav font-medium capitalize leading-none text-primary-green opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+        data-explore
+        className="pointer-events-none absolute top-[94.64%] left-1/2 inline-flex -translate-x-1/2 scale-[0.43] items-center gap-8 whitespace-nowrap rounded-8 bg-lime-soft px-24 py-16 font-display text-nav font-medium capitalize leading-none text-primary-green opacity-0 transition duration-300 group-hover:scale-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:pointer-events-auto group-focus-visible:opacity-100"
       >
         Explore more
         <span className="grid size-24 place-items-center rounded-full bg-white">

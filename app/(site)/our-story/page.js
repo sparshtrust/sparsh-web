@@ -6,7 +6,8 @@ import Journey from "@/components/our-story/Journey";
 import StoryHero from "@/components/our-story/StoryHero";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Our Story - Sparsh Trust",
   description:
     "Founded in 2009 on the principle of Jivdaya, Sparsh Trust has grown from two people and a small step into a movement of compassion across human and animal welfare.",

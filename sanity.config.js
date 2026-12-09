@@ -13,5 +13,18 @@ export default defineConfig({
   projectId,
   dataset,
   schema: { types: schemaTypes },
-  plugins: [structureTool(), visionTool({ defaultApiVersion: apiVersion })],
+  plugins: [
+    structureTool({
+      // Site Settings is a single document: open it directly instead of a list
+      structure: (S) =>
+        S.list()
+          .title("Content")
+          .items([
+            S.listItem().title("Site Settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+            S.divider(),
+            ...S.documentTypeListItems().filter((item) => item.getId() !== "siteSettings"),
+          ]),
+    }),
+    visionTool({ defaultApiVersion: apiVersion }),
+  ],
 });

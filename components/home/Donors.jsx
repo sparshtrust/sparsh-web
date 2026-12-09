@@ -1,10 +1,22 @@
 import Button from "@/components/ui/Button";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { donors } from "@/lib/content/home";
+import { getDonors } from "@/sanity/lib/donors";
 import DonorMarquee from "./DonorMarquee";
 
-export default function Donors() {
-  const { badge, title, text, cta, logos, rowTwoOrder } = donors;
+// Logos for the two marquee rows. A short list is repeated so one set always spans the screen; row two runs the same
+// logos in a different order (rotated by half, reversed).
+function marqueeRows(items) {
+  const logos = items.filter((d) => d.logo);
+  if (!logos.length) return [[], []];
+  const set = Array.from({ length: Math.max(logos.length, 12) }, (_, i) => logos[i % logos.length]);
+  const half = Math.floor(set.length / 2);
+  return [set, [...set.slice(half), ...set.slice(0, half)].reverse()];
+}
+
+export default async function Donors() {
+  const { badge, title, text, cta } = donors;
+  const [rowOne, rowTwo] = marqueeRows(await getDonors());
   return (
     <section
       id="donors"
@@ -27,7 +39,7 @@ export default function Donors() {
         </Button>
       </SectionIntro>
 
-      <DonorMarquee rowOne={logos} rowTwo={rowTwoOrder.map((i) => logos[i])} />
+      <DonorMarquee rowOne={rowOne} rowTwo={rowTwo} />
     </section>
   );
 }

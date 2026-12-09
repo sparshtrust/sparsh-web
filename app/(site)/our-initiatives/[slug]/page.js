@@ -4,6 +4,7 @@ import ProjectCard from "@/components/initiatives/ProjectCard";
 import StoryPhotos from "@/components/initiative-details/StoryPhotos";
 import StoryRow, { Eyebrow } from "@/components/initiative-details/StoryRow";
 import VisualStory from "@/components/initiative-details/VisualStory";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import Support from "@/components/team/Support";
 import Icon from "@/components/ui/Icon";
 import { buildMetadata } from "@/lib/metadata";
@@ -41,6 +42,7 @@ export default async function InitiativePage({ params }) {
 
   return (
     <main>
+      <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Initiatives", path: "/our-initiatives" }, { name: item.title, path: `/our-initiatives/${item.slug}` }]} />
       {/* Banner: the photo runs on below the section, behind the cream panel's rounded top */}
       <section
         aria-labelledby="initiative-title"

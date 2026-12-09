@@ -16,7 +16,7 @@ export default async function Initiatives() {
       <SectionIntro badge={badge} title={title} titleId="initiatives-title" text={text}>
         <Button href={cta.href}>{cta.label}</Button>
       </SectionIntro>
-      <InitiativesCarousel items={initiatives} />
+      <InitiativesCarousel items={initiatives} initialIndex={Math.max(0, initiatives.findIndex((i) => i.slug === "annapurna"))} />
     </section>
   );
 }

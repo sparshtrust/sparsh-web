@@ -3,7 +3,8 @@ import PageHero from "@/components/ui/PageHero";
 import { contactHero } from "@/lib/content/contact";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Contact Us - Sparsh Trust",
   description:
     "Get in touch with Sparsh Trust for questions, partnerships, donations or volunteering. Our team will get back to you as soon as possible.",

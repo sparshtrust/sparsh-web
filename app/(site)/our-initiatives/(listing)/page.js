@@ -4,7 +4,8 @@ import { initiativesHero } from "@/lib/content/initiatives";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllInitiatives } from "@/sanity/lib/initiatives";
 
-export const metadata = buildMetadata({
+export const generateMetadata = () =>
+  buildMetadata({
   title: "Initiatives - Sparsh Trust",
   description:
     "Explore Sparsh Trust's projects in nutrition, education, medical care, vocational training, infrastructure and animal welfare across Gujarat and Maharashtra.",
