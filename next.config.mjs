@@ -16,6 +16,8 @@ const nextConfig = {
     return [
       { source: "/initiatives", destination: "/our-initiatives", permanent: true },
       { source: "/initiatives/:slug", destination: "/our-initiatives/:slug", permanent: true },
+      // Misspelt slug, fixed to "distribution-drives"
+      { source: "/our-initiatives/distrbution-drives", destination: "/our-initiatives/distribution-drives", permanent: true },
     ];
   },
   images: {

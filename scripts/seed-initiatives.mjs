@@ -26,7 +26,7 @@ const INITIATIVES = [
   ["Food Kit Distribution", "food-kit-distribution", "Gujarat", H, ON, "2021/11/food-kit-distribution-8.jpg"],
   ["The Storeroom Project", "the-storeroom-project", "Gujarat | Maharashtra", H, ON, "2021/11/storeroom-project-4-scaled.jpg"], // tagged Human + Animal on the old site
   ["Project Annadata", "project-annadata", "Gujarat", H, ON, "2021/11/annadata-4.jpg"],
-  ["Distrbution Drives", "distrbution-drives", "Gujarat | Maharashtra", H, ON, "2021/11/distribution-drives-2.jpg"],
+  ["Distribution Drives", "distribution-drives", "Gujarat | Maharashtra", H, ON, "2021/11/distribution-drives-2.jpg"],
   ["Infrastructure Development (Human)", "infrastructure-development-human", "Gujarat | Maharashtra", H, ON, "2021/12/00-Cover-human-infra.png"],
   ["Bond Beyond Words", "bond-beyond-words", "Gujarat | Maharashtra", A, ON, "2021/12/animal-infra-development-4.jpg"],
   ["Vrindavan", "vrindavan", "Gujarat", A, ON, "2023/03/IMG-20240205-WA0008.jpg"],
