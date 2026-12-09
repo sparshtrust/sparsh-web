@@ -39,7 +39,7 @@ export default function ProjectCard({ item, delay = 0 }) {
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
         {/* Tag and badge share one height and top offset; the tag's text is centred in the pill (trim-caps drops the space above capitals) */}
-        <span className="absolute top-[4.2cqw] left-[4.2cqw] grid h-[8.8cqw] min-h-[32px] place-items-center rounded-full border border-current px-[3cqw] font-display text-[max(10px,2.4cqw)] font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
+        <span className="absolute top-[4.2cqw] left-[4.2cqw] grid h-[8.8cqw] min-h-[32px] place-items-center rounded-full border border-current px-[3cqw] font-display text-[max(10px,2.4cqw)] font-semibold uppercase tracking-[0.08em] leading-[1.1] text-lime group-hover:text-lime-soft">
           <span className="trim-caps whitespace-nowrap">{item.typeLabel}</span>
         </span>
 

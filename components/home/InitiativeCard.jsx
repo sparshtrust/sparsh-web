@@ -36,7 +36,7 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />
 
-        <span className="absolute top-23 left-23 flex font-display text-badge font-semibold uppercase leading-[1.1] text-lime group-hover:text-lime-soft">
+        <span className="absolute top-23 left-23 flex font-display text-badge font-semibold uppercase leading-[1.1] tracking-[0.08em] text-lime group-hover:text-lime-soft">
           <span className={tagCls}>
             <span className="trim-caps">{item.typeLabel}</span>
           </span>
