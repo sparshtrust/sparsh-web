@@ -25,14 +25,14 @@ export default function ImpactStats({ stats }) {
         ref={track}
         onScroll={onScroll}
         // Phones: the track runs to both screen edges, and cards snap to the page gutter
-        className="grid grid-cols-4 overflow-hidden rounded-24 border-[1.5px] border-primary-green max-mob:-mx-[var(--gutter)] max-mob:flex max-mob:snap-x max-mob:snap-mandatory max-mob:scroll-px-[var(--gutter)] max-mob:gap-[20px] max-mob:overflow-x-auto max-mob:rounded-none max-mob:border-0 max-mob:px-[var(--gutter)] max-mob:[scrollbar-width:none] motion-safe:scroll-smooth"
+        className="grid grid-cols-4 [--stat-top:calc(250*var(--u))] max-tab:[--stat-top:112px] mob:grid-rows-[minmax(var(--stat-top),1fr)_auto] overflow-hidden rounded-24 border-[1.5px] border-primary-green max-mob:-mx-[var(--gutter)] max-mob:flex max-mob:snap-x max-mob:snap-mandatory max-mob:scroll-px-[var(--gutter)] max-mob:gap-[20px] max-mob:overflow-x-auto max-mob:rounded-none max-mob:border-0 max-mob:px-[var(--gutter)] max-mob:[scrollbar-width:none] motion-safe:scroll-smooth"
       >
         {stats.map((s) => (
           <WaveCard
             key={s.title}
-            className="relative flex min-h-450 flex-col justify-end gap-16 p-42 mob:not-first:border-l mob:not-first:border-primary-green max-tab:min-h-245 max-tab:p-22 max-mob:min-h-0 max-mob:w-[70vw] max-mob:shrink-0 max-mob:snap-start max-mob:snap-always max-mob:justify-start max-mob:gap-[28px] max-mob:rounded-[20px] max-mob:border max-mob:border-primary-green max-mob:px-[22px] max-mob:pt-[22px] max-mob:pb-[26px] max-mob:last:snap-end"
+            className="relative p-42 mob:row-span-2 mob:grid mob:grid-rows-subgrid mob:gap-y-16 max-mob:flex max-mob:flex-col mob:not-first:border-l mob:not-first:border-primary-green max-tab:p-22 max-mob:min-h-0 max-mob:w-[70vw] max-mob:shrink-0 max-mob:snap-start max-mob:snap-always max-mob:justify-start max-mob:gap-[28px] max-mob:rounded-[20px] max-mob:border max-mob:border-primary-green max-mob:px-[22px] max-mob:pt-[22px] max-mob:pb-[26px] max-mob:last:snap-end"
           >
-            <dt>
+            <dt className="mob:self-end">
               <span className="absolute top-42 left-42 font-display text-[calc(64*var(--u))] font-semibold leading-[1.1] max-tab:top-24 max-tab:left-22 max-mob:static max-mob:mb-[8px] max-mob:block max-mob:text-[54px] max-mob:font-bold max-mob:leading-none">
                 <CountUp value={s.value} />
               </span>

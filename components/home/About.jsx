@@ -13,20 +13,20 @@ export default async function About() {
       aria-labelledby="about-title"
       className="rounded-42 bg-primary-white bg-[url('/backgrounds/paper-tile.png')] bg-[length:512px_512px] text-primary-green max-mob:rounded-[22px]"
     >
-      <Container className="grid min-h-784 grid-cols-2 grid-rows-[calc(219*var(--u))_auto] items-start gap-x-24 py-[var(--section-pad)] max-tab:grid-rows-[auto_1fr] max-tab:gap-y-20 max-mob:flex max-mob:flex-col max-mob:items-stretch max-mob:gap-20">
-        <Badge tone="green" className="[grid-area:1/1] max-mob:[grid-area:auto]">
+      <Container className="grid min-h-784 grid-cols-2 grid-rows-[calc(219*var(--u))_auto] items-start gap-x-24 py-[var(--section-pad)] max-tab:min-h-0 max-tab:flex max-tab:flex-col max-tab:items-stretch max-tab:gap-20">
+        <Badge tone="green" className="[grid-area:1/1] max-tab:order-1">
           {about.badge}
         </Badge>
-        <h2 id="about-title" className="[grid-area:1/2] max-mob:[grid-area:auto]">
+        <h2 id="about-title" className="[grid-area:1/2] max-tab:order-3 max-mob:order-2">
           {about.title}
         </h2>
 
         <AboutVideo
           {...video}
-          className="group relative isolate mt-160 block aspect-[543/333] w-[64.37%] overflow-hidden rounded-[calc(21.12*var(--u))] bg-white [grid-area:1/1/3] max-tab:mt-34 max-tab:w-[86%] max-tab:self-center max-mob:mt-0 max-mob:w-full max-mob:[grid-area:auto]"
+          className="group relative isolate mt-160 block aspect-[543/333] w-[64.37%] overflow-hidden rounded-[calc(21.12*var(--u))] bg-white [grid-area:1/1/3] max-tab:order-2 max-tab:mt-0 max-tab:w-[86%] max-tab:self-center max-mob:order-3 max-mob:w-full"
         />
 
-        <div className="flex flex-col items-start gap-22 text-justify [grid-area:2/2] max-tab:text-left max-mob:gap-14 max-mob:[grid-area:auto]">
+        <div className="flex flex-col items-start gap-22 text-justify [grid-area:2/2] max-tab:order-4 max-tab:text-left max-mob:gap-14">
           {about.paragraphs.map((p) => (
             <p key={p.slice(0, 30)}>{p}</p>
           ))}
