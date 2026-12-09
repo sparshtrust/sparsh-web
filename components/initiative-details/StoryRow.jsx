@@ -1,6 +1,6 @@
 import { PortableText } from "next-sanity";
-import CountUp from "@/components/ui/CountUp";
 import { StoryPhoto } from "./StoryPhotos";
+import StoryStats from "./StoryStats";
 
 // One row of the details story: small square-bulleted label on the left, its blocks stacked on the right.
 
@@ -24,40 +24,17 @@ export function Eyebrow({ children, className = "" }) {
   );
 }
 
+/** 1 photo: full width. 2: side by side. 3: one full-width on top, two below. 4: a 2 x 2 grid. (Up to 4 are shown.) */
 function Photos({ images, shape }) {
-  if (images.length === 1) return <StoryPhoto photo={images[0]} ratio={FULL} sizes={FULL_SIZES} />;
+  const list = images.slice(0, 4);
+  if (list.length === 1) return <StoryPhoto photo={list[0]} ratio={FULL} sizes={FULL_SIZES} />;
   return (
     <div className="grid grid-cols-2 gap-[max(8px,calc(11.3*var(--u)))]">
-      {images.map((p, i) => {
-        // An odd one out at the end spans the full row
-        const wide = i === images.length - 1 && images.length % 2 === 1;
+      {list.map((p, i) => {
+        const wide = list.length === 3 && i === 0;
         return <StoryPhoto key={p.key} photo={p} ratio={wide ? FULL : PAIR[shape] || PAIR.wide} sizes={wide ? FULL_SIZES : HALF_SIZES} className={wide ? "col-span-2" : ""} />;
       })}
     </div>
-  );
-}
-
-function Stats({ items }) {
-  return (
-    <ul
-      style={{ "--cols": items.length }}
-      className="grid grid-cols-[repeat(var(--cols),minmax(0,1fr))] rounded-24 border border-primary-green max-mob:grid-cols-1 max-mob:rounded-[16px]"
-    >
-      {items.map((s) => (
-        <li
-          key={s.key}
-          className="flex min-h-338 min-w-0 flex-col justify-between gap-24 p-40 not-first:border-l not-first:border-primary-green max-tab:min-h-[220px] max-tab:p-[22px] max-mob:min-h-0 max-mob:gap-[18px] max-mob:p-[20px] max-mob:not-first:border-t max-mob:not-first:border-l-0"
-        >
-          <p className="font-display text-[max(36px,calc(64*var(--u)))] font-bold leading-[1.1]">
-            <CountUp value={s.value} />
-          </p>
-          <div className="grid gap-16 leading-[1.4] max-mob:gap-[8px]">
-            <h3 className="font-sans text-[max(14px,calc(18*var(--u)))] font-bold tracking-[-0.5px]">{s.title}</h3>
-            {s.text && <p className="text-[max(13px,calc(16*var(--u)))] text-primary-green/80 max-mob:text-[15px]">{s.text}</p>}
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -80,7 +57,7 @@ function Block({ block }) {
     case "photos":
       return <Photos images={block.images} shape={block.shape} />;
     case "stats":
-      return <Stats items={block.items} />;
+      return <StoryStats items={block.items} />;
     default:
       return null;
   }

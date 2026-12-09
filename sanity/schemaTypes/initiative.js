@@ -113,16 +113,16 @@ export const initiative = defineType({
                       name: "images",
                       type: "array",
                       options: { layout: "grid" },
-                      description: "One photo spans the full width; two or more sit side by side, two per row.",
+                      description: "Add 1 to 4 photos. 1 = one full-width photo. 2 = side by side. 3 = one full-width on top, two below. 4 = a 2 x 2 grid.",
                       of: [{ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string" })] }],
-                      validation: (r) => r.min(1),
+                      validation: (r) => r.min(1).max(4),
                     }),
                     defineField({
                       name: "shape",
                       type: "string",
                       options: { list: [{ title: "Wide", value: "wide" }, { title: "Tall", value: "tall" }], layout: "radio", direction: "horizontal" },
                       initialValue: "wide",
-                      description: "Frame shape for side-by-side photos.",
+                      description: "Frame shape for photos that sit side by side (2, the lower pair of 3, or 4).",
                     }),
                   ],
                   preview: { select: { images: "images" }, prepare: ({ images }) => ({ title: `${images?.length || 0} photo(s)`, subtitle: "Photos", media: images?.[0] }) },
@@ -149,7 +149,8 @@ export const initiative = defineType({
                     defineField({
                       name: "items",
                       type: "array",
-                      validation: (r) => r.min(1).max(4),
+                      description: "Add 3 to 5 numbers. 3 is the design (full size); 4 or 5 sit in one row at a compact size. Need more? Add another Impact numbers block.",
+                      validation: (r) => r.min(3).max(5),
                       of: [
                         {
                           type: "object",
