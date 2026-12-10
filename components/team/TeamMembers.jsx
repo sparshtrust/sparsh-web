@@ -33,7 +33,7 @@ export default function TeamMembers() {
                 >
                   <Crop src={m.photo} frame={FRAME} box={box} transform={transform} quality={90} sizes="(max-width: 680px) 90vw, 640px" />
                   <span aria-hidden="true" className="absolute -top-[0.394%] -left-[0.815%] h-[66.13%] w-[101.099%] bg-gradient-to-b from-primary-green to-transparent" />
-                  <Crop src={m.cutout} alt={m.name} frame={FRAME} box={box} transform={transform} quality={90} sizes="(max-width: 680px) 90vw, 640px" />
+                  <Crop src={m.cutout} alt={m.name} frame={FRAME} box={box} transform={transform} spinner={false} quality={90} sizes="(max-width: 680px) 90vw, 640px" />
                 </div>
               </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import LoadingImage from "@/components/ui/ImageSpinner";
 import { useRef, useState } from "react";
 import Crop from "@/components/ui/Crop";
 
@@ -65,7 +65,10 @@ export default function FounderGallery({ name, photos }) {
               <button type="submit" className={dialogBtn}>Close</button>
             </form>
           </div>
-          <Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="720px" quality={90} className="max-h-[64dvh] w-full rounded-12 bg-primary-green object-contain" />
+          {/* Fixed frame: every photo gets the same popup height; the photo is fitted inside it */}
+          <div className="relative h-[min(64dvh,520px)] w-full overflow-hidden rounded-12 bg-primary-green">
+            <LoadingImage key={photo.src} src={photo.src} alt={photo.alt} fill sizes="720px" quality={90} className="object-contain" />
+          </div>
           <div className="flex items-center justify-between gap-12">
             <button type="button" className={dialogBtn} onClick={() => step(-1)}>Previous</button>
             <span aria-live="polite">{index + 1} / {photos.length}</span>

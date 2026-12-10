@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import ArrowLink from "@/components/ui/ArrowLink";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { focusAreas } from "@/lib/content/our-story";

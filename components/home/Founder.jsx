@@ -56,10 +56,10 @@ export default function Founder({ id }) {
             <span aria-hidden="true" className="size-[calc(56*var(--u))] min-h-[32px] min-w-[32px] rounded-full border-[3px] border-primary-green/25 border-t-primary-green motion-safe:animate-spin motion-reduce:border-t-primary-green/60" />
           </div>
           <div className={`founder-layers absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
-            <Crop src={f.bg.src} frame={FRAME} box={f.bg.box} sizes={f.bg.sizes} quality={90} onLoad={onLoad} />
+            <Crop src={f.bg.src} frame={FRAME} box={f.bg.box} sizes={f.bg.sizes} quality={90} onLoad={onLoad} spinner={false} />
             <div className="absolute inset-x-0 top-0 h-[66%] bg-gradient-to-b from-primary-green to-transparent" />
             <div className={`absolute overflow-hidden ${f.cutout.cls}`}>
-              <Crop src={f.cutout.src} alt={f.name} frame={[100, 100]} box={f.cutout.box} sizes={f.cutout.sizes} quality={90} onLoad={onLoad} />
+              <Crop src={f.cutout.src} alt={f.name} frame={[100, 100]} box={f.cutout.box} sizes={f.cutout.sizes} quality={90} onLoad={onLoad} spinner={false} />
             </div>
             <div className={`absolute grid -translate-x-1/2 gap-[calc(4.681*var(--u))] whitespace-nowrap text-center text-lime ${f.nameCls}`}>
               <h3 className="font-semibold leading-[1.1]">{f.name}</h3>

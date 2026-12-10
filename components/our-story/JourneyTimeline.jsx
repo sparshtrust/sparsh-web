@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { useState } from "react";
 
 /** Year + card rows joined by a vertical line with a ring at the middle of each gap.
@@ -58,7 +58,7 @@ export default function JourneyTimeline({ milestones, image }) {
         })}
       </ol>
 
-      <figure className="sticky top-[calc(120*var(--u))] overflow-hidden rounded-[calc(21*var(--u))] bg-white max-[990px]:hidden max-tab:static max-tab:max-w-[590px]">
+      <figure className="sticky top-[calc(120*var(--u))] overflow-hidden rounded-[calc(21*var(--u))] bg-white max-[990px]:hidden max-tab:relative max-tab:max-w-[590px]">
         <Image src={image.src} alt={image.alt} width={901} height={605} sizes="(max-width: 1000px) 100vw, 590px" className="aspect-[590/376] w-full object-cover" />
       </figure>
     </div>

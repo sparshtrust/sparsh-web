@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import Badge from "@/components/ui/Badge";
 import { belief } from "@/lib/content/our-story";
 

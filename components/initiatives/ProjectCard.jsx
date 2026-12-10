@@ -31,7 +31,7 @@ export default function ProjectCard({ item, delay = 0 }) {
     >
       <span className={`${loaded ? "bg-primary-green" : "skeleton"} absolute inset-0 overflow-hidden rounded-[inherit] border border-white shadow-[0_4px_calc(40*var(--u))_0_#06392a33]`}>
         {item.crop ? (
-          <Crop src={item.imageUrl} alt={item.imageAlt} frame={[542, 558]} box={item.crop} sizes={SIZES} className={img} onLoad={() => setLoaded(true)} />
+          <Crop src={item.imageUrl} alt={item.imageAlt} frame={[542, 558]} box={item.crop} sizes={SIZES} className={img} onLoad={() => setLoaded(true)} spinner={false} />
         ) : (
           <Image src={item.imageUrl} alt={item.imageAlt} fill sizes={SIZES} draggable={false} onLoad={() => setLoaded(true)} className={`object-cover ${img}`} />
         )}
