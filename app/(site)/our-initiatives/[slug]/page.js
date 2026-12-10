@@ -94,7 +94,7 @@ export default async function InitiativePage({ params }) {
           <section aria-labelledby="related-title" className="container-site mt-75 max-mob:mt-[48px]">
             <div className="grid justify-items-center gap-24 text-center max-mob:gap-[12px]">
               <Eyebrow>Related initiatives</Eyebrow>
-              <h2 id="related-title">Explore More Initiatives</h2>
+              <h2 id="related-title">Explore More Initiatives.</h2>
             </div>
             <ul className="mt-72 grid grid-cols-4 gap-25 max-tab:grid-cols-2 max-tab:gap-[16px] max-mob:mt-[28px] max-mob:gap-[12px]">
               {related.map((r) => (

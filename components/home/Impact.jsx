@@ -19,7 +19,7 @@ export default function Impact() {
           <>
             Our Impact,
             <br />
-            In Numbers &amp; Stories.
+            in Numbers &amp; Stories.
           </>
         }
       />

@@ -19,7 +19,7 @@ export default function FocusAreas() {
         title={
           <>
             Creating Impact Across People,
-            <br className="max-mob:hidden" /> Animals, and Communities
+            <br className="max-mob:hidden" /> Animals, and Communities.
           </>
         }
       />

@@ -31,7 +31,7 @@ export default function NotFound() {
           <h1 id="not-found-title" className="capitalize mt-[calc(48*var(--u))] max-w-[calc(900*var(--u))] text-[calc(64*var(--u))] font-semibold leading-[1.1] max-tab:max-w-[520px] max-tab:text-[clamp(40px,6.5vw,64px)] max-mob:mt-24 max-mob:text-[32px]">
             Looks Like This Page
             <br />
-            Wandered Off
+            Wandered Off.
           </h1>
           <p className="mt-16 max-w-[calc(520*var(--u))] text-[16px] text-primary-white/80 max-tab:max-w-[420px]">
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
