@@ -41,12 +41,12 @@ const TIMELINE_BALLS = [
 function TimelineBackground({ mirrored = false }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-lime">
-      <div className={`absolute inset-y-0 w-1/2 overflow-hidden max-mob:w-full ${mirrored ? "left-0" : "right-0"}`}>
+      <div className={`absolute inset-y-0 w-1/2 overflow-hidden max-[768px]:w-full ${mirrored ? "left-0" : "right-0"}`}>
         {TIMELINE_BALLS.map(({ x, y }) => (
           <div key={x} className={`drift-x absolute inset-0 ${x}`}>
             <div className={`drift-y absolute inset-0 ${y}`}>
               <div
-                className="absolute top-0 left-0 aspect-square w-[60%] -translate-x-1/2 -translate-y-1/2 max-mob:w-[75%]"
+                className="absolute top-0 left-0 aspect-square w-[60%] -translate-x-1/2 -translate-y-1/2 max-[768px]:w-[75%]"
                 style={{ backgroundImage: TIMELINE_GLOW }}
               />
             </div>
@@ -63,7 +63,7 @@ function TimelineBackground({ mirrored = false }) {
 function DonationRipple() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="ripple absolute inset-y-0 left-0 w-1/2 opacity-20 max-mob:w-full max-mob:[--ripple-x:0%]" />
+      <div className="ripple absolute inset-y-0 left-0 w-1/2 opacity-20 max-[768px]:w-full max-[768px]:[--ripple-x:0%]" />
     </div>
   );
 }

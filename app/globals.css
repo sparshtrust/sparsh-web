@@ -409,3 +409,11 @@ footer[id] {
     animation-duration: 2.4s;
   }
 }
+
+/* No page scrolling behind an open popup (every popup is a modal <dialog>). The gutter keeps the page from jumping sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
