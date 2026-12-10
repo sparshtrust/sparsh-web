@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 
+import { FocusPointInput } from "../components/FocusPointInput";
 import { PROJECT_STATUSES, PROJECT_TYPES } from "../../lib/initiative-options";
 
 /**
@@ -57,7 +58,19 @@ export const initiative = defineType({
       type: "image",
       group: "details",
       options: { hotspot: true },
-      description: "The photo behind the title, under a green tint. Leave empty to use the card image.",
+      description: "The photo behind the title, under a green tint. Leave empty to use the card image. The banner is a wide strip, so a tall or square photo gets cropped: set the Banner focus area below to keep the main subject in view.",
+    }),
+    defineField({
+      name: "heroFocus",
+      title: "Banner focus area (optional)",
+      type: "object",
+      group: "details",
+      description: "Click or drag on the photo to mark the part that must stay visible. The banner is a wide strip, so the rest of a tall or square photo is cropped away around this point.",
+      components: { input: FocusPointInput },
+      fields: [
+        defineField({ name: "x", type: "number", validation: (r) => r.min(0).max(100) }),
+        defineField({ name: "y", type: "number", validation: (r) => r.min(0).max(100) }),
+      ],
     }),
     defineField({
       name: "focus",

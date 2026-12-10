@@ -243,6 +243,7 @@ footer[id] {
     animation: none;
   }
 }
+
 /* Loading placeholder: soft green-tinted shimmer on the cream panels (initiative cards, filters) */
 .skeleton {
   background-color: #e7ddd2;
@@ -253,30 +254,60 @@ footer[id] {
 }
 
 @keyframes skeleton-shine {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
 }
 
 /* Newly shown initiative cards rise in gently */
 @keyframes card-in {
-  from { opacity: 0; translate: 0 16px; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* Initiative details: photo viewer, each new photo fades in */
 @keyframes viewer-in {
-  from { opacity: 0; scale: 1.02; }
-  to { opacity: 1; scale: 1; }
+  from {
+    opacity: 0;
+    scale: 1.02;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 /* Filter dropdown list (initiatives, tablet / phone) */
 @keyframes dropdown-in {
-  from { opacity: 0; scale: 1 0.96; translate: 0 -4px; }
-  to { opacity: 1; scale: 1 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    scale: 1 0.96;
+    translate: 0 -4px;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
+  .skeleton {
+    animation: none;
+  }
 }
 
 /* Stat cards (home "Impact" numbers + initiative "Impact numbers"): on hover the card turns deep green with cream text, a soft
@@ -287,15 +318,18 @@ footer[id] {
   overflow: hidden;
   transition: background-color 400ms ease, color 400ms ease;
 }
+
 /* Text colour must change in lockstep: plain text just inherits the card's own 400ms fade (no transition of its own, so
    nothing lags behind), and the soft description (text-primary-green/80) fades with the same 400ms to its hover colour. */
 .wave-card :is(dt, dd, p, h3, span, strong, small):not([class*="/80"]) {
   color: inherit;
   transition: none;
 }
+
 .wave-card [class*="/80"] {
   transition: color 400ms ease;
 }
+
 .wave-card__waves,
 .wave-card__glow {
   position: absolute;
@@ -304,36 +338,44 @@ footer[id] {
   pointer-events: none;
   opacity: 0;
 }
+
 .wave-card__waves {
   --ring-size: max(80px, calc(var(--u) * 110));
   --ripple-a: #06392a;
   --ripple-mid: #0f6b51;
   --ripple-b: #17855f;
   transition: opacity 800ms ease;
-  animation-duration: 5s; /* a little faster than the Donation ripple (6s) */
+  animation-duration: 5s;
+  /* a little faster than the Donation ripple (6s) */
   animation-play-state: paused;
 }
+
 /* Static soft light that fills the whole card (the How It Works glow, on the dark card) */
 .wave-card__glow {
   background: radial-gradient(ellipse farthest-corner at 50% 50%, rgb(245 255 146 / 0.5) 0%, rgb(245 255 146 / 0.38) 35%, rgb(245 255 146 / 0.24) 70%, rgb(245 255 146 / 0.14) 100%);
   transition: opacity 700ms ease;
 }
+
 @media (hover: hover) {
   .wave-card:hover {
     background-color: var(--color-primary-green);
     color: var(--color-primary-white);
   }
+
   .wave-card:hover [class*="/80"] {
     color: var(--color-primary-white);
   }
+
   .wave-card:hover .wave-card__glow {
-    opacity: 1;
+    opacity: 0.75;
   }
+
   .wave-card:hover .wave-card__waves {
     opacity: 0.6;
     animation-play-state: running;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .wave-card__waves {
     animation: none;

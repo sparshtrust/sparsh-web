@@ -62,7 +62,7 @@ export async function getAllInitiatives() {
 const PHOTO = `_key, alt, asset, crop, hotspot, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height`;
 
 const DETAIL_QUERY = `*[${BASE} && slug.current == $slug][0] {
-  ${FIELDS}, heroImage, focus, objective, videoPoster, "video": video.asset->url,
+  ${FIELDS}, heroImage, heroFocus{x,y}, focus, objective, videoPoster, "video": video.asset->url,
   sections[]{ _key, heading, body, content[]{ ..., _type == "storyPhotos" => { "images": images[defined(asset)]{ ${PHOTO} } } } },
   gallery[defined(asset)]{ ${PHOTO} },
   seo { title, description, noIndex, ogImage }
@@ -121,6 +121,13 @@ function buildStory(doc) {
   return { rows, photos, posterPhoto: rest[0] || photos[0] };
 }
 
+/** CSS object-position for the banner: the editor's "Banner focus area" wins, else the image hotspot, else center. */
+function heroPosition(hotspot, focus) {
+  const x = focus?.x ?? (hotspot ? hotspot.x * 100 : 50);
+  const y = focus?.y ?? (hotspot ? hotspot.y * 100 : 50);
+  return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}
+
 /** One initiative for its details page, or null. Refreshed at most once a minute. */
 export async function getInitiative(slug) {
   const doc = await client.withConfig({ useCdn: false }).fetch(DETAIL_QUERY, { slug }, { next: { revalidate: 60, tags: ["initiative"] } });
@@ -132,7 +139,7 @@ export async function getInitiative(slug) {
     ...card,
     focus: doc.focus || "",
     heroUrl: urlFor(hero).width(2400).auto("format").url(),
-    heroPosition: hero.hotspot ? `${(hero.hotspot.x * 100).toFixed(1)}% ${(hero.hotspot.y * 100).toFixed(1)}%` : "center",
+    heroPosition: heroPosition(hero.hotspot, doc.heroFocus),
     objective: doc.objective || "",
     rows,
     photos,
