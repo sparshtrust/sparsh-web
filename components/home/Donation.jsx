@@ -30,7 +30,7 @@ export default function Donation() {
         </ul>
       </div>
 
-      <div className="relative overflow-hidden max-[768px]:order-first max-[768px]:aspect-[4/3]">
+      <div className="relative overflow-hidden max-[768px]:hidden">
         <Crop src="/images/home/children-together.webp" alt="Four smiling girls with a Sparsh volunteer beside a stream" frame={[960, 900]} box={[0, -45, 960, 945]} sizes="(max-width: 680px) 150vw, 75vw" quality={90} />
       </div>
     </section>

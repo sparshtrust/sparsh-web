@@ -42,7 +42,7 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
           </span>
         </span>
 
-        <span className="absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime group-hover:bg-lime-soft">
+        <span className="absolute top-23 right-23 grid size-48 place-items-center rounded-full border border-white bg-lime">
           <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-38 object-cover" />
         </span>
       </span>
