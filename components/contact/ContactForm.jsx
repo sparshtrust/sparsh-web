@@ -9,7 +9,7 @@ import { validateContact } from "@/lib/contact-validation";
 
 const label = "font-display text-[max(12px,calc(14*var(--u)))] font-medium text-primary-white max-mob:text-[14px]";
 const field =
-  "mt-8 block min-h-[max(40px,calc(46*var(--u)))] w-full rounded-[4px] bg-primary-white px-12 text-[max(14px,calc(16*var(--u)))] text-primary-green placeholder:text-primary-green/45 focus-visible:outline-lime max-mob:min-h-[44px] max-mob:text-[16px]";
+  "mt-8 block min-h-[max(40px,calc(46*var(--u)))] w-full rounded-[4px] bg-primary-white px-12 text-[max(14px,calc(16*var(--u)))] text-primary-green placeholder:text-primary-green/45 focus-visible:outline-lime autofill:shadow-[inset_0_0_0_1000px_var(--color-primary-white)] autofill:[-webkit-text-fill-color:var(--color-primary-green)] autofill:[transition:background-color_600000s_0s] max-mob:min-h-[44px] max-mob:text-[16px]";
 const bad = "outline-2 outline-offset-0 outline-[#ff8f80]";
 const empty = { name: "", email: "", phone: "", purpose: "", message: "", website: "" };
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;

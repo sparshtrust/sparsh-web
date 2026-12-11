@@ -111,6 +111,23 @@
   }
 }
 
+/* Chrome's autofill / suggestion pick paints its own tint over the field. Cover it with the field's normal white and keep the
+   text colour, so a picked value looks like a typed one. (The long transition stops the tint from ever showing mid-change.) */
+input:autofill,
+input:autofill:hover,
+input:autofill:focus,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-primary-white) inset;
+  box-shadow: 0 0 0 1000px var(--color-primary-white) inset;
+  -webkit-text-fill-color: var(--color-primary-green);
+  caret-color: var(--color-primary-green);
+  transition: background-color 600000s 0s;
+}
+
 /* Content container: 1680px max, side gutters scale with viewport */
 @utility container-site {
   width: min(var(--container-site), calc(100% - 2 * var(--gutter)));
