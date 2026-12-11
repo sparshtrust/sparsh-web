@@ -132,7 +132,7 @@ footer[id] {
 
 /* Testimonial photos: the new one slides over the old, its content moving a little slower (parallax) */
 .photo-slide {
-  animation: photo-slide 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: photo-slide 800ms cubic-bezier(0.22, 1, 0.36, 1) both; 
 }
 
 .photo-parallax {

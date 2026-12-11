@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import ProjectCard from "@/components/initiatives/ProjectCard";
+import RelatedSlider from "@/components/initiative-details/RelatedSlider";
 import StoryPhotos from "@/components/initiative-details/StoryPhotos";
 import StoryRow, { Eyebrow } from "@/components/initiative-details/StoryRow";
 import VisualStory from "@/components/initiative-details/VisualStory";
@@ -96,13 +96,7 @@ export default async function InitiativePage({ params }) {
               <Eyebrow>Related initiatives</Eyebrow>
               <h2 id="related-title">Explore More Initiatives.</h2>
             </div>
-            <ul className="mt-72 grid grid-cols-4 gap-25 max-tab:grid-cols-2 max-tab:gap-[16px] max-mob:mt-[28px] max-mob:gap-[12px]">
-              {related.map((r) => (
-                <li key={r.id}>
-                  <ProjectCard item={r} />
-                </li>
-              ))}
-            </ul>
+            <RelatedSlider items={related} />
           </section>
         )}
 

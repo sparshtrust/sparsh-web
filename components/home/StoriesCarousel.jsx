@@ -58,7 +58,7 @@ export default function StoriesCarousel({ items }) {
               className={`group absolute top-1/2 isolate aspect-video w-[var(--sw)] -translate-x-1/2 -translate-y-1/2 left-[calc(50%+var(--so)*var(--u))] transition-[left,width] duration-[600ms] ease-[cubic-bezier(0.25,0.65,0.25,1)] max-mob:left-[calc(50%+var(--sm)*var(--story-pitch))] ${SLOT[offset]}`}
             >
               <span
-                className={`absolute inset-0 overflow-hidden border bg-primary-green transition-[border-radius,border-color] duration-[600ms] ${center ? "rounded-24 border-white" : "rounded-16 border-white/55"}`}
+                className={`absolute inset-0 overflow-hidden border bg-primary-green transition-[border-radius,border-color] duration-[600ms] rounded-24 border-white max-mob:rounded-16`}
               >
                 <Crop src={story.image} alt={center ? story.alt || story.title : ""} frame={story.size} box={story.crop} sizes="(max-width: 680px) 76vw, 900px" loading="eager" />
               </span>
