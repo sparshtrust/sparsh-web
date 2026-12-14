@@ -13,7 +13,7 @@ export default function NotFoundContent() {
       className="relative isolate flex min-h-[calc(900*var(--u))] flex-col items-center justify-center overflow-clip bg-primary-green bg-[url('/backgrounds/noise-green.png')] bg-[length:512px_512px] px-[var(--gutter)] pt-[calc(160*var(--u))] pb-[calc(100*var(--u))] text-center max-mob:min-h-0 max-mob:pt-[132px] max-mob:pb-56"
     >
       {/* The logo image sits in the zero. Its size is in em, so it scales with the numerals. */}
-      <p aria-hidden="true" className="relative font-display text-[min(380px,calc(560*var(--u)),38vw)] leading-[0.8] font-semibold text-lime max-mob:text-[150px] max-mob:font-semibold">
+      <p aria-hidden="true" className="relative font-display text-[min(380px,calc(560*var(--u)),38vw)] leading-[0.8] font-semibold text-lime max-tab:text-[27vw] max-mob:text-[150px] max-mob:font-semibold">
         404
         <Image
           src="/images/404-logo.webp"
@@ -25,7 +25,7 @@ export default function NotFoundContent() {
         />
       </p>
 
-      <h1 id="not-found-title" className="capitalize mt-[calc(48*var(--u))] max-w-[calc(900*var(--u))] text-[calc(64*var(--u))] font-semibold leading-[1.1] max-tab:max-w-[520px] max-tab:text-[clamp(40px,6.5vw,64px)] max-mob:mt-24 max-mob:text-[32px]">
+      <h1 id="not-found-title" className="capitalize mt-[calc(48*var(--u))] max-w-[calc(900*var(--u))] text-[calc(64*var(--u))] font-semibold leading-[1.1] max-tab:max-w-[520px] max-tab:text-[clamp(30px,4.4vw,44px)] max-mob:mt-24 max-mob:text-[32px]">
         Looks Like This Page
         <br />
         Wandered Off.
