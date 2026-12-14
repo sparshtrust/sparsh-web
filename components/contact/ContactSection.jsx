@@ -1,4 +1,5 @@
-import { contactInfo } from "@/lib/content/contact";
+import { contactInfo, socialLinks } from "@/lib/content/contact";
+import SocialIcon from "@/components/ui/SocialIcon";
 import ContactForm from "./ContactForm";
 
 // Cream rounded panel: heading, text and email row on the left; the form card on the right (stacked on phones).
@@ -28,6 +29,27 @@ export default function ContactSection() {
               <path d="m1 1 3 3.5L1 8" />
             </svg>
           </a>
+
+          {socialLinks.map((s) => (
+            <a
+              key={s.key}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-[14px] border-b border-primary-green/20 pb-16"
+            >
+              <span aria-hidden="true" className="grid size-[44px] shrink-0 place-items-center rounded-full bg-primary-green text-primary-white">
+                <SocialIcon name={s.key} size={24} />
+              </span>
+              <span className="grid">
+                <span className="font-display text-[12px] font-semibold uppercase tracking-[0.5px]">{s.rowLabel}</span>
+                <span className="font-display text-[max(20px,calc(28*var(--u)))] font-normal leading-[1.2] max-mob:text-[20px]">{s.handle}</span>
+              </span>
+              <svg aria-hidden="true" className="ml-auto shrink-0 transition-transform duration-300 group-hover:translate-x-4" width="5" height="9" viewBox="0 0 5 9" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m1 1 3 3.5L1 8" />
+              </svg>
+            </a>
+          ))}
         </div>
 
         <ContactForm />

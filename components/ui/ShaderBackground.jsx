@@ -2,8 +2,6 @@
 // The original is WebGPU code for Figma's runtime; this is the draft equivalent.
 // Variants mirror the Figma params: donation (arcs, very faint), timeline (lime aurora), footer (forest aurora).
 // The timeline glow and the footer's corner glow float slowly, underneath the grain.
-const GRAIN =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
 
 // Neutral grey grain (as in the Figma shader): it lightens and darkens evenly, so it reads on bright lime too.
 const FILM_GRAIN =
@@ -97,8 +95,9 @@ export default function ShaderBackground({ variant, mirrored = false }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" style={{ opacity }}>
       <div className="absolute inset-0" style={style} />
+      {/* Same grain tile as the other green sections, lighter, and under the animated glow so the glow stays clear */}
+      <div className="absolute inset-0 opacity-50" style={{ backgroundImage: "url('/backgrounds/noise-green.png')", backgroundSize: "512px 512px" }} />
       {variant === "footer" && <FooterGlow />}
-      <div className="absolute inset-0 opacity-[0.16] mix-blend-soft-light" style={{ backgroundImage: GRAIN }} />
     </div>
   );
 }

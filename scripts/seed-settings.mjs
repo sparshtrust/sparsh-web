@@ -4,7 +4,7 @@ const c = createClient({ projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID, d
 import fs from "fs";
 const asset = await c.assets.upload("image", fs.createReadStream("public/og-default.jpg"), { filename: "og-default.jpg" });
 await c.createIfNotExists({
-  _id: "siteSettings", _type: "siteSettings", siteName: "Sparsh Trust", email: "info@sparshngo.org",
+  _id: "siteSettings", _type: "siteSettings", siteName: "Sparsh Trust", email: "sparsh.trust@gmail.com",
   defaultSeo: {
     _type: "seo",
     title: "Sparsh Trust - One Act of Kindness Can Create a Lifetime of Impact",

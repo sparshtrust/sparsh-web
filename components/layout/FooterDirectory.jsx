@@ -36,7 +36,7 @@ export default function FooterDirectory({ columns }) {
         <div className="max-mob:min-h-0 max-mob:overflow-hidden">
           <nav
             aria-label="Initiatives"
-            className="mt-48 flex items-start justify-between font-sans text-[max(15px,calc(20*var(--u)))] font-medium leading-[1.1] max-tab:gap-18 max-mob:mt-0 max-mob:flex-col max-mob:gap-[16px] max-mob:pt-[20px] max-mob:pb-[4px]"
+            className="mt-48 flex items-start justify-between font-sans text-[max(15px,calc(20*var(--u)))] font-normal leading-[1.1] max-tab:font-medium max-tab:gap-18 max-mob:mt-0 max-mob:flex-col max-mob:gap-[16px] max-mob:pt-[20px] max-mob:pb-[4px]"
           >
             {columns.map((col, i) => (
               <Fragment key={i}>
