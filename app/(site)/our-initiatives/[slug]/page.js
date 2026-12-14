@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const item = await getInitiative(slug);
-  if (!item) return {};
+  if (!item) return { title: "Page not found", robots: { index: false, follow: false } };
   return buildMetadata({
     title: item.seo.title || `${item.title} - Sparsh Trust`,
     description: item.seo.description || item.objective || undefined,
