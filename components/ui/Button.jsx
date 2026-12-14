@@ -45,7 +45,7 @@ export default function Button({ children, href, onClick, variant = "lime", clas
     </span>
   );
   return href ? (
-    <Link href={href} className={cls} {...props}>
+    <Link href={href} onClick={onClick} className={cls} {...props}>
       {inner}
     </Link>
   ) : (

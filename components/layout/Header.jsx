@@ -34,11 +34,12 @@ export default function Header() {
 
   // The logo always lands at the very top of the home page. Already on it: Link would do nothing, so scroll up ourselves
   // (and drop any #section from the address).
-  const goHome = (e) => {
+  // Every menu link does the same: clicking the page you are already on scrolls to its top (Link alone would do nothing).
+  const goTo = (href) => (e) => {
     close();
-    if (pathname !== "/") return;
+    if (pathname !== href) return;
     e.preventDefault();
-    if (window.location.hash) window.history.replaceState(null, "", "/");
+    if (window.location.hash) window.history.replaceState(null, "", href);
     if (lenis) lenis.scrollTo(0);
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -74,7 +75,7 @@ export default function Header() {
       onKeyDown={onKeyDown}
       className="pointer-events-auto relative flex min-h-72 items-center justify-between rounded-12 bg-primary-white py-0 pr-24 pl-28 text-primary-green shadow-[0_4px_30px_rgba(0,28,23,0.18)] max-mob:min-h-[56px] max-mob:rounded-10 max-mob:px-[14px]"
     >
-      <Link href="/" aria-label="Sparsh Trust home" onClick={goHome} className="flex shrink-0 items-center gap-8">
+      <Link href="/" aria-label="Sparsh Trust home" onClick={goTo("/")} className="flex shrink-0 items-center gap-8">
         <Icon src="/icons/logo-mark.svg" className="h-auto w-[calc(36.755*var(--u))]" />
         <Icon src="/icons/logo-wordmark.svg" className="h-auto w-[calc(86.245*var(--u))]" />
       </Link>
@@ -132,7 +133,7 @@ export default function Header() {
                         <Link
                           key={c.href}
                           href={c.href}
-                          onClick={close}
+                          onClick={goTo(c.href)}
                           style={{ transitionDelay: about ? `${100 + i * 60}ms` : "0ms" }}
                           className={`block p-10 max-mob:flex max-mob:min-h-[48px] max-mob:items-center max-mob:justify-between max-mob:px-[12px] max-mob:not-first:border-t max-mob:not-first:border-primary-white/12 max-mob:transition-[opacity,translate] max-mob:duration-300 motion-reduce:transition-none ${about ? "" : "max-mob:-translate-y-[8px] max-mob:opacity-0"} ${linkHover}`}
                         >
@@ -145,14 +146,14 @@ export default function Header() {
                 </div>
               </div>
             ) : (
-              <Link key={item.href} href={item.href} onClick={close} className={`${linkHover} ${mobItem} ${mobRow}`}>
+              <Link key={item.href} href={item.href} onClick={goTo(item.href)} className={`${linkHover} ${mobItem} ${mobRow}`}>
                 {item.label}
               </Link>
             ),
           )}
           <Button
             href={contactHref}
-            onClick={close}
+            onClick={goTo(contactHref)}
             className="h-48 min-h-[34px] min-w-151 mob:justify-between focus-visible:outline-primary-green max-mob:mt-[10px] max-mob:h-[50px]"
           >
             Contact
