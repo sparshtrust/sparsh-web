@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import LoadingImage from "@/components/ui/ImageSpinner";
 import { useLenis } from "lenis/react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import CarouselArrow from "@/components/ui/CarouselArrow";
+
+const dialogBtn = "min-h-44 rounded-8 bg-lime px-14 py-8 font-display font-medium text-primary-green disabled:opacity-40";
 
 const Ctx = createContext(() => {});
 
@@ -66,51 +68,35 @@ function Viewer({ photos, title, start, onClose }) {
   return (
     <dialog
       ref={ref}
-      aria-label={`${title} photos`}
+      aria-labelledby="story-viewer-title"
       data-lenis-prevent
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && ref.current.close()}
+      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
           go(e.key === "ArrowLeft" ? -1 : 1);
         }
       }}
-      className="m-auto w-[min(92vw,150vh)] max-w-none overflow-visible bg-transparent p-0 text-primary-white backdrop:bg-black/85"
+      className="m-auto max-h-[92dvh] w-[min(92%,720px)] rounded-[20px] bg-primary-white p-0 text-primary-green backdrop:bg-[#011811c7]"
     >
-      <button
-        type="button"
-        onClick={() => ref.current.close()}
-        aria-label="Close photos"
-        className="absolute -top-[25px] -right-[min(25px,3.5vw)] z-10 grid h-44 w-44 place-items-center rounded-full bg-lime text-[24px] leading-none text-primary-green shadow-[0_2px_8px_rgb(0_0_0/0.35)] max-mob:h-[40px] max-mob:w-[40px]"
-      >
-        &times;
-      </button>
-
-      <figure>
-        <div className="relative aspect-[3/2] max-h-[74svh] w-full overflow-hidden rounded-[16px] bg-black">
-          <Image
-            key={photo.key}
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="92vw"
-            className="animate-[viewer-in_400ms_ease-out] object-contain motion-reduce:animate-none"
-          />
+      <div className="grid gap-16 p-[clamp(16px,3vw,28px)]">
+        <div className="flex items-center justify-between gap-12">
+          <h2 id="story-viewer-title" className="text-[clamp(24px,4vw,36px)] leading-[1.1]">{title}</h2>
+          <form method="dialog">
+            <button type="submit" className={dialogBtn}>Close</button>
+          </form>
         </div>
-        <figcaption aria-live="polite" className="mt-16 flex flex-wrap items-center justify-between gap-16 text-[15px]">
-          <span className="text-primary-white/80">
-            {index + 1} / {photos.length}
-            {photo.alt && photo.alt !== title ? ` · ${photo.alt}` : ""}
-          </span>
-          {photos.length > 1 && (
-            <span className="flex items-center gap-12">
-              <CarouselArrow direction="previous" subject="photo" onClick={() => go(-1)} />
-              <CarouselArrow direction="next" subject="photo" onClick={() => go(1)} />
-            </span>
-          )}
-        </figcaption>
-      </figure>
+        {/* Fixed frame: every photo gets the same popup height; the photo is fitted inside it */}
+        <div className="relative h-[min(64dvh,520px)] w-full overflow-hidden rounded-12 bg-primary-green">
+          <LoadingImage key={photo.key} src={photo.src} alt={photo.alt} fill sizes="720px" quality={90} className="object-contain" />
+        </div>
+        <div className="flex items-center justify-between gap-12">
+          <button type="button" className={dialogBtn} onClick={() => go(-1)} disabled={photos.length < 2}>Previous</button>
+          <span aria-live="polite">{index + 1} / {photos.length}</span>
+          <button type="button" className={dialogBtn} onClick={() => go(1)} disabled={photos.length < 2}>Next</button>
+        </div>
+      </div>
     </dialog>
   );
 }

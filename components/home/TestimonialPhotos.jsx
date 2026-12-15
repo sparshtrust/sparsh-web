@@ -16,10 +16,10 @@ function Photo({ photo, alt }) {
  * Sliding photo frame. Each navigation lays a new photo on top, which slides in from the side you are heading to
  * (`dir` 1 = next, -1 = previous), so fast clicking stacks smoothly instead of jumping.
  */
-export default function TestimonialPhotos({ photos, layers, onSettled }) {
+export default function TestimonialPhotos({ photos, layers, onSettled, className = "" }) {
   const current = photos[layers.at(-1).index];
   return (
-    <figure aria-label={current.label} aria-live="polite" className="relative isolate aspect-[828/620] overflow-hidden rounded-24 bg-[#6f4747] max-tab:self-start">
+    <figure aria-label={current.label} aria-live="polite" className={`relative isolate aspect-[828/620] overflow-hidden rounded-24 bg-[#6f4747] max-tab:self-start ${className}`}>
       {/* Loads every photo up front, so none is still blank when it slides in */}
       <div aria-hidden="true" className="absolute inset-0 opacity-0">
         {photos.map((p) => (
