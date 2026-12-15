@@ -9,10 +9,8 @@ const tagCls = "grid h-48 place-items-center rounded-full border border-current 
 /**
  * One home carousel card. The home page lists ongoing initiatives only, so the dove badge (top right) marks "ongoing"
  * and, with the project type tag (top left, level with it), is always shown. Hover: bottom shade grows, caption lifts,
- * the tag and badge turn lime-soft, "Explore more" appears. Highlighted cards ("Highlight on home page") are lime.
- */
+ * the tag and badge turn lime-soft, "Explore more" appears. */
 export default function InitiativeCard({ item, primary, offscreen = false, onSelect, onOpen }) {
-  const accent = item.highlight;
   return (
     <Link
       href={`/our-initiatives/${item.slug}`}
@@ -25,7 +23,7 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
           onSelect();
         } else onOpen?.();
       }}
-      className={`group relative isolate block aspect-[544/560] w-full rounded-24 border border-white bg-lime shadow-[0_4px_calc(80*var(--u))_calc(10*var(--u))_#0003] hover:z-10 hover:text-lime-soft focus-visible:z-10 focus-visible:text-lime-soft max-mob:rounded-16 ${accent ? "text-lime-soft" : "text-primary-white"}`}
+      className={`group relative isolate block aspect-[544/560] w-full rounded-24 border border-white bg-lime shadow-[0_4px_calc(80*var(--u))_calc(10*var(--u))_#0003] hover:z-10 hover:text-lime-soft focus-visible:z-10 focus-visible:text-lime-soft max-mob:rounded-16 text-primary-white`}
     >
       <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
         {item.crop ? (
@@ -52,7 +50,7 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
           {item.cardTitle || item.title}
         </span>
         <span className="inline-flex items-center gap-4 text-lime group-hover:text-lime-soft">
-          <Icon src={item.pin || (accent ? "/icons/pin-lime.svg" : "/icons/pin.svg")} className="h-auto w-12 group-hover:hidden" />
+          <Icon src={"/icons/pin.svg"} className="h-auto w-12 group-hover:hidden" />
           <Icon src="/icons/pin-hover.svg" className="hidden h-auto w-12 group-hover:block" />
           {item.region}
         </span>

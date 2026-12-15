@@ -220,15 +220,6 @@ export const initiative = defineType({
     }),
 
     defineField({ name: "showOnHome", title: "Show on home page", type: "boolean", group: "home", initialValue: false, description: "Adds this initiative to the home page carousel. Only ongoing projects are shown there; completed ones stay on the Initiatives page." }),
-    defineField({
-      name: "highlight",
-      title: "Highlight on home page",
-      type: "boolean",
-      group: "home",
-      initialValue: false,
-      description: "Shows the home card in lime instead of white (the project type tag and dove badge are always shown).",
-      hidden: ({ document }) => !document?.showOnHome,
-    }),
     defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
   ],
   orderings: [{ title: "Display order", name: "order", by: [{ field: "order", direction: "asc" }] }],

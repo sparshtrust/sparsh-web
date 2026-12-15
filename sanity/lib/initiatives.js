@@ -3,7 +3,7 @@ import { typeLabel } from "@/lib/initiative-options";
 import { client } from "./client";
 import { urlFor } from "./image";
 
-const FIELDS = `"id": _id, "slug": slug.current, title, cardTitle, region, projectType, status, showOnHome, highlight, image`;
+const FIELDS = `"id": _id, "slug": slug.current, title, cardTitle, region, projectType, status, showOnHome, image`;
 const BASE = `_type == "initiative" && defined(slug.current) && defined(image.asset)`;
 const ORDER = `order(coalesce(order, 9999) asc, _createdAt asc)`;
 
@@ -32,8 +32,6 @@ function toCard({ image, lines, crop, ...doc }, i) {
     projectType: doc.projectType || "human-welfare",
     typeLabel: typeLabel(doc.projectType || "human-welfare"),
     status: doc.status || "ongoing",
-    highlight: Boolean(doc.highlight),
-    pin: doc.pin,
     crop: builtInImage ? crop : undefined,
     imageUrl: builtInImage ? image : urlFor(image).width(1088).height(1120).fit("crop").auto("format").url(),
     imageAlt: builtInImage ? "" : image.alt || "",
