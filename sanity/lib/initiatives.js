@@ -106,6 +106,11 @@ function buildStory(doc) {
         else if (b._type === "storyStats" && b.items?.length) blocks.push({ key: b._key, type: "stats", items: b.items.map((i) => ({ key: i._key, value: i.value, title: i.title, text: i.text })) });
         else if (b._type === "storyPhotos" && b.images?.length) blocks.push({ key: b._key, type: "photos", shape: b.shape || "wide", images: b.images.map(add) });
       }
+      // The simple "Text" field is no longer dropped when blocks exist: with no Text block, it follows the Headline (or leads the row)
+      if (s.body?.length && !blocks.some((b) => b.type === "text")) {
+        const at = blocks[0]?.type === "lead" ? 1 : 0;
+        blocks.splice(at, 0, { key: `${s._key}-text`, type: "text", body: s.body });
+      }
     } else {
       if (s.body?.length) blocks.push({ key: `${s._key}-text`, type: "text", body: s.body });
       const pair = spare.splice(0, 2);
