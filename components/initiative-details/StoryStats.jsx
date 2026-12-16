@@ -32,7 +32,7 @@ export default function StoryStats({ items }) {
           <WaveCard
             as="li"
             key={s.key}
-            className={`relative flex min-w-0 flex-col justify-between gap-24 not-first:border-l not-first:border-primary-green max-tab:min-h-[220px] max-tab:p-[22px] max-mob:min-h-0 max-mob:p-[22px] ${dense ? "min-h-[calc(240*var(--u))] p-[calc(22*var(--u))]" : "min-h-338 p-40"} max-mob:shrink-0 max-mob:snap-start max-mob:snap-always max-mob:gap-[28px] max-mob:rounded-[20px] max-mob:border max-mob:border-primary-green max-mob:not-first:border-l max-mob:last:snap-end ${many ? "max-mob:w-[70vw]" : "max-mob:w-full"}`}
+            className={`relative flex min-w-0 flex-col justify-start gap-[calc(88*var(--u))] not-first:border-l not-first:border-primary-green max-tab:min-h-[220px] max-tab:p-[22px] max-mob:min-h-0 max-mob:p-[22px] ${dense ? "min-h-[calc(240*var(--u))] p-[calc(22*var(--u))]" : "min-h-338 p-40"} max-mob:shrink-0 max-mob:snap-start max-mob:snap-always max-mob:gap-[28px] max-mob:rounded-[20px] max-mob:border max-mob:border-primary-green max-mob:not-first:border-l max-mob:last:snap-end ${many ? "max-mob:w-[70vw]" : "max-mob:w-full"}`}
           >
             <p className={`font-display ${dense ? "text-[max(28px,calc(40*var(--u)))]" : "text-[max(36px,calc(64*var(--u)))]"} font-bold leading-[1.1] max-mob:text-[54px] max-mob:leading-none`}>
               <CountUp value={s.value} />

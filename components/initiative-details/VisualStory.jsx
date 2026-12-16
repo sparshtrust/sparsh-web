@@ -30,8 +30,8 @@ export default function VisualStory({ title, video, poster }) {
         )}
         <span aria-hidden="true" className="absolute inset-0 bg-primary-green/20" />
         <PlayBadge
-          name="story"
-          className="top-1/2 left-1/2 w-[max(110px,calc(220*var(--u)))] -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 group-hover:scale-[1.06]"
+          name="about"
+          className="top-1/2 left-1/2 w-[max(180px,calc(431.25*var(--u)))] -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 group-hover:scale-[1.06]"
         />
       </button>
       {playing && <VideoPlayer title={`${title} video`} video={video} poster={poster?.src} onClose={() => setPlaying(false)} />}
