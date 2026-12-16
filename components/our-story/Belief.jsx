@@ -5,7 +5,7 @@ import { belief } from "@/lib/content/our-story";
 // Cream section: photo on the left, badge + title + copy + pull quote on the right.
 // Height = Figma's 900px (scales with width), but never taller than the viewport and never under 600px,
 // so on short desktop screens it fits one view instead of scrolling. Phones: natural height.
-// Up to 1000px it stacks: badge, photo, then title + copy (the text wrapper uses `contents` so the badge can sit above the photo).
+// Up to 1000px it stacks: badge, title, photo, then copy (the text wrapper uses `contents` so the badge can sit above the photo).
 export default function Belief() {
   return (
     <section
@@ -15,7 +15,7 @@ export default function Belief() {
     >
       <div className="container-site grid grid-cols-2 items-center max-tab:flex max-tab:flex-col max-tab:items-stretch max-tab:gap-24 max-mob:gap-16">
         {/* Figma: two equal halves. The photo keeps its 680/740 ratio from the section height (740 of 900) and sits at the left of its half; the text starts exactly at the centre line. */}
-        <div className="relative aspect-[680/740] h-[calc(var(--belief-h)-2*var(--belief-pad))] max-w-[calc(100%-32px)] justify-self-start overflow-hidden rounded-24 max-tab:order-2 max-tab:my-8 max-tab:aspect-[16/10] max-tab:h-auto max-tab:w-full max-tab:max-w-none max-mob:aspect-[4/3]">
+        <div className="relative aspect-[680/740] h-[calc(var(--belief-h)-2*var(--belief-pad))] max-w-[calc(100%-32px)] justify-self-start overflow-hidden rounded-24 max-tab:order-3 max-tab:my-8 max-tab:aspect-[16/10] max-tab:h-auto max-tab:w-full max-tab:max-w-none max-mob:aspect-[4/3]">
           <Image
             src={belief.image.src}
             alt={belief.image.alt}
@@ -28,7 +28,7 @@ export default function Belief() {
 
         <div className="flex max-w-[calc(723*var(--u))] flex-col items-start gap-24 max-tab:contents">
           <Badge tone="green" className="max-tab:order-1 max-tab:self-start">{belief.badge}</Badge>
-          <h2 id="belief-title" className="max-tab:order-3">{belief.title}</h2>
+          <h2 id="belief-title" className="max-tab:order-2">{belief.title}</h2>
           {belief.paragraphs.map((p) => (
             <p key={p.slice(0, 30)} className="text-[max(14px,calc(18*var(--u)))] leading-[1.4] text-justify max-tab:order-3 max-tab:text-left">{p}</p>
           ))}
