@@ -2,11 +2,15 @@
 
 import { useRef, useState } from "react";
 import ProjectCard from "@/components/initiatives/ProjectCard";
-import Icon from "@/components/ui/Icon";
+import CarouselArrow from "@/components/ui/CarouselArrow";
+
+// Phone slider arrows: outlined circles, same as the stats slider above it
+const arrow = "border-[1.5px] border-primary-green bg-transparent! shadow-none!";
 
 /**
  * "Explore more initiatives": a 4-column grid on desktop, 2 columns on tablet, and on mobile a swipeable slider
- * (centred card, neighbours peeking on both sides) with outlined arrows and a sliding-thumb track, as in Figma.
+ * (centred card full size, neighbours a little smaller peeking on both sides) with arrows and dots that wrap around
+ * at either end, like the stats slider.
  */
 export default function RelatedSlider({ items }) {
   const track = useRef(null);
@@ -14,18 +18,14 @@ export default function RelatedSlider({ items }) {
   const n = items.length;
 
   const step = () => {
-    const card = track.current?.firstElementChild;
-    return card ? card.getBoundingClientRect().width + 12 : 0;
+    const kids = track.current?.children;
+    return kids?.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : 0;
   };
-  const go = (dir) => track.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
+  const go = (i) => track.current?.scrollTo({ left: step() * ((i + n) % n), behavior: "smooth" });
   const onScroll = () => {
     const s = step();
-    if (!s) return;
-    setCurrent(Math.min(n - 1, Math.max(0, Math.round(track.current.scrollLeft / s))));
+    if (s) setCurrent(Math.min(n - 1, Math.max(0, Math.round(track.current.scrollLeft / s))));
   };
-
-  const arrow =
-    "grid size-[48px] flex-none place-items-center rounded-full border border-primary-green text-primary-green transition active:scale-95 focus-visible:outline-primary-green";
 
   return (
     <>
@@ -37,33 +37,33 @@ export default function RelatedSlider({ items }) {
         ))}
       </ul>
 
-      <div className="hidden max-mob:mt-[28px] max-mob:block">
+      <div className="hidden max-mob:mt-[12px] max-mob:block">
         <ul
           ref={track}
           onScroll={onScroll}
           aria-label="More initiatives"
-          className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-[12px] overflow-x-auto px-[calc((100vw-var(--cw))/2)] [--cw:min(76vw,372px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-[var(--gutter)] flex snap-x snap-mandatory items-center gap-[12px] overflow-x-auto overflow-y-hidden overscroll-x-contain py-[16px] px-[calc((100vw-var(--cw))/2)] [--cw:min(76vw,372px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {items.map((r) => (
-            <li key={r.id} className="w-[var(--cw)] shrink-0 snap-center">
-              <ProjectCard item={r} />
+          {items.map((r, i) => (
+            <li
+              key={r.id}
+              className={`w-[var(--cw)] shrink-0 snap-center snap-always transition-transform duration-500 ease-out motion-reduce:transition-none ${i === current ? "scale-100" : "scale-[0.86]"}`}
+            >
+              <ProjectCard item={r} ratio="aspect-[544/500]" />
             </li>
           ))}
         </ul>
-        <div className="mt-[32px] flex items-center justify-center gap-[24px]">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous initiative" className={arrow}>
-            <Icon src="/icons/carousel-arrow.svg" className="h-auto w-[12px] rotate-180" />
-          </button>
-          <div aria-hidden="true" className="relative h-[6px] w-[168px] overflow-hidden rounded-full bg-primary-green/30">
-            <span
-              className="absolute inset-y-0 left-0 rounded-full bg-primary-green transition-transform duration-300"
-              style={{ width: `${100 / n}%`, transform: `translateX(${current * 100}%)` }}
-            />
+        {n > 1 && (
+          <div className="mt-[24px] flex items-center justify-center gap-[22px]">
+            <CarouselArrow direction="previous" subject="initiative" className={arrow} onClick={() => go(current - 1)} />
+            <div aria-hidden="true" className="flex items-center gap-[5px]">
+              {items.map((r, i) => (
+                <span key={r.id} className={`h-[5px] rounded-full transition-all duration-300 ${i === current ? "w-[11px] bg-primary-green" : "w-[5px] bg-primary-green/50"}`} />
+              ))}
+            </div>
+            <CarouselArrow direction="next" subject="initiative" className={arrow} onClick={() => go(current + 1)} />
           </div>
-          <button type="button" onClick={() => go(1)} aria-label="Next initiative" className={arrow}>
-            <Icon src="/icons/carousel-arrow.svg" className="h-auto w-[12px]" />
-          </button>
-        </div>
+        )}
       </div>
     </>
   );

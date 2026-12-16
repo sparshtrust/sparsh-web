@@ -19,7 +19,7 @@ export function ProjectCardSkeleton({ className = "" }) {
  * "Explore more" appears.
  * Everything inside is sized in container units (cqw), so the card looks the same at any column width.
  */
-export default function ProjectCard({ item, delay = 0 }) {
+export default function ProjectCard({ item, delay = 0, ratio = "aspect-[544/560]" }) {
   const [loaded, setLoaded] = useState(false);
   // The photo always paints over the shimmer as soon as it arrives; `loaded` only switches the shimmer off.
   const img = "pointer-events-none";
@@ -27,7 +27,7 @@ export default function ProjectCard({ item, delay = 0 }) {
     <Link
       href={`/our-initiatives/${item.slug}`}
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className="group @container relative isolate block aspect-[544/560] w-full animate-[card-in_500ms_cubic-bezier(0.22,1,0.36,1)_both] rounded-24 text-primary-white focus-visible:outline-primary-green motion-reduce:animate-none max-mob:rounded-16"
+      className={`group @container relative isolate block ${ratio} w-full animate-[card-in_500ms_cubic-bezier(0.22,1,0.36,1)_both] rounded-24 text-primary-white focus-visible:outline-primary-green motion-reduce:animate-none max-mob:rounded-16`}
     >
       <span className={`${loaded ? "bg-primary-green" : "skeleton"} absolute inset-0 overflow-hidden rounded-[inherit] border border-white shadow-[0_4px_calc(40*var(--u))_0_#06392a33]`}>
         {item.crop ? (
