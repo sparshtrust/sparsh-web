@@ -2,6 +2,13 @@ const NOINDEX = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Sanity Studio (/admin) runs in the browser and needs these three. They are not secrets (the project id is visible in every
+  // Sanity request), so they are exposed here under their plain names instead of the NEXT_PUBLIC_ prefix.
+  env: {
+    SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID,
+    SANITY_DATASET: process.env.SANITY_DATASET,
+    SANITY_API_VERSION: process.env.SANITY_API_VERSION,
+  },
   // Keep everything but the live domain out of search engines (staging *.vercel.app, previews), and the Studio out everywhere.
   // Keep the host list in step with PRODUCTION_HOSTS in lib/site.js.
   async headers() {
