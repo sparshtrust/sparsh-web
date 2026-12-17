@@ -5,8 +5,8 @@ import { createReadStream } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { createClient } from "next-sanity";
 
-const { SANITY_WRITE_TOKEN: token, NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = "production" } = process.env;
-if (!token || !projectId) throw new Error("Needs SANITY_WRITE_TOKEN and NEXT_PUBLIC_SANITY_PROJECT_ID (run with --env-file=.env.local).");
+const { SANITY_WRITE_TOKEN: token, SANITY_PROJECT_ID: projectId, SANITY_DATASET: dataset = "production" } = process.env;
+if (!token || !projectId) throw new Error("Needs SANITY_WRITE_TOKEN and SANITY_PROJECT_ID (run with --env-file=.env.local).");
 const client = createClient({ projectId, dataset, token, apiVersion: "2026-01-01", useCdn: false });
 const { mediaItems } = await import(pathToFileURL(process.cwd() + "/lib/content/media-coverage.js"));
 

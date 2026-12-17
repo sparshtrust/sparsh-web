@@ -12,14 +12,13 @@ const field =
   "mt-8 block min-h-[max(40px,calc(46*var(--u)))] w-full rounded-[4px] bg-primary-white px-12 text-[max(14px,calc(16*var(--u)))] text-primary-green placeholder:text-primary-green/45 focus-visible:outline-lime autofill:shadow-[inset_0_0_0_1000px_var(--color-primary-white)] autofill:[-webkit-text-fill-color:var(--color-primary-green)] autofill:[transition:background-color_600000s_0s] max-mob:min-h-[44px] max-mob:text-[16px]";
 const bad = "outline-2 outline-offset-0 outline-[#ff8f80]";
 const empty = { name: "", email: "", phone: "", purpose: "", message: "", website: "" };
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
 /** Gets an invisible reCAPTCHA v3 token for the "contact" action (empty string if the script is unavailable). */
-function getRecaptchaToken() {
+function getRecaptchaToken(siteKey) {
   return new Promise((resolve) => {
     const g = typeof window !== "undefined" ? window.grecaptcha : undefined;
-    if (!RECAPTCHA_SITE_KEY || !g) return resolve("");
-    g.ready(() => g.execute(RECAPTCHA_SITE_KEY, { action: "contact" }).then(resolve, () => resolve("")));
+    if (!siteKey || !g) return resolve("");
+    g.ready(() => g.execute(siteKey, { action: "contact" }).then(resolve, () => resolve("")));
   });
 }
 
@@ -32,7 +31,7 @@ function FieldError({ id, children }) {
 }
 
 /** Dark form card. Validates in the browser (same rules as the server), posts to /api/contact and answers with a thank-you / failed pop-up. */
-export default function ContactForm({ email }) {
+export default function ContactForm({ email, siteKey }) {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -68,7 +67,7 @@ export default function ContactForm({ email }) {
     }
     setSending(true);
     try {
-      const recaptchaToken = await getRecaptchaToken();
+      const recaptchaToken = await getRecaptchaToken(siteKey);
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, recaptchaToken }) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -88,7 +87,7 @@ export default function ContactForm({ email }) {
 
   return (
     <>
-      {RECAPTCHA_SITE_KEY && <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />}
+      {siteKey && <Script src={`https://www.google.com/recaptcha/api.js?render=${siteKey}`} strategy="afterInteractive" />}
       <form
         onSubmit={onSubmit}
         noValidate

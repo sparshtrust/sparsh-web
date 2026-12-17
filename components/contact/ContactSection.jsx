@@ -54,7 +54,7 @@ export default async function ContactSection() {
           ))}
         </div>
 
-        <ContactForm email={email} />
+        <ContactForm email={email} siteKey={process.env.RECAPTCHA_SITE_KEY} />
       </div>
     </section>
   );

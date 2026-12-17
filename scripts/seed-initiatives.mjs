@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const require = createRequire(process.cwd() + "/package.json");
-const { SANITY_WRITE_TOKEN: token, NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = "production" } = process.env;
+const { SANITY_WRITE_TOKEN: token, SANITY_PROJECT_ID: projectId, SANITY_DATASET: dataset = "production" } = process.env;
 const client = token
   ? (await import("next-sanity")).createClient({ projectId, dataset, token, apiVersion: "2026-01-01", useCdn: false })
   : (await import(pathToFileURL(require.resolve("sanity/cli")))).getCliClient({ apiVersion: "2026-01-01" });
