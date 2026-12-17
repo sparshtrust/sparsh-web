@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import Link from "next/link";
 import Crop from "@/components/ui/Crop";
 import Icon from "@/components/ui/Icon";
@@ -29,7 +29,7 @@ export default function InitiativeCard({ item, primary, offscreen = false, onSel
         {item.crop ? (
           <Crop src={item.imageUrl} frame={[542, 558]} box={item.crop} sizes="(max-width: 680px) 76vw, 544px" loading="eager" />
         ) : (
-          <Image src={item.imageUrl} alt={item.imageAlt} fill sizes="(max-width: 680px) 76vw, 544px" loading="eager" draggable={false} className="pointer-events-none object-cover" />
+          <Image spinner={false} src={item.imageUrl} alt={item.imageAlt} fill sizes="(max-width: 680px) 76vw, 544px" loading="eager" draggable={false} className="pointer-events-none object-cover" />
         )}
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />

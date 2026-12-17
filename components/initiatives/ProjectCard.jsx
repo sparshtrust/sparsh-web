@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import Link from "next/link";
 import { useState } from "react";
 import Crop from "@/components/ui/Crop";
@@ -33,7 +33,7 @@ export default function ProjectCard({ item, delay = 0, ratio = "aspect-[544/560]
         {item.crop ? (
           <Crop src={item.imageUrl} alt={item.imageAlt} frame={[542, 558]} box={item.crop} sizes={SIZES} className={img} onLoad={() => setLoaded(true)} spinner={false} />
         ) : (
-          <Image src={item.imageUrl} alt={item.imageAlt} fill sizes={SIZES} draggable={false} onLoad={() => setLoaded(true)} className={`object-cover ${img}`} />
+          <Image spinner={false} src={item.imageUrl} alt={item.imageAlt} fill sizes={SIZES} draggable={false} onLoad={() => setLoaded(true)} className={`object-cover ${img}`} />
         )}
         <span className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-primary-green/90 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-primary-green/90 to-transparent transition-[height] duration-300 group-hover:h-[72.76%] group-focus-visible:h-[72.76%]" />

@@ -434,3 +434,9 @@ html {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* Stand-in for a missing or broken photo: the faint dove-and-hands mark on white (same as a donor card without a logo) */
+.img-fallback {
+  background: #fff url("/backgrounds/donor-card.png") center / auto 80% no-repeat;
+  pointer-events: none;
+}

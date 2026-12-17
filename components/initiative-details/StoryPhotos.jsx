@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import LoadingImage from "@/components/ui/ImageSpinner";
 import { useLenis } from "lenis/react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
@@ -37,7 +36,8 @@ export function StoryPhoto({ photo, ratio, sizes, className = "" }) {
       style={{ aspectRatio: ratio }}
       className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-24 bg-primary-green/10 focus-visible:outline-primary-green max-mob:rounded-[16px] ${className}`}
     >
-      <Image
+      <LoadingImage
+        spinner={false}
         src={photo.src}
         alt=""
         fill

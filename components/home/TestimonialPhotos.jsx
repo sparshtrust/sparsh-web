@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import Crop from "@/components/ui/Crop";
 
 const SIZES = "(max-width: 680px) 90vw, 830px";
@@ -8,7 +8,7 @@ function Photo({ photo, alt }) {
   return photo.crop ? (
     <Crop src={photo.src} alt={alt} frame={[828, 620]} box={photo.crop} sizes={SIZES} loading="eager" />
   ) : (
-    <Image src={photo.src} alt={alt} fill sizes={SIZES} loading="eager" draggable={false} className="object-cover" />
+    <Image spinner={false} src={photo.src} alt={alt} fill sizes={SIZES} loading="eager" draggable={false} className="object-cover" />
   );
 }
 

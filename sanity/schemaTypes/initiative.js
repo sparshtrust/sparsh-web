@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 
 import { FocusPointInput } from "../components/FocusPointInput";
+import { mainSection, storyBlocks } from "./storyBlocks";
 import { PROJECT_STATUSES, PROJECT_TYPES } from "../../lib/initiative-options";
 
 /**
@@ -79,19 +80,26 @@ export const initiative = defineType({
       group: "details",
       description: "Shown as a tag next to the project type and status, e.g. Nutrition, Education, Healthcare.",
     }),
+    // The four main sections: always available, all optional (an empty one is not shown). Each is built from free-order blocks.
+    mainSection("objectiveBlocks", "Objective", "What this initiative sets out to do. Opens the page. The first paragraph is also used as the search description when SEO is empty."),
+    mainSection("whyBlocks", "Why did we do it?", "The need or problem behind the initiative."),
+    mainSection("whatBlocks", "What did we do?", "The work that was carried out."),
+    mainSection("outcomeBlocks", "Outcome", "The results and impact."),
     defineField({
       name: "objective",
+      title: "Objective (old plain text)",
       type: "text",
       rows: 3,
       group: "details",
-      description: "One or two sentences on what this initiative sets out to do. Opens the page as the first row. Also used as the page's search description when SEO is empty.",
+      hidden: ({ document }) => !document?.objective,
+      description: "Entered before the Objective section above existed. It still shows until the Objective section above has content. You can copy it there and clear this.",
     }),
     defineField({
       name: "sections",
-      title: "Story sections",
+      title: "More sections (optional)",
       type: "array",
       group: "details",
-      description: "Each section is one row of the page: its label on the left, its content on the right. e.g. Why did we do it? / What did we do? / Outcome",
+      description: "Add as many extra sections as you like, each with its own label on the left and any blocks on the right. They appear after the four main sections above. (Older Why / What / Outcome entries still show in their place until the main section above has content.)",
       of: [
         {
           type: "object",
@@ -102,90 +110,13 @@ export const initiative = defineType({
               name: "content",
               type: "array",
               description: "Build the row from blocks, in the order they should appear. When this is empty, the Text below is shown with two gallery photos.",
-              of: [
-                {
-                  type: "object",
-                  name: "storyLead",
-                  title: "Headline",
-                  fields: [defineField({ name: "text", type: "text", rows: 3, description: "A short statement in large type.", validation: (r) => r.required() })],
-                  preview: { select: { title: "text" }, prepare: ({ title }) => ({ title, subtitle: "Headline" }) },
-                },
-                {
-                  type: "object",
-                  name: "storyText",
-                  title: "Text",
-                  fields: [defineField({ name: "body", type: "array", of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [{ title: "Bullet", value: "bullet" }] }] })],
-                  preview: { select: { body: "body" }, prepare: ({ body }) => ({ title: body?.[0]?.children?.map((c) => c.text).join("") || "Text", subtitle: "Text" }) },
-                },
-                {
-                  type: "object",
-                  name: "storyPhotos",
-                  title: "Photos",
-                  fields: [
-                    defineField({
-                      name: "images",
-                      type: "array",
-                      options: { layout: "grid" },
-                      description: "Add 1 to 4 photos. 1 = one full-width photo. 2 = side by side. 3 = one full-width on top, two below. 4 = a 2 x 2 grid.",
-                      of: [{ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string" })] }],
-                      validation: (r) => r.min(1).max(4),
-                    }),
-                    defineField({
-                      name: "shape",
-                      type: "string",
-                      options: { list: [{ title: "Wide", value: "wide" }, { title: "Tall", value: "tall" }], layout: "radio", direction: "horizontal" },
-                      initialValue: "wide",
-                      description: "Frame shape for photos that sit side by side (2, the lower pair of 3, or 4).",
-                    }),
-                  ],
-                  preview: { select: { images: "images" }, prepare: ({ images }) => ({ title: `${images?.length || 0} photo(s)`, subtitle: "Photos", media: images?.[0] }) },
-                },
-                {
-                  type: "object",
-                  name: "storyQuote",
-                  title: "Large text / quote",
-                  fields: [
-                    defineField({
-                      name: "body",
-                      type: "array",
-                      description: "Large type. Use bold to highlight words.",
-                      of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [], marks: { decorators: [{ title: "Bold", value: "strong" }], annotations: [] } }],
-                    }),
-                  ],
-                  preview: { select: { body: "body" }, prepare: ({ body }) => ({ title: body?.[0]?.children?.map((c) => c.text).join("") || "Large text", subtitle: "Large text / quote" }) },
-                },
-                {
-                  type: "object",
-                  name: "storyStats",
-                  title: "Impact numbers",
-                  fields: [
-                    defineField({
-                      name: "items",
-                      type: "array",
-                      description: "Add 3 to 5 numbers. 3 is the design (full size); 4 or 5 sit in one row at a compact size. Need more? Add another Impact numbers block.",
-                      validation: (r) => r.min(3).max(5),
-                      of: [
-                        {
-                          type: "object",
-                          name: "stat",
-                          fields: [
-                            defineField({ name: "value", type: "string", description: 'e.g. 120+ or 08+ (counts up from 0)', validation: (r) => r.required() }),
-                            defineField({ name: "title", type: "string", validation: (r) => r.required() }),
-                            defineField({ name: "text", type: "text", rows: 2 }),
-                          ],
-                          preview: { select: { title: "value", subtitle: "title" } },
-                        },
-                      ],
-                    }),
-                  ],
-                  preview: { select: { items: "items" }, prepare: ({ items }) => ({ title: (items || []).map((i) => i.value).join(" · ") || "Impact numbers", subtitle: "Impact numbers" }) },
-                },
-              ],
+              of: storyBlocks,
             }),
             defineField({
               name: "body",
               title: "Text (simple)",
               type: "array",
+              hidden: ({ parent }) => !parent?.body?.length,
               description: "Used only when Content is empty.",
               of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [{ title: "Bullet", value: "bullet" }] }],
             }),

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { useState } from "react";
 import { preconnect } from "react-dom";
 import Crop from "@/components/ui/Crop";
@@ -18,7 +18,7 @@ export default function AboutVideo({ video, poster, className }) {
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label="Play the Sparsh video" className={className}>
         {poster ? (
-          <Image src={poster} alt="" fill sizes="(max-width: 1000px) 90vw, 700px" className="object-cover" />
+          <Image spinner={false} src={poster} alt="" fill sizes="(max-width: 1000px) 90vw, 700px" className="object-cover" />
         ) : (
           <Crop src={PICTURE} alt="Sparsh founders with a young girl, rescued goats and a calf" frame={[533, 333]} box={[-3, -25, 540, 383]} sizes="(max-width: 1000px) 90vw, 700px" />
         )}

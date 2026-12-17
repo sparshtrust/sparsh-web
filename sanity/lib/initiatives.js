@@ -59,9 +59,11 @@ export async function getAllInitiatives() {
 
 const PHOTO = `_key, alt, asset, crop, hotspot, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height`;
 
+const BLOCKS = `[]{ ..., _type == "storyPhotos" => { "images": images[defined(asset)]{ ${PHOTO} } } }`;
+
 const DETAIL_QUERY = `*[${BASE} && slug.current == $slug][0] {
-  ${FIELDS}, heroImage, heroFocus{x,y}, focus, objective, videoPoster, "video": video.asset->url,
-  sections[]{ _key, heading, body, content[]{ ..., _type == "storyPhotos" => { "images": images[defined(asset)]{ ${PHOTO} } } } },
+  ${FIELDS}, heroImage, heroFocus{x,y}, focus, objective, "objectiveText": pt::text(objectiveBlocks), objectiveBlocks${BLOCKS}, whyBlocks${BLOCKS}, whatBlocks${BLOCKS}, outcomeBlocks${BLOCKS}, videoPoster, "video": video.asset->url,
+  sections[]{ _key, heading, body, content${BLOCKS} },
   gallery[defined(asset)]{ ${PHOTO} },
   seo { title, description, noIndex, ogImage }
 }`;
@@ -77,6 +79,14 @@ function toPhoto(g, title) {
     position: g.hotspot ? `${(g.hotspot.x * 100).toFixed(1)}% ${(g.hotspot.y * 100).toFixed(1)}%` : undefined,
   };
 }
+
+// The four fixed sections of the details page: label, Sanity field, and the older heading each one replaces
+const MAIN = [
+  { key: "objective", label: "Objective", field: "objectiveBlocks", match: /^objective/i },
+  { key: "why", label: "Why did we do it?", field: "whyBlocks", match: /^why/i },
+  { key: "what", label: "What did we do?", field: "whatBlocks", match: /^what/i },
+  { key: "outcome", label: "Outcome", field: "outcomeBlocks", match: /^outcome/i },
+];
 
 /**
  * Story rows for the details page: [{ key, label, blocks }], blocks being
@@ -94,19 +104,24 @@ function buildStory(doc) {
   const spare = [...(doc.gallery || [])];
   const rows = [];
 
-  if (doc.objective) rows.push({ key: "objective", label: "Objective", blocks: [{ key: "objective", type: "lead", text: doc.objective }] });
-
-  for (const s of doc.sections || []) {
+  // Content blocks -> page blocks. Empty blocks (a title with no text, no photos ...) are skipped.
+  const fromContent = (content) => {
     const blocks = [];
+    for (const b of content || []) {
+      if (b._type === "storyLead" && b.text) blocks.push({ key: b._key, type: "lead", text: b.text });
+      else if (b._type === "storyText" && b.body?.length) blocks.push({ key: b._key, type: "text", body: b.body });
+      else if (b._type === "storyQuote" && b.body?.length) blocks.push({ key: b._key, type: "quote", body: b.body });
+      else if (b._type === "storyStats" && b.items?.length) blocks.push({ key: b._key, type: "stats", items: b.items.map((i) => ({ key: i._key, value: i.value, title: i.title, text: i.text })) });
+      else if (b._type === "storyPhotos" && b.images?.length) blocks.push({ key: b._key, type: "photos", shape: b.shape || "wide", images: b.images.map(add) });
+    }
+    return blocks;
+  };
+
+  // An entry of "More sections" (blocks, or the older simple Text with two gallery photos)
+  const fromSection = (s) => {
+    const blocks = fromContent(s.content);
     if (s.content?.length) {
-      for (const b of s.content) {
-        if (b._type === "storyLead" && b.text) blocks.push({ key: b._key, type: "lead", text: b.text });
-        else if (b._type === "storyText" && b.body?.length) blocks.push({ key: b._key, type: "text", body: b.body });
-        else if (b._type === "storyQuote" && b.body?.length) blocks.push({ key: b._key, type: "quote", body: b.body });
-        else if (b._type === "storyStats" && b.items?.length) blocks.push({ key: b._key, type: "stats", items: b.items.map((i) => ({ key: i._key, value: i.value, title: i.title, text: i.text })) });
-        else if (b._type === "storyPhotos" && b.images?.length) blocks.push({ key: b._key, type: "photos", shape: b.shape || "wide", images: b.images.map(add) });
-      }
-      // The simple "Text" field is no longer dropped when blocks exist: with no Text block, it follows the Headline (or leads the row)
+      // The simple "Text" field is not dropped when blocks exist: with no Text block, it follows the Title (or leads the row)
       if (s.body?.length && !blocks.some((b) => b.type === "text")) {
         const at = blocks[0]?.type === "lead" ? 1 : 0;
         blocks.splice(at, 0, { key: `${s._key}-text`, type: "text", body: s.body });
@@ -116,6 +131,24 @@ function buildStory(doc) {
       const pair = spare.splice(0, 2);
       if (pair.length) blocks.push({ key: `${s._key}-photos`, type: "photos", shape: "wide", images: pair.map(add) });
     }
+    return blocks;
+  };
+
+  // The four main sections come first, in this order. A section's own blocks win; otherwise an older entry
+  // (the plain Objective text, or a "More sections" entry labelled the same) fills its place. Empty = not shown.
+  const extra = [...(doc.sections || [])];
+  for (const m of MAIN) {
+    const at = extra.findIndex((s) => m.match.test((s.heading || "").trim()));
+    const older = at >= 0 ? extra.splice(at, 1)[0] : null;
+    let blocks = fromContent(doc[m.field]);
+    if (!blocks.length && m.key === "objective" && doc.objective) blocks = [{ key: "objective", type: "lead", text: doc.objective }];
+    if (!blocks.length && older) blocks = fromSection(older);
+    if (blocks.length) rows.push({ key: m.key, label: m.label, blocks });
+  }
+
+  // Any extra sections, in the order entered
+  for (const s of extra) {
+    const blocks = fromSection(s);
     if (blocks.length) rows.push({ key: s._key, label: s.heading, blocks });
   }
 
@@ -143,7 +176,7 @@ export async function getInitiative(slug) {
     focus: doc.focus || "",
     heroUrl: urlFor(hero).width(2400).auto("format").url(),
     heroPosition: heroPosition(hero.hotspot, doc.heroFocus),
-    objective: doc.objective || "",
+    objective: doc.objectiveText?.split("\n")[0] || doc.objective || "",
     rows,
     photos,
     video: doc.video || null,

@@ -2,6 +2,7 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useRef } from "react";
+import { ImageFallback } from "@/components/ui/ImageSpinner";
 
 /** Pop-up video player. The video is only requested once this opens; closing it stops the download.
  *  Until a video is uploaded it shows the cover image with a short note. */
@@ -46,7 +47,7 @@ export default function VideoPlayer({ title, video, poster, onClose }) {
       ) : (
         <div className="relative grid aspect-video max-h-[80svh] w-full place-items-center overflow-hidden rounded-16 bg-black">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+          {poster ? <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" /> : <ImageFallback />}
           <p className="relative rounded-12 bg-lime px-24 py-16 font-display font-semibold text-primary-green max-mob:px-16 max-mob:py-8">
             Video coming soon
           </p>

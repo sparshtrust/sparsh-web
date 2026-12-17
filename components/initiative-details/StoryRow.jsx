@@ -6,7 +6,19 @@ import StoryStats from "./StoryStats";
 
 const copy = {
   block: { normal: ({ children }) => <p>{children}</p> },
-  list: { bullet: ({ children }) => <ul className="grid list-disc gap-8 pl-[1.2em]">{children}</ul> },
+  list: {
+    bullet: ({ children }) => <ul className="grid list-disc gap-8 pl-[1.2em]">{children}</ul>,
+    number: ({ children }) => <ol className="grid list-decimal gap-8 pl-[1.4em]">{children}</ol>,
+  },
+  marks: {
+    strong: ({ children }) => <strong className="font-bold">{children}</strong>,
+    em: ({ children }) => <em className="italic">{children}</em>,
+    link: ({ value, children }) => (
+      <a href={value?.href} className="font-medium underline underline-offset-4 hover:no-underline" {...(/^https?:/.test(value?.href || "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {children}
+      </a>
+    ),
+  },
 };
 const large = { block: { normal: ({ children }) => <p>{children}</p> } };
 

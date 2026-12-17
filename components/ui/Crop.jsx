@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ImageSpinner, useImageLoaded } from "@/components/ui/ImageSpinner";
+import { ImageFallback, ImageSpinner, useImageLoaded } from "@/components/ui/ImageSpinner";
 
 /**
  * Reproduces a Figma image crop. `frame` = [w, h] of the visible frame,
@@ -10,7 +10,8 @@ import { ImageSpinner, useImageLoaded } from "@/components/ui/ImageSpinner";
  */
 export default function Crop({ src, alt = "", frame, box, priority = false, loading, quality, sizes = "(max-width: 1000px) 100vw, 50vw", className = "", transform, onLoad, spinner = true }) {
   const [x, y, w, h] = box;
-  const { loaded, bind } = useImageLoaded(onLoad);
+  const { loaded, failed, bind } = useImageLoaded(onLoad);
+  if (!src || failed) return <ImageFallback />;
   return (
     <>
       {spinner && !loaded && <ImageSpinner />}

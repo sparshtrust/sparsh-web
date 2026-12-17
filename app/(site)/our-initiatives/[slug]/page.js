@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { notFound } from "next/navigation";
 import RelatedSlider from "@/components/initiative-details/RelatedSlider";
 import StoryPhotos from "@/components/initiative-details/StoryPhotos";
@@ -49,7 +49,7 @@ export default async function InitiativePage({ params }) {
         className="relative isolate pt-[calc(251*var(--u))] pb-[calc(180*var(--u))] text-center text-primary-white max-tab:pt-[170px] max-tab:pb-[96px] max-mob:pt-[132px] max-mob:pb-[76px]"
       >
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[calc(100%+294*var(--u))] overflow-hidden rounded-b-24 bg-primary-green max-tab:h-[calc(100%+42px)]">
-          <Image src={item.heroUrl} alt="" fill priority sizes="100vw" style={{ objectPosition: item.heroPosition }} className="object-cover" />
+          <Image spinner={false} src={item.heroUrl} alt="" fill priority sizes="100vw" style={{ objectPosition: item.heroPosition }} className="object-cover" />
           <span className="absolute inset-0 bg-primary-green/60" />
         </div>
         <div className="container-site flex flex-col items-center gap-16 max-mob:gap-[12px]">

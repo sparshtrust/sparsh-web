@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { useState } from "react";
 import PlayBadge from "@/components/ui/PlayBadge";
 import VideoPlayer from "@/components/ui/VideoPlayer";
@@ -19,6 +19,7 @@ export default function VisualStory({ title, video, poster }) {
       >
         {poster && (
           <Image
+            spinner={false}
             src={poster.src}
             alt=""
             fill

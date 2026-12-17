@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { useEffect, useRef } from "react";
 
 const SPEED = 24; // px per second at normal speed (constant however many logos there are)
@@ -12,7 +12,7 @@ function Copy({ logos, hidden }) {
     <div className="flex shrink-0 gap-8 pr-8" aria-hidden={hidden || undefined}>
       {logos.map((d, i) => (
         <div key={`${d.id}-${i}`} className="grid h-198 w-234 shrink-0 place-items-center rounded-12 bg-white max-mob:h-[106px] max-mob:w-[134px]">
-          <Image src={d.logo} alt={hidden ? "" : d.name} width={354} height={354} sizes="160px" className="h-auto w-150 max-mob:w-[90px]" />
+          <Image spinner={false} src={d.logo} alt={hidden ? "" : d.name} width={354} height={354} sizes="160px" className="h-auto w-150 max-mob:w-[90px]" />
         </div>
       ))}
     </div>

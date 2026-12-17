@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/ImageSpinner";
 import { useEffect, useRef, useState } from "react";
 import Badge from "@/components/ui/Badge";
 
@@ -66,6 +66,7 @@ export default function MediaList({ items }) {
                   >
                     <span className="block h-full w-full overflow-hidden rounded-[max(10px,calc(16*var(--u)))] bg-white shadow-[0_0_40px_0_#0002] transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none">
                       <Image
+                        spinner={false}
                         src={item.image.src}
                         alt={item.image.alt}
                         width={item.image.w}
