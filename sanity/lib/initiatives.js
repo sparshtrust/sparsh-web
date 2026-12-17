@@ -141,7 +141,7 @@ function buildStory(doc) {
     const at = extra.findIndex((s) => m.match.test((s.heading || "").trim()));
     const older = at >= 0 ? extra.splice(at, 1)[0] : null;
     let blocks = fromContent(doc[m.field]);
-    if (!blocks.length && m.key === "objective" && doc.objective) blocks = [{ key: "objective", type: "lead", text: doc.objective }];
+    if (!blocks.length && m.key === "objective" && doc.objective) blocks = [{ key: "objective", type: "text", body: [{ _type: "block", _key: "objective", style: "normal", markDefs: [], children: [{ _type: "span", _key: "objective-text", marks: [], text: doc.objective }] }] }];
     if (!blocks.length && older) blocks = fromSection(older);
     if (blocks.length) rows.push({ key: m.key, label: m.label, blocks });
   }

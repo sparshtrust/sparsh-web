@@ -62,7 +62,7 @@ function Block({ block }) {
       );
     case "quote":
       return (
-        <div className="font-display text-[max(27px,calc(42*var(--u)))] font-normal leading-[1.1] max-mob:text-[clamp(24px,6.4vw,30px)] [&_p+p]:mt-[1.1em] [&_strong]:font-bold">
+        <div className="quote font-display text-[max(27px,calc(42*var(--u)))] font-normal leading-[1.1] max-mob:text-[clamp(24px,6.4vw,30px)] [&_p+p]:mt-[1.1em] [&_strong]:font-bold">
           <PortableText value={block.body} components={large} />
         </div>
       );
@@ -79,11 +79,11 @@ function Block({ block }) {
 export default function StoryRow({ id, label, blocks = [], children }) {
   return (
     <section id={id} aria-labelledby={`${id}-label`} className="grid grid-cols-[minmax(0,1fr)_minmax(0,63.57%)] items-start max-tab:grid-cols-1 max-tab:gap-[18px]">
-      <h2 id={`${id}-label`} className="leading-none">
+      <h2 id={`${id}-label`} className="text-badge leading-none">
         <Eyebrow>{label}</Eyebrow>
       </h2>
       {/* Blocks sit 72px apart; a headline and the text right after it read as one intro, 24px apart */}
-      <div className="flex min-w-0 flex-col gap-72 max-mob:gap-[32px] [&>.lead+.copy]:-mt-48 max-mob:[&>.lead+.copy]:-mt-[16px]">
+      <div className="flex min-w-0 flex-col gap-72 max-mob:gap-[32px] [&>.lead:first-child]:[text-box:trim-start_cap_alphabetic] [&>.copy:first-child]:[text-box:trim-start_cap_alphabetic] [&>.quote:first-child]:[text-box:trim-start_cap_alphabetic] [&>.lead+.copy]:-mt-48 max-mob:[&>.lead+.copy]:-mt-[16px]">
         {children ?? blocks.map((b) => <Block key={b.key} block={b} />)}
       </div>
     </section>
