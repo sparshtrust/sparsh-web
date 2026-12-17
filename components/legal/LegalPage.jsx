@@ -1,8 +1,22 @@
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import PageHero from "@/components/ui/PageHero";
+import { contactInfo } from "@/lib/content/contact";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Turns every occurrence of the contact email inside a paragraph into a mailto link.
+const withEmailLinks = (text) =>
+  text.split(contactInfo.email).flatMap((part, i, arr) => {
+    const out = [part];
+    if (i < arr.length - 1)
+      out.push(
+        <a key={i} href={`mailto:${contactInfo.email}`} className="font-medium text-primary-green underline underline-offset-4 hover:no-underline">
+          {contactInfo.email}
+        </a>,
+      );
+    return out;
+  });
 
 /**
  * Privacy Policy / Terms & Conditions: the dark page intro, then a cream panel with a reading column
@@ -36,16 +50,16 @@ export default function LegalPage({ id, doc }) {
             {doc.sections.map((s, i) => (
               <article key={s.heading} id={slug(s.heading)} className="grid scroll-mt-[calc(130*var(--u))] gap-[max(12px,calc(16*var(--u)))] max-mob:scroll-mt-[100px]">
                 <h2 className="text-[max(22px,calc(32*var(--u)))] leading-[1.15]">
-                  <span className="text-primary-green/40">{i + 1}.</span> {s.heading}
+                  <span>{i + 1}.</span> {s.heading}
                 </h2>
                 <div className="grid gap-[max(12px,calc(14*var(--u)))] text-[max(15px,calc(18*var(--u)))] leading-[1.6] text-primary-green/85 max-mob:text-[16px]">
                   {s.body.map((b, j) =>
                     typeof b === "string" ? (
-                      <p key={j}>{b}</p>
+                      <p key={j}>{withEmailLinks(b)}</p>
                     ) : (
                       <ul key={j} className="grid list-disc gap-8 pl-[1.2em] marker:text-primary-green/50">
                         {b.list.map((li) => (
-                          <li key={li}>{li}</li>
+                          <li key={li}>{withEmailLinks(li)}</li>
                         ))}
                       </ul>
                     ),

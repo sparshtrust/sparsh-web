@@ -49,7 +49,7 @@ export default function RelatedSlider({ items }) {
               key={r.id}
               className={`w-[var(--cw)] shrink-0 snap-center snap-always transition-transform duration-500 ease-out motion-reduce:transition-none ${i === current ? "scale-100" : "scale-[0.86]"}`}
             >
-              <ProjectCard item={r} ratio="aspect-[544/500]" />
+              <ProjectCard item={r} ratio="aspect-[544/500]" shadow={false} />
             </li>
           ))}
         </ul>
