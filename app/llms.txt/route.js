@@ -1,8 +1,8 @@
 import { about, hero } from "@/lib/content/home";
-import { contactInfo } from "@/lib/content/contact";
 import { PROJECT_TYPES } from "@/lib/initiative-options";
 import { siteConfig } from "@/lib/site";
 import { getAllInitiatives } from "@/sanity/lib/initiatives";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 
 // /llms.txt (https://llmstxt.org): a plain-text guide to the site for AI assistants, built from the site content
 // and the current initiatives in Sanity. Links always use the live address. Regenerated at most once an hour.
@@ -24,6 +24,7 @@ const clean = (s) => s.replace(/\s+/g, " ").trim();
 
 export async function GET() {
   const url = siteConfig.url;
+  const { email } = await getSiteContact();
   const initiatives = await getAllInitiatives();
 
   const groups = PROJECT_TYPES.map((t) => {
@@ -49,7 +50,7 @@ ${groups.join("\n\n")}
 
 ## Contact
 
-- Email: ${contactInfo.email}
+- Email: ${email}
 - Contact form: ${url}/contact
 `;
 

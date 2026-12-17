@@ -1,6 +1,7 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { terms } from "@/lib/content/legal";
 import { buildMetadata } from "@/lib/metadata";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 
 export const generateMetadata = () =>
   buildMetadata({
@@ -9,6 +10,7 @@ export const generateMetadata = () =>
   path: "/terms-and-conditions",
 });
 
-export default function TermsAndConditions() {
-  return <LegalPage id="terms-title" doc={terms} />;
+export default async function TermsAndConditions() {
+  const { email } = await getSiteContact();
+  return <LegalPage id="terms-title" doc={terms} email={email} />;
 }

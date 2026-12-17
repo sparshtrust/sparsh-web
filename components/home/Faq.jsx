@@ -1,9 +1,12 @@
 import Badge from "@/components/ui/Badge";
 import Container from "@/components/ui/Container";
-import { faqIntro, faqs } from "@/lib/content/faq";
+import { faqIntro } from "@/lib/content/faq";
+import { getFaqs } from "@/sanity/lib/faqs";
 import FaqList from "./FaqList";
 
-export default function Faq() {
+/** `page` = which page's FAQs to show ("home" | "donors"), as ticked on each FAQ in Studio. */
+export default async function Faq({ page = "home" }) {
+  const faqs = await getFaqs(page);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

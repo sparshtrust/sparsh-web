@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
+import Icon from "@/components/ui/Icon";
 import { PROJECT_STATUSES, PROJECT_TYPES } from "@/lib/initiative-options";
 import { DropdownFilter, RadioFilter } from "./Filters";
 import ProjectCard, { ProjectCardSkeleton } from "./ProjectCard";
@@ -18,6 +19,35 @@ function syncUrl(type, status) {
   status === ALL ? params.delete("status") : params.set("status", status);
   const qs = params.toString();
   window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+}
+
+/** "Clear All": clears both filters. Inactive while nothing is filtered. */
+function ClearAll({ active, onReset, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onReset}
+      disabled={!active}
+      aria-label="Clear all filters and show all projects"
+      className={`font-display font-normal text-primary-green underline underline-offset-4 transition-opacity hover:no-underline focus-visible:outline-primary-green disabled:cursor-default disabled:no-underline disabled:opacity-40 ${className}`}
+    >
+      Clear All
+    </button>
+  );
+}
+
+/** "Filter" title with "Clear All" at the right and a thin rule under both (desktop panel and the phone / tablet bar). */
+function FilterHeader({ active, onReset, className = "" }) {
+  return (
+    <div className={className}>
+      <div className="flex items-center justify-between pb-[max(12px,calc(16*var(--u)))]">
+        <p className="font-display text-[max(16px,calc(20*var(--u)))] font-medium leading-none max-tab:text-[18px]">Filter</p>
+        <ClearAll active={active} onReset={onReset} className="text-[max(15px,calc(16*var(--u)))] max-tab:text-[16px]" />
+      </div>
+      {/* Same hand-drawn rule as under each FAQ question */}
+      <Icon src="/rules/faq.svg" className="h-px w-full max-w-none" />
+    </div>
+  );
 }
 
 /**
@@ -79,6 +109,7 @@ export default function InitiativesExplorer({ items }) {
     return () => io.disconnect();
   }, [more, visible]);
 
+  const filtered = type !== ALL || status !== ALL;
   const summary = `Showing ${results.length} ${results.length === 1 ? "project" : "projects"}`;
 
   return (
@@ -90,15 +121,19 @@ export default function InitiativesExplorer({ items }) {
         </h2>
 
         {/* Desktop: sticky radio lists */}
-        <div className="sticky top-[calc(130*var(--u))] grid gap-[calc(48*var(--u))] max-tab:hidden">
+        <div className="sticky top-[calc(130*var(--u))] grid gap-[calc(28*var(--u))] max-tab:hidden">
+          <FilterHeader active={filtered} onReset={() => change(ALL, ALL)} className="mb-[calc(16*var(--u))]" />
           <RadioFilter title="Project Type" name="type" options={typeOptions} value={type} onChange={(v) => change(v, status)} />
           <RadioFilter title="Project Status" name="status" options={statusOptions} value={status} onChange={(v) => change(type, v)} />
         </div>
 
-        {/* Tablet / phone: two dropdowns side by side */}
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[12px] tab:hidden">
-          <DropdownFilter title="Project Type" options={typeOptions.map((o) => (o.value === ALL ? { ...o, label: "All" } : o))} value={type} onChange={(v) => change(v, status)} />
-          <DropdownFilter title="Project Status" options={statusOptions.map((o) => (o.value === ALL ? { ...o, label: "All" } : o))} value={status} onChange={(v) => change(type, v)} align="right" />
+        {/* Tablet / phone: the Filter header, then two dropdowns side by side */}
+        <div className="grid gap-[24px] tab:hidden">
+          <FilterHeader active={filtered} onReset={() => change(ALL, ALL)} />
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[12px]">
+            <DropdownFilter title="Project Type" options={typeOptions.map((o) => (o.value === ALL ? { ...o, label: "All" } : o))} value={type} onChange={(v) => change(v, status)} />
+            <DropdownFilter title="Project Status" options={statusOptions.map((o) => (o.value === ALL ? { ...o, label: "All" } : o))} value={status} onChange={(v) => change(type, v)} align="right" />
+          </div>
         </div>
 
         <div className="min-w-0">

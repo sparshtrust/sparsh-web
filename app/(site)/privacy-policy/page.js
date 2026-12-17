@@ -1,6 +1,7 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { privacyPolicy } from "@/lib/content/legal";
 import { buildMetadata } from "@/lib/metadata";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 
 export const generateMetadata = () =>
   buildMetadata({
@@ -9,6 +10,7 @@ export const generateMetadata = () =>
   path: "/privacy-policy",
 });
 
-export default function PrivacyPolicy() {
-  return <LegalPage id="privacy-title" doc={privacyPolicy} />;
+export default async function PrivacyPolicy() {
+  const { email } = await getSiteContact();
+  return <LegalPage id="privacy-title" doc={privacyPolicy} email={email} />;
 }

@@ -2,7 +2,7 @@ import { defineField, defineType } from "sanity";
 
 export const homeVideo = defineType({
   name: "homeVideo",
-  title: "About Us Section",
+  title: "Home Page - About Us Section",
   type: "document",
   fields: [
     defineField({
@@ -20,5 +20,5 @@ export const homeVideo = defineType({
       description: "Replaces the current picture. Leave empty to keep it.",
     }),
   ],
-  preview: { prepare: () => ({ title: "About Us Section" }) },
+  preview: { prepare: () => ({ title: "About video and cover image" }) },
 });

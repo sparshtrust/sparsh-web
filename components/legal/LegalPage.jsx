@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import PageHero from "@/components/ui/PageHero";
-import { contactInfo } from "@/lib/content/contact";
+import { EMAIL_TOKEN } from "@/lib/content/legal";
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Turns every occurrence of the contact email inside a paragraph into a mailto link.
-const withEmailLinks = (text) =>
-  text.split(contactInfo.email).flatMap((part, i, arr) => {
+// Turns every email placeholder inside a paragraph into a mailto link to the site's contact email.
+const withEmailLinks = (text, email) =>
+  text.split(EMAIL_TOKEN).flatMap((part, i, arr) => {
     const out = [part];
     if (i < arr.length - 1)
       out.push(
-        <a key={i} href={`mailto:${contactInfo.email}`} className="font-medium text-primary-green underline underline-offset-4 hover:no-underline">
-          {contactInfo.email}
+        <a key={i} href={`mailto:${email}`} className="font-medium text-primary-green underline underline-offset-4 hover:no-underline">
+          {email}
         </a>,
       );
     return out;
@@ -23,7 +23,7 @@ const withEmailLinks = (text) =>
  * (numbered sections) and, on wide screens, a sticky list of sections to jump to.
  * `doc` = { title, intro, updated, sections: [{ heading, body: [paragraph | { list }], link? }] } (lib/content/legal.js).
  */
-export default function LegalPage({ id, doc }) {
+export default function LegalPage({ id, doc, email }) {
   return (
     <main>
       <PageHero id={id} title={doc.title} text={doc.intro} />
@@ -55,11 +55,11 @@ export default function LegalPage({ id, doc }) {
                 <div className="grid gap-[max(12px,calc(14*var(--u)))] text-[max(15px,calc(18*var(--u)))] leading-[1.6] text-primary-green/85 max-mob:text-[16px]">
                   {s.body.map((b, j) =>
                     typeof b === "string" ? (
-                      <p key={j}>{withEmailLinks(b)}</p>
+                      <p key={j}>{withEmailLinks(b, email)}</p>
                     ) : (
                       <ul key={j} className="grid list-disc gap-8 pl-[1.2em] marker:text-primary-green/50">
                         {b.list.map((li) => (
-                          <li key={li}>{withEmailLinks(li)}</li>
+                          <li key={li}>{withEmailLinks(li, email)}</li>
                         ))}
                       </ul>
                     ),

@@ -7,7 +7,7 @@ const heading = "font-display text-[max(11px,calc(14*var(--u)))] font-semibold u
 // Every option shows its count: green when chosen, grey otherwise (colours ease between the two)
 const Count = ({ n, active }) => (
   <span
-    className={`inline-grid min-w-[max(22px,calc(28*var(--u)))] place-items-center rounded-full px-[max(6px,calc(8*var(--u)))] py-[2px] font-sans text-[max(10px,calc(12*var(--u)))] font-semibold leading-[1.4] tabular-nums transition-colors duration-300 ease-out ${active ? "bg-primary-green text-primary-white" : "bg-[#E4E0DA] text-primary-green/60"}`}
+    className={`inline-grid min-w-[max(22px,calc(28*var(--u)))] place-items-center rounded-full px-[max(6px,calc(8*var(--u)))] py-[2px] font-sans text-[max(10px,calc(12*var(--u)))] font-semibold leading-[1.4] tabular-nums transition-colors duration-300 ease-out ${active ? "bg-lime text-primary-green" : "bg-[#E4E0DA] text-primary-green/60"}`}
   >
     {n}
   </span>
@@ -45,7 +45,7 @@ export function RadioFilter({ title, name, options, value, onChange }) {
               />
             </svg>
             <span className="transition-opacity duration-200 group-hover:opacity-75">{o.label}</span>
-            <Count n={o.count} active={on} />
+            {on && <Count n={o.count} active />}
           </label>
         );
       })}

@@ -21,7 +21,7 @@ export default function OurDonors() {
       <DonorGrid />
       <Donation />
       <HowItWorks />
-      <Faq />
+      <Faq page="donors" />
     </main>
   );
 }

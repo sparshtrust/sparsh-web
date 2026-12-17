@@ -1,9 +1,11 @@
-import { contactInfo, socialLinks } from "@/lib/content/contact";
+import { contactInfo } from "@/lib/content/contact";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 import SocialIcon from "@/components/ui/SocialIcon";
 import ContactForm from "./ContactForm";
 
 // Cream rounded panel: heading, text and email row on the left; the form card on the right (stacked on phones).
-export default function ContactSection() {
+export default async function ContactSection() {
+  const { email, socialLinks } = await getSiteContact();
   return (
     <section aria-labelledby="contact-title" className="rounded-t-42 bg-primary-white py-[var(--section-pad)] text-primary-green max-mob:rounded-t-[22px]">
       <div className="mx-auto grid w-[min(calc(1500*var(--u)),calc(100%-2*var(--gutter)))] grid-cols-[1fr_calc(740*var(--u))] items-start gap-x-[calc(120*var(--u))] max-tab:grid-cols-1 max-tab:gap-y-40">
@@ -12,7 +14,7 @@ export default function ContactSection() {
           <p className="max-w-[calc(520*var(--u))] text-[16px] max-tab:max-w-none">{contactInfo.text}</p>
 
           <a
-            href={`mailto:${contactInfo.email}`}
+            href={`mailto:${email}`}
             className="group mt-[max(8px,calc(24*var(--u)))] flex items-center gap-[14px] border-b border-primary-green/20 pb-16 max-mob:mt-[8px]"
           >
             <span aria-hidden="true" className="grid size-[44px] shrink-0 place-items-center rounded-full bg-primary-green text-primary-white">
@@ -23,7 +25,7 @@ export default function ContactSection() {
             </span>
             <span className="grid">
               <span className="font-display text-[12px] font-semibold uppercase tracking-[0.5px]">{contactInfo.emailLabel}</span>
-              <span className="font-display text-[max(20px,calc(28*var(--u)))] font-normal leading-[1.2] max-mob:text-[20px]">{contactInfo.email}</span>
+              <span className="font-display text-[max(20px,calc(28*var(--u)))] font-normal leading-[1.2] max-mob:text-[20px]">{email}</span>
             </span>
             <svg aria-hidden="true" className="ml-auto shrink-0 transition-transform duration-300 group-hover:translate-x-4" width="5" height="9" viewBox="0 0 5 9" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m1 1 3 3.5L1 8" />
@@ -52,7 +54,7 @@ export default function ContactSection() {
           ))}
         </div>
 
-        <ContactForm />
+        <ContactForm email={email} />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Script from "next/script";
 import Button from "@/components/ui/Button";
 import Select from "@/components/ui/Select";
-import { contactForm, contactInfo } from "@/lib/content/contact";
+import { contactForm } from "@/lib/content/contact";
 import { validateContact } from "@/lib/contact-validation";
 
 const label = "font-display text-[max(12px,calc(14*var(--u)))] font-medium text-primary-white max-mob:text-[14px]";
@@ -32,7 +32,7 @@ function FieldError({ id, children }) {
 }
 
 /** Dark form card. Validates in the browser (same rules as the server), posts to /api/contact and answers with a thank-you / failed pop-up. */
-export default function ContactForm() {
+export default function ContactForm({ email }) {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -156,7 +156,7 @@ export default function ContactForm() {
             ) : (
               <>
                 Something went wrong and we could not send your message. Please try again, or write to us directly at{" "}
-                <a href={`mailto:${contactInfo.email}`} className="font-semibold underline underline-offset-[3px]">{contactInfo.email}</a>.
+                <a href={`mailto:${email}`} className="font-semibold underline underline-offset-[3px]">{email}</a>.
               </>
             )}
           </p>

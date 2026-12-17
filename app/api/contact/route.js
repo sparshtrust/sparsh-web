@@ -1,9 +1,9 @@
 import nodemailer from "nodemailer";
 import { createClient } from "next-sanity";
 import { validateContact } from "@/lib/contact-validation";
-import { contactInfo } from "@/lib/content/contact";
 import { inquiryEmail, logoAttachment, thankYouEmail } from "@/lib/email/contact-emails";
 import { apiVersion, dataset, projectId } from "@/sanity/env";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 
 export const runtime = "nodejs"; // nodemailer needs Node, not the edge runtime
 
@@ -45,7 +45,8 @@ async function sendEmails(msg) {
   await transporter.sendMail({ from, to: CONTACT_TO_EMAIL, replyTo: visitor, attachments: [logoAttachment], ...inquiryEmail(msg) });
 
   try {
-    await transporter.sendMail({ from, to: visitor, replyTo: contactInfo.email, attachments: [logoAttachment], ...thankYouEmail(msg) });
+    const { email } = await getSiteContact();
+    await transporter.sendMail({ from, to: visitor, replyTo: email, attachments: [logoAttachment], ...thankYouEmail(msg, email) });
   } catch (err) {
     console.error("Contact thank-you email failed:", err);
   }

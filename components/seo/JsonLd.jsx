@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import { getSeoData } from "@/sanity/lib/seo";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 
 const Script = ({ data }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\u003c") }} />;
 
@@ -8,6 +9,8 @@ const Script = ({ data }) => <script type="application/ld+json" dangerouslySetIn
 export async function OrganizationJsonLd() {
   const { settings } = await getSeoData();
   const name = settings.siteName || siteConfig.name;
+  const contact = await getSiteContact();
+  const sameAs = [...new Set([...contact.socialLinks.map((s) => s.href), ...(settings.socialLinks || [])])];
   const org = {
     "@context": "https://schema.org",
     "@type": "NGO",
@@ -16,10 +19,10 @@ export async function OrganizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/icon.png`,
     description: settings.defaultSeo?.description || siteConfig.description,
-    ...(settings.email && { email: settings.email }),
+    email: contact.email,
     ...(settings.phone && { telephone: settings.phone }),
     ...(settings.address && { address: { "@type": "PostalAddress", streetAddress: settings.address } }),
-    ...(settings.socialLinks?.length && { sameAs: settings.socialLinks }),
+    ...(sameAs.length && { sameAs }),
   };
   const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${siteConfig.url}/#website`, url: siteConfig.url, name, publisher: { "@id": org["@id"] } };
   return (

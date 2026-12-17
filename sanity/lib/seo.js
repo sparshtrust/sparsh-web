@@ -2,7 +2,7 @@ import { client } from "./client";
 import { urlFor } from "./image";
 
 const QUERY = `{
-  "settings": *[_type == "siteSettings"][0] { siteName, defaultSeo, email, phone, address, socialLinks },
+  "settings": *[_type == "siteSettings"][0] { siteName, defaultSeo, email, phone, address, instagram, facebook, socialLinks },
   "pages": *[_type == "pageSeo" && defined(path)] { path, seo }
 }`;
 

@@ -45,7 +45,7 @@ export default function ProjectCard({ item, delay = 0, ratio = "aspect-[544/560]
 
         {item.status === "ongoing" && (
           <span className="absolute top-[4.2cqw] right-[4.2cqw] grid size-[8.8cqw] min-w-[32px] min-h-[32px] place-items-center rounded-full border border-white bg-lime">
-            <Icon src="/images/initiatives/dove-badge.webp" className="aspect-square w-[70%] object-cover" />
+            <Icon src="/images/initiatives/dove-badge.gif" className="aspect-square w-[70%] object-cover" />
           </span>
         )}
       </span>

@@ -34,7 +34,7 @@ export default function Home() {
       <Donors />
       <Donation />
       <HowItWorks />
-      <Faq />
+      <Faq page="home" />
     </main>
   );
 }

@@ -6,7 +6,7 @@ import ShaderBackground from "../ui/ShaderBackground";
 import FooterDirectory from "./FooterDirectory";
 import SocialIcon from "../ui/SocialIcon";
 import { footerCta, footerLinks } from "@/lib/content/footer";
-import { socialLinks } from "@/lib/content/contact";
+import { getSiteContact } from "@/sanity/lib/siteContact";
 import { getAllInitiatives } from "@/sanity/lib/initiatives";
 
 // Splits the initiatives into 4 columns, filled top to bottom (5 + 5 + 5 + 5 for 20)
@@ -20,7 +20,7 @@ const item =
 const arrow = <Icon src="/icons/footer-arrow.svg" className="h-auto w-10 shrink-0 rotate-90" />;
 
 export default async function Footer() {
-  const initiatives = await getAllInitiatives();
+  const [initiatives, { socialLinks }] = await Promise.all([getAllInitiatives(), getSiteContact()]);
   return (
     <footer
       id="explore"
