@@ -45,7 +45,7 @@ export function RadioFilter({ title, name, options, value, onChange }) {
               />
             </svg>
             <span className="transition-opacity duration-200 group-hover:opacity-75">{o.label}</span>
-            {on && <Count n={o.count} active />}
+            <Count n={o.count} active={on} />
           </label>
         );
       })}
