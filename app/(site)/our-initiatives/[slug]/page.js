@@ -31,14 +31,27 @@ export async function generateMetadata({ params }) {
   });
 }
 
-const tag = "grid min-h-[max(34px,calc(48*var(--u)))] place-items-center rounded-full border border-current px-[max(12px,calc(16*var(--u)))] font-display text-badge font-semibold uppercase leading-[1.1]";
+// max-w-full + text-balance: a label too long for a narrow screen wraps inside its pill (kept padded by py) instead of overflowing.
+const tag = "grid min-h-[max(34px,calc(48*var(--u)))] max-w-full place-items-center rounded-full border border-current px-[max(12px,calc(16*var(--u)))] py-[6px] text-center font-display text-badge font-semibold uppercase leading-[1.1] text-balance [overflow-wrap:anywhere]";
+
+/** Banner tags: project type, then every focus tag, then the status. A focus tag repeating another tag is shown once. */
+function bannerTags(item) {
+  const status = item.status === "completed" ? "Completed" : "Ongoing";
+  const seen = new Set();
+  return [item.typeLabel, ...(item.focusTags || []), status].filter((t) => {
+    const k = t?.toLowerCase();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
 
 export default async function InitiativePage({ params }) {
   const { slug } = await params;
   const item = await getInitiative(slug);
   if (!item) notFound();
   const related = await getRelatedInitiatives(item);
-  const tags = [item.typeLabel, item.focus, item.status === "completed" ? "Completed" : "Ongoing"].filter(Boolean);
+  const tags = bannerTags(item);
 
   return (
     <main>
@@ -53,7 +66,8 @@ export default async function InitiativePage({ params }) {
           <span className="absolute inset-0 bg-primary-green/60" />
         </div>
         <div className="container-site flex flex-col items-center gap-16 max-mob:gap-[12px]">
-          <ul aria-label="Initiative categories" className="flex flex-wrap justify-center gap-8 text-lime-soft">
+          {/* Many tags wrap onto centred rows; the max width keeps rows to roughly 5-6 pills so a long list reads as a tidy block */}
+          <ul aria-label="Initiative categories" className="flex max-w-[max(320px,calc(1040*var(--u)))] flex-wrap justify-center gap-[max(6px,calc(8*var(--u)))] text-lime-soft">
             {tags.map((t) => (
               <li key={t} className={tag}>
                 {t}

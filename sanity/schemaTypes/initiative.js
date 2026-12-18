@@ -4,6 +4,9 @@ import { FocusPointInput } from "../components/FocusPointInput";
 import { mainSection, storyBlocks } from "./storyBlocks";
 import { PROJECT_STATUSES, PROJECT_TYPES } from "../../lib/initiative-options";
 
+/** Longest focus tag allowed: longer labels would wrap inside the round banner pill. */
+const FOCUS_TAG_MAX = 30;
+
 /**
  * One initiative (project). The same document feeds the home page carousel, the /initiatives listing
  * and the initiative's own details page, so it is entered once.
@@ -74,11 +77,31 @@ export const initiative = defineType({
       ],
     }),
     defineField({
+      name: "focusTags",
+      title: "Focus tags (optional)",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      group: "details",
+      description: "Shown on the details page banner between the project type and the status, e.g. Nutrition, Green Initiatives, Healthcare. Type a tag and press Enter to add it. Keep each one short (a word or two); up to 6 fit neatly.",
+      validation: (r) =>
+        r.custom((tags) => {
+          const list = (tags || []).map((t) => (t || "").trim()).filter(Boolean);
+          const long = list.find((t) => t.length > FOCUS_TAG_MAX);
+          if (long) return `"${long}" is too long for a banner tag: keep each tag to ${FOCUS_TAG_MAX} characters or fewer.`;
+          const lower = list.map((t) => t.toLowerCase());
+          const dup = list.find((t, i) => lower.indexOf(t.toLowerCase()) !== i);
+          if (dup) return `"${dup}" is added more than once.`;
+          return true;
+        }).custom((tags) => ((tags || []).filter((t) => t?.trim()).length > 6 ? { message: "More than 6 tags makes the banner busy. They will all show, wrapped onto more lines.", level: "warning" } : true)),
+    }),
+    defineField({
       name: "focus",
-      title: "Focus tag (optional)",
+      title: "Focus tag (old single tag)",
       type: "string",
       group: "details",
-      description: "Shown as a tag next to the project type and status, e.g. Nutrition, Education, Healthcare.",
+      hidden: ({ document }) => !document?.focus,
+      description: "Entered before multiple Focus tags were possible. It still shows on the banner. You can add it to Focus tags above and clear this.",
     }),
     // The four main sections: always available, all optional (an empty one is not shown). Each is built from free-order blocks.
     mainSection("objectiveBlocks", "Objective", "What this initiative sets out to do. Opens the page. The first paragraph is also used as the search description when SEO is empty."),

@@ -62,7 +62,7 @@ const PHOTO = `_key, alt, asset, crop, hotspot, "w": asset->metadata.dimensions.
 const BLOCKS = `[]{ ..., _type == "storyPhotos" => { "images": images[defined(asset)]{ ${PHOTO} } } }`;
 
 const DETAIL_QUERY = `*[${BASE} && slug.current == $slug][0] {
-  ${FIELDS}, heroImage, heroFocus{x,y}, focus, objective, "objectiveText": pt::text(objectiveBlocks), objectiveBlocks${BLOCKS}, whyBlocks${BLOCKS}, whatBlocks${BLOCKS}, outcomeBlocks${BLOCKS}, videoPoster, "video": video.asset->url,
+  ${FIELDS}, heroImage, heroFocus{x,y}, focus, focusTags, objective, "objectiveText": pt::text(objectiveBlocks), objectiveBlocks${BLOCKS}, whyBlocks${BLOCKS}, whatBlocks${BLOCKS}, outcomeBlocks${BLOCKS}, videoPoster, "video": video.asset->url,
   sections[]{ _key, heading, body, content${BLOCKS} },
   gallery[defined(asset)]{ ${PHOTO} },
   seo { title, description, noIndex, ogImage }
@@ -164,6 +164,19 @@ function heroPosition(hotspot, focus) {
   return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
 }
 
+/** Banner focus tags: the Focus tags list, then the old single Focus tag; trimmed, blanks and repeats (any case) dropped. */
+function focusTags(doc) {
+  const seen = new Set();
+  const out = [];
+  for (const raw of [...(doc.focusTags || []), doc.focus]) {
+    const t = typeof raw === "string" ? raw.trim().replace(/\s+/g, " ") : "";
+    if (!t || seen.has(t.toLowerCase())) continue;
+    seen.add(t.toLowerCase());
+    out.push(t);
+  }
+  return out;
+}
+
 /** One initiative for its details page, or null. Refreshed at most once a minute. */
 export async function getInitiative(slug) {
   const doc = await client.withConfig({ useCdn: false }).fetch(DETAIL_QUERY, { slug }, { next: { revalidate: 60, tags: ["initiative"] } });
@@ -173,7 +186,7 @@ export async function getInitiative(slug) {
   const hero = doc.heroImage?.asset ? doc.heroImage : doc.image;
   return {
     ...card,
-    focus: doc.focus || "",
+    focusTags: focusTags(doc),
     heroUrl: urlFor(hero).width(2400).auto("format").url(),
     heroPosition: heroPosition(hero.hotspot, doc.heroFocus),
     objective: doc.objectiveText?.split("\n")[0] || doc.objective || "",
